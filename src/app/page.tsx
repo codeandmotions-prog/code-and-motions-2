@@ -15,9 +15,9 @@ import { getServiceSearchItems } from "@/data/serviceSearchIndex";
 const siteUrl = "https://codeandmotions.com";
 
 export const metadata: Metadata = {
-  title: "Digital Solutions Agency for Web & Software | Code & Motions",
+  title: "AI Agency: Agents, Automation & Software | Code & Motions",
   description:
-    "Code & Motions is a digital solutions agency and web and software development company: software, websites, Shopify, AI and SEO for the USA, UK and Europe.",
+    "AI agency and software development company. AI agents, automation, chatbots and AI software, plus Shopify and web, for the USA, UK, Europe and Australia.",
   alternates: {
     canonical: "/",
   },
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Digital Solutions Agency for Web & Software | Code & Motions",
+    title: "AI Agency: Agents, Automation & Software | Code & Motions",
     description:
-      "Digital solutions agency and web and software development company: custom software, websites, Shopify, AI and SEO for businesses in the USA, UK and Europe.",
+      "AI agency and software development company. AI agents, automation, chatbots and AI software, plus Shopify and web, for the USA, UK, Europe and Australia.",
     url: siteUrl,
     type: "website",
     siteName: "Code & Motions",
@@ -44,9 +44,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digital Solutions Agency for Web & Software | Code & Motions",
+    title: "AI Agency: Agents, Automation & Software | Code & Motions",
     description:
-      "Digital solutions agency and web and software development company: custom software, websites, Shopify, AI and SEO for businesses in the USA, UK and Europe.",
+      "AI agency and software development company. AI agents, automation, chatbots and AI software, plus Shopify and web, for the USA, UK, Europe and Australia.",
     images: ["/images/logo-full.png"],
   },
 };
