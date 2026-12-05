@@ -5,7 +5,6 @@ import { aiSubServices } from "@/data/aiDevelopment";
 import { aiServices, aiServiceHref } from "@/data/aiServices";
 import { getAllSubServiceParams } from "@/data/subServices";
 import { calculators } from "@/data/calculators/registry";
-import { categoryHref, shopCategories } from "@/data/shopCategories";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = "https://codeandmotions.com";
@@ -37,11 +36,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteUrl}/tools`,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${siteUrl}/shop`,
       changeFrequency: "monthly",
       priority: 0.7,
     },
@@ -99,12 +93,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // redirect target, not a public SEO landing page.
   ];
 
-  const shopCategoryRoutes: MetadataRoute.Sitemap = shopCategories.map((category) => ({
-    url: `${siteUrl}${categoryHref(category)}`,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
   const calculatorRoutes: MetadataRoute.Sitemap = calculators.map((calc) => ({
     url: `${siteUrl}/tools/${calc.slug}`,
     changeFrequency: "monthly",
@@ -143,7 +131,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
-    ...shopCategoryRoutes,
     ...calculatorRoutes,
     ...serviceRoutes,
     ...aiSubServiceRoutes,
