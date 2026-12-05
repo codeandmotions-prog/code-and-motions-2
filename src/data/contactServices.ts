@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
+  Bot,
   Code2,
   Globe,
   ShoppingBag,
@@ -16,6 +17,7 @@ export type ContactService = {
 };
 
 export const contactServices: ContactService[] = [
+  { id: "ai-development", label: "AI Development", icon: Bot },
   { id: "software-development", label: "Software Development", icon: Code2 },
   { id: "website-development", label: "Website Development", icon: Globe },
   { id: "shopify-development", label: "Shopify Development", icon: ShoppingBag },

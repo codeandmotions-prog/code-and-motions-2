@@ -1,9 +1,12 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
 import { motion, type Variants } from "framer-motion";
 import { CheckCircle2, Mail, MessageSquare, Phone, Send, User } from "lucide-react";
 import { contactServices } from "@/data/contactServices";
+import { submitEnquiry } from "@/lib/enquiry/client";
+import { validateEnquiry } from "@/lib/enquiry/validate";
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
 
@@ -36,8 +39,10 @@ const inputClasses =
 export default function ContactForm() {
   const [form, setForm] = useState<FormState>(initialState);
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
-  const [status, setStatus] = useState<"idle" | "submitted">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "submitted">("idle");
   const [error, setError] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState("");
+  const pathname = usePathname();
 
   const nameId = useId();
   const emailId = useId();
@@ -56,8 +61,9 @@ export default function ContactForm() {
       setForm((prev) => ({ ...prev, [field]: e.target.value }));
     };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === "sending") return;
     setError(null);
 
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
@@ -65,10 +71,32 @@ export default function ContactForm() {
       return;
     }
 
-    // No backend is wired up yet for this homepage-scoped build.
-    // Hook this up to an API route or form service (e.g. Resend, Formspree)
-    // to actually deliver submissions to codeandmotions@gmail.com.
-    setStatus("submitted");
+    const labels = contactServices.filter((s) => selectedServices.includes(s.id)).map((s) => s.label);
+    const payload = {
+      name: form.name,
+      email: form.email,
+      phone: form.phone,
+      message: form.message,
+      need: labels.length > 0 ? labels.join(", ") : "Not specified",
+      source: pathname || "/contact",
+      form: "contact-page",
+    };
+
+    const found = validateEnquiry(payload);
+    const firstProblem = Object.values(found)[0];
+    if (firstProblem) {
+      setError(firstProblem);
+      return;
+    }
+
+    setStatus("sending");
+    const result = await submitEnquiry({ ...payload, website: honeypot });
+    if (result.ok) {
+      setStatus("submitted");
+      return;
+    }
+    setStatus("idle");
+    setError(result.message);
   };
 
   if (status === "submitted") {
@@ -130,7 +158,7 @@ export default function ContactForm() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-8" noValidate>
+      <form onSubmit={handleSubmit} className="relative mt-8" noValidate>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="flex flex-col gap-5">
             <Field id={nameId} label="Your Name">
@@ -227,20 +255,39 @@ export default function ContactForm() {
           </div>
         </div>
 
+        {/* Honeypot: hidden from people and assistive tech; bots fill it. */}
+        <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+          <label>
+            Website
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+            />
+          </label>
+        </div>
+
         {error && (
           <p role="alert" className="mt-5 text-[13.5px] font-medium text-red-600">
-            {error}
+            {error}{" "}
+            <a href="mailto:codeandmotions@gmail.com" className="underline underline-offset-2">
+              codeandmotions@gmail.com
+            </a>
           </p>
         )}
 
         <motion.button
           type="submit"
+          disabled={status === "sending"}
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.98 }}
           transition={{ duration: 0.2, ease: easeOut }}
-          className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-(--color-blue) py-4 text-[15px] font-semibold text-white transition-colors hover:bg-(--color-ink) sm:w-auto sm:px-10"
+          className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-(--color-blue) py-4 text-[15px] font-semibold text-white transition-colors hover:bg-(--color-ink) disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:px-10"
         >
-          Send Message
+          {status === "sending" ? "Sending..." : "Send Message"}
           <Send
             size={17}
             className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"

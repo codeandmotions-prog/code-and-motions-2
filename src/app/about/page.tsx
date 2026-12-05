@@ -108,7 +108,6 @@ export default function AboutPage() {
           "@type": "PostalAddress",
           addressLocality: contactInfo.address.locality,
           addressRegion: contactInfo.address.region,
-          postalCode: contactInfo.address.postalCode,
           addressCountry: contactInfo.address.countryCode,
         },
         areaServed: [

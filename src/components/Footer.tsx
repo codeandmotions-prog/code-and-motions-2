@@ -2,7 +2,18 @@ import Link from "next/link";
 import Image from "next/image";
 import { services } from "@/data/services";
 import { contactInfo } from "@/data/contactInfo";
+import { aiServiceHref } from "@/data/aiServices";
 import SocialIcon, { type SocialNetwork } from "./SocialIcon";
+
+// Short labels for the AI pages; the last one is the AI-assisted planning software page.
+const aiLinks = [
+  { label: "AI Agents", href: aiServiceHref("ai-agent-development") },
+  { label: "AI Chatbots", href: aiServiceHref("ai-chatbot-development") },
+  { label: "AI Automation", href: aiServiceHref("ai-workflow-automation") },
+  { label: "Voice Agents", href: aiServiceHref("ai-voice-agent-development") },
+  { label: "AI Software & SaaS", href: aiServiceHref("ai-saas-development") },
+  { label: "AI Business Planning", href: "/services/software-development/ai-business-planning-software" },
+];
 
 const company = [
   { label: "About Us", href: "/about" },
@@ -21,11 +32,9 @@ const legalLinks = [
   { label: "Refund & Cancellation", href: "/refund-cancellation" },
 ];
 
+// Only profiles that are really ours. Add a network here once its URL is confirmed.
 const social: { label: string; href: string; network: SocialNetwork }[] = [
   { label: "Instagram", href: contactInfo.instagramUrl, network: "instagram" },
-  { label: "LinkedIn", href: "https://linkedin.com", network: "linkedin" },
-  { label: "X (Twitter)", href: "https://x.com", network: "x" },
-  { label: "Dribbble", href: "https://dribbble.com", network: "dribbble" },
 ];
 
 export default function Footer() {
@@ -34,7 +43,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-(--color-line) bg-(--color-surface)">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_0.9fr_0.9fr_1fr]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_0.9fr_0.9fr_0.8fr_1.1fr]">
           <div className="max-w-xs">
             <Image
               src="/images/logo-full.png"
@@ -44,16 +53,21 @@ export default function Footer() {
               className="h-16 w-auto"
             />
             <p className="mt-5 text-[14.5px] leading-relaxed text-(--color-ink-soft)">
-              A digital agency building websites, software and growth
-              solutions for ambitious brands.
+              An AI agency and software development company. AI agents,
+              automation, software, Shopify and web for businesses in the
+              USA, UK, Europe and Australia.
             </p>
           </div>
 
           <div>
-            <h3 className="text-[14px] font-semibold text-(--color-ink)">Company</h3>
+            <h3 className="text-[14px] font-semibold text-(--color-ink)">
+              <Link href="/services/ai-development" className="transition-colors hover:text-(--color-blue)">
+                AI Services
+              </Link>
+            </h3>
             <ul className="mt-4 space-y-3">
-              {company.map((item) => (
-                <li key={item.label}>
+              {aiLinks.map((item) => (
+                <li key={item.href}>
                   <Link
                     href={item.href}
                     className="text-[14.5px] text-(--color-ink-soft) transition-colors hover:text-(--color-ink)"
@@ -82,6 +96,22 @@ export default function Footer() {
           </div>
 
           <div>
+            <h3 className="text-[14px] font-semibold text-(--color-ink)">Company</h3>
+            <ul className="mt-4 space-y-3">
+              {company.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="text-[14.5px] text-(--color-ink-soft) transition-colors hover:text-(--color-ink)"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
             <h3 className="text-[14px] font-semibold text-(--color-ink)">Get in touch</h3>
             <ul className="mt-4 space-y-3 text-[14.5px] text-(--color-ink-soft)">
               <li>
@@ -93,6 +123,11 @@ export default function Footer() {
                 <Link href={contactInfo.phoneTel} className="hover:text-(--color-ink)">
                   {contactInfo.phoneDisplay}
                 </Link>
+              </li>
+              <li>
+                {contactInfo.addressDisplay}
+                <br />
+                Sydney, Australia
               </li>
             </ul>
             <div className="mt-5 flex items-center gap-3">

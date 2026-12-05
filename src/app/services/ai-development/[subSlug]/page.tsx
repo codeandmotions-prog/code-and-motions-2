@@ -6,6 +6,7 @@ import AiSubServiceHero from "@/components/services/ai-development/AiSubServiceH
 import ServiceDefinition from "@/components/services/detail/ServiceDefinition";
 import ServiceOverview from "@/components/services/detail/ServiceOverview";
 import ServiceFAQSection from "@/components/services/detail/ServiceFAQSection";
+import AiCrossLink from "@/components/services/ai-development/AiCrossLink";
 import ClosingCTA from "@/components/shared/ClosingCTA";
 import { aiSubServices, getAiSubService } from "@/data/aiDevelopment";
 
@@ -170,6 +171,8 @@ export default async function AiSubServicePage({ params }: AiSubServicePageProps
           heading={service.benefitsHeading}
           exampleWork={service.relatedLink}
         />
+
+        {service.crossLink && <AiCrossLink link={service.crossLink} />}
 
         <ServiceFAQSection faqs={service.faqs} heading={service.faqHeading} />
 

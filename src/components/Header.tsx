@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
   { label: "Home", href: "/" },
+  { label: "AI Services", href: "/services/ai-development" },
   { label: "Services", href: "/services" },
   { label: "Software", href: "/software" },
   { label: "Apps", href: "/apps" },
@@ -20,6 +22,10 @@ const navLinks = [
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
+  // On the homepage the button jumps to the enquiry form at the end of the page;
+  // everywhere else it opens the Contact page, which has its own form.
+  const startHref = pathname === "/" ? "#start-a-project" : "/contact";
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 8);
@@ -58,12 +64,12 @@ export default function Header() {
             />
           </Link>
 
-          <nav className="hidden lg:flex lg:items-center lg:gap-9" aria-label="Primary">
+          <nav className="hidden lg:flex lg:items-center lg:gap-5 xl:gap-9" aria-label="Primary">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-[15px] font-medium text-(--color-ink-soft) transition-colors hover:text-(--color-ink)"
+                className="whitespace-nowrap text-[15px] font-medium text-(--color-ink-soft) transition-colors hover:text-(--color-ink)"
               >
                 {link.label}
               </Link>
@@ -72,7 +78,7 @@ export default function Header() {
 
           <div className="hidden lg:block">
             <Link
-              href="#start-a-project"
+              href={startHref}
               className="inline-flex items-center rounded-full bg-(--color-ink) px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-(--color-blue)"
             >
               Get Started
@@ -114,7 +120,7 @@ export default function Header() {
                 </Link>
               ))}
               <Link
-                href="#start-a-project"
+                href={startHref}
                 onClick={() => setIsMenuOpen(false)}
                 className="mt-2 inline-flex items-center justify-center rounded-full bg-(--color-ink) px-6 py-3.5 text-[16px] font-semibold text-white"
               >

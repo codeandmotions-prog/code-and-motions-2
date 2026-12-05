@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import ServiceDetailHero from "@/components/services/detail/ServiceDetailHero";
 import ServiceDefinition from "@/components/services/detail/ServiceDefinition";
 import ServiceOverview from "@/components/services/detail/ServiceOverview";
+import AiCoreServicesGrid from "@/components/services/ai-development/AiCoreServicesGrid";
 import AiSubServicesGrid from "@/components/services/ai-development/AiSubServicesGrid";
 import AiProcessSteps from "@/components/services/ai-development/AiProcessSteps";
 import ServiceFAQSection from "@/components/services/detail/ServiceFAQSection";
@@ -57,6 +58,7 @@ export default function AiDevelopmentPage() {
     description: aiDevelopment.metaDescription,
     provider: {
       "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
       name: "Code & Motions",
       url: siteUrl,
     },
@@ -66,6 +68,11 @@ export default function AiDevelopmentPage() {
       "@type": "OfferCatalog",
       name: "AI Development Sub-Services",
       itemListElement: [
+        "AI Agents Development",
+        "AI Chatbots & Customer Support",
+        "AI Workflow Automation",
+        "AI Voice Agents",
+        "AI SaaS Development",
         "AI Video Development",
         "AI Website Development",
         "AI Image Creation",
@@ -154,6 +161,8 @@ export default function AiDevelopmentPage() {
           benefits={aiDevelopment.benefits}
           heading={aiDevelopment.benefitsHeading}
         />
+
+        <AiCoreServicesGrid />
 
         <AiSubServicesGrid />
 

@@ -60,7 +60,7 @@ export default function AiServicePage({ slug }: { slug: string }) {
     name: service.h1,
     serviceType: service.name,
     description: service.metaDescription,
-    provider: { "@type": "Organization", name: "Code & Motions", url: siteUrl },
+    provider: { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "Code & Motions", url: siteUrl },
     areaServed: ["United States", "United Kingdom", "Europe", "India", "Pakistan"],
     url: pageUrl,
     isPartOf: { "@type": "Service", name: "AI Development Services", url: `${siteUrl}/services/ai-development` },

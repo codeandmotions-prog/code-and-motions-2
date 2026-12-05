@@ -3,14 +3,14 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Calendar,
+  Bot,
   Code2,
-  Globe,
+  MessageSquare,
+  Mic,
   ShoppingBag,
   Sparkles,
-  Clapperboard,
-  TrendingUp,
   User,
+  Workflow,
 } from "lucide-react";
 import { motion, type Variants } from "framer-motion";
 import MotionStreaks from "./MotionStreaks";
@@ -35,13 +35,15 @@ const fadeUp: Variants = {
   },
 };
 
+// Each pill is a direct link to a real page, so the hero doubles as navigation
+// to the five detailed AI service pages plus the Shopify and web services.
 const servicePills = [
-  { label: "Software Development", icon: Code2, href: "/services/software-development" },
-  { label: "Web Development", icon: Globe, href: "/services/website-development" },
-  { label: "Shopify Solutions", icon: ShoppingBag, href: "/services/shopify-development" },
-  { label: "AI & SaaS", icon: Sparkles, href: "/services/ai-development" },
-  { label: "Video & Animation", icon: Clapperboard, href: "/services/video-animation" },
-  { label: "SEO & Digital Growth", icon: TrendingUp, href: "/services/seo" },
+  { label: "AI Agents", icon: Bot, href: "/services/ai-development/ai-agent-development" },
+  { label: "AI Automation", icon: Workflow, href: "/services/ai-development/ai-workflow-automation" },
+  { label: "AI Chatbots", icon: MessageSquare, href: "/services/ai-development/ai-chatbot-development" },
+  { label: "Voice Agents", icon: Mic, href: "/services/ai-development/ai-voice-agent-development" },
+  { label: "AI Software", icon: Code2, href: "/services/ai-development/ai-saas-development" },
+  { label: "Shopify & Websites", icon: ShoppingBag, href: "/services/shopify-development" },
 ];
 
 // Purely decorative — generic silhouettes, never presented as real people.
@@ -49,7 +51,7 @@ const avatarTones = ["#1547E0", "#22D3EE", "#0B1C4D", "#2F6BFF", "#7CE6F7"];
 
 export default function Hero({ serviceSearchItems = [] }: { serviceSearchItems?: ServiceSearchItem[] }) {
   return (
-    <section className="relative overflow-hidden bg-(--color-navy-deep)">
+    <section data-track-section="hero" className="relative overflow-hidden bg-(--color-navy-deep)">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -60,7 +62,7 @@ export default function Hero({ serviceSearchItems = [] }: { serviceSearchItems?:
       />
       <MotionStreaks className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 opacity-[0.06] lg:h-[26rem] lg:w-[26rem]" />
 
-      <div className="relative mx-auto max-w-4xl px-6 pb-24 pt-16 text-center lg:px-10 lg:pb-32 lg:pt-24">
+      <div className="relative mx-auto max-w-5xl px-6 pb-24 pt-16 text-center lg:px-10 lg:pb-32 lg:pt-24">
         {/* service search */}
         <motion.div
           initial={{ y: 16 }}
@@ -94,8 +96,8 @@ export default function Hero({ serviceSearchItems = [] }: { serviceSearchItems?:
               ))}
             </div>
             <span className="text-left text-[12.5px] leading-snug text-white/75 sm:text-[13px]">
-              <span className="font-bold text-white">One accountable team</span>
-              {" "}— software, web, Shopify, video, design &amp; SEO
+              <span className="font-bold text-white">AI agency</span>
+              {" "}and software development company
             </span>
           </motion.div>
 
@@ -117,11 +119,11 @@ export default function Hero({ serviceSearchItems = [] }: { serviceSearchItems?:
           initial="hidden"
           animate="show"
           transition={{ delay: 0.22 }}
-          className="mx-auto mt-9 max-w-3xl text-[38px] font-extrabold leading-[1.08] tracking-[-0.02em] text-white sm:text-[52px] sm:leading-[1.06] lg:text-[62px]"
+          className="mx-auto mt-9 max-w-4xl text-[34px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white sm:text-[46px] sm:leading-[1.08] lg:text-[56px]"
         >
-          <span className="block">We Build Digital Solutions</span>
+          <span className="block text-balance">An AI Agency That Takes Your Idea</span>
           <span
-            className="block"
+            className="block text-balance"
             style={{
               background: "linear-gradient(100deg, #22D3EE 15%, #7CE6F7 85%)",
               WebkitBackgroundClip: "text",
@@ -129,7 +131,7 @@ export default function Hero({ serviceSearchItems = [] }: { serviceSearchItems?:
               color: "transparent",
             }}
           >
-            That Grow Your Business
+            to a Complete Digital Solution
           </span>
         </motion.h1>
 
@@ -139,12 +141,11 @@ export default function Hero({ serviceSearchItems = [] }: { serviceSearchItems?:
           initial="hidden"
           animate="show"
           transition={{ delay: 0.34 }}
-          className="mx-auto mt-6 max-w-2xl text-[15.5px] leading-relaxed text-white/70 sm:text-[16.5px]"
+          className="mx-auto mt-6 max-w-2xl text-balance text-[15.5px] leading-relaxed text-white/70 sm:text-[16.5px]"
         >
-          Code &amp; Motions is a full-service digital solutions agency delivering
-          custom software, websites, Shopify solutions, AI-powered
-          products, creative design, animation, and SEO for businesses
-          across the USA, UK, and Europe.
+          We build AI agents, workflow automation, chatbots, voice agents and AI
+          software, plus the websites and Shopify stores around them, for
+          businesses in the USA, UK, Europe and Australia.
         </motion.p>
 
         {/* service pills */}
@@ -184,20 +185,30 @@ export default function Hero({ serviceSearchItems = [] }: { serviceSearchItems?:
             href="#start-a-project"
             className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-(--color-blue) px-7 py-4 text-[15px] font-semibold text-white transition-colors hover:bg-(--color-cyan) hover:text-(--color-ink) sm:w-auto"
           >
-            Request a Quote
+            Book a Free AI Consultation
             <ArrowRight
               size={18}
               className="transition-transform duration-300 group-hover:translate-x-1"
             />
           </Link>
           <Link
-            href="/contact"
+            href="/services/ai-development"
             className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-4 text-[15px] font-semibold text-white transition-colors hover:border-white sm:w-auto"
           >
-            <Calendar size={17} />
-            Book Free Consultation
+            <Sparkles size={17} aria-hidden="true" />
+            Explore AI Services
           </Link>
         </motion.div>
+
+        <motion.p
+          variants={fadeUp}
+          initial="hidden"
+          animate="show"
+          transition={{ delay: 0.68 }}
+          className="mt-5 text-[13px] text-white/60"
+        >
+          Free consultation. We reply within 24 hours, Monday to Saturday.
+        </motion.p>
 
         {/* subtle brand mark, preserved */}
         <motion.p
@@ -205,7 +216,7 @@ export default function Hero({ serviceSearchItems = [] }: { serviceSearchItems?:
           initial="hidden"
           animate="show"
           transition={{ delay: 0.72 }}
-          className="mt-12 text-[11px] font-semibold uppercase tracking-[0.32em] text-white/25"
+          className="mt-10 text-[11px] font-semibold uppercase tracking-[0.32em] text-white/25"
         >
           Design &middot; Develop &middot; Grow
         </motion.p>

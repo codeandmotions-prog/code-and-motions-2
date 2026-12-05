@@ -20,11 +20,10 @@ export const contactInfo = {
   address: {
     locality: "Sargodha",
     region: "Punjab",
-    postalCode: "40100",
     country: "Pakistan",
     countryCode: "PK",
   },
-  addressDisplay: "Sargodha 40100, Pakistan",
+  addressDisplay: "Sargodha, Pakistan",
   /** Monday to Saturday, 9 AM to 5 PM Pakistan time (UTC+5); Sunday closed. */
   hoursDisplay: "Mon–Sat, 9 AM–5 PM (Pakistan time)",
   hoursNote: "Sunday closed",

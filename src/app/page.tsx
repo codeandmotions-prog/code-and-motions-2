@@ -2,14 +2,17 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
-import CTA from "@/components/CTA";
-import HeroProjectCTA from "@/components/home/HeroProjectCTA";
+import ClosingEnquiry from "@/components/home/ClosingEnquiry";
+import TrackClicks from "@/components/home/TrackClicks";
 import PlatformsMarquee from "@/components/home/PlatformsMarquee";
-import WhyWorkWithUs from "@/components/home/WhyWorkWithUs";
-import ByTheNumbers from "@/components/home/ByTheNumbers";
-import BusinessPlanningSolutions from "@/components/home/BusinessPlanningSolutions";
+import WhenAiFits from "@/components/home/WhenAiFits";
+import BuildLaunchGrow from "@/components/home/BuildLaunchGrow";
+import WhatWeHaveBuilt from "@/components/home/WhatWeHaveBuilt";
+import HomeFaq from "@/components/home/HomeFaq";
 import AiServicesShowcase from "@/components/home/AiServicesShowcase";
 import { contactInfo } from "@/data/contactInfo";
+import { aiServiceHref, aiServices } from "@/data/aiServices";
+import { homeFaqs } from "@/data/homeFaqs";
 import { getServiceSearchItems } from "@/data/serviceSearchIndex";
 
 const siteUrl = "https://codeandmotions.com";
@@ -52,24 +55,81 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  // One business entity, identified by the same @id the Contact and About pages
+  // use, so search engines and AI assistants read them as one organisation.
+  // Every value is on the visible page or in contactInfo.ts. The street line is
+  // not available, so none is published, and no postal code is published.
   const organizationJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "ProfessionalService",
+    "@id": `${siteUrl}/#organization`,
     name: "Code & Motions",
     url: siteUrl,
     logo: `${siteUrl}/images/logo-full.png`,
     description:
-      "Code & Motions is a digital solutions agency and web and software development company offering software development, website development, Shopify development, AI development, video & animation, graphic design and SEO.",
+      "AI agency and software development company. AI agents, workflow automation, chatbots, voice agents and AI software, plus Shopify, websites, SEO, design and animation, for businesses in the USA, UK, Europe and Australia.",
     slogan: "Design, Develop, Grow.",
+    email: contactInfo.email,
+    telephone: contactInfo.phoneDisplay,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: contactInfo.address.locality,
+      addressRegion: contactInfo.address.region,
+      addressCountry: contactInfo.address.countryCode,
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "09:00",
+        closes: "17:00",
+      },
+    ],
+    areaServed: ["United States", "United Kingdom", "Europe", "Australia"],
     sameAs: [contactInfo.instagramUrl],
-    areaServed: ["United States", "United Kingdom", "Europe"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "AI services",
+      itemListElement: [
+        ...aiServices.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: service.name,
+            url: `${siteUrl}${aiServiceHref(service.slug)}`,
+          },
+        })),
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "AI-Powered Business Planning",
+            url: `${siteUrl}/services/software-development/ai-business-planning-software`,
+          },
+        },
+      ],
+    },
   };
 
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
     name: "Code & Motions",
     url: siteUrl,
+    inLanguage: "en",
+    publisher: { "@id": `${siteUrl}/#organization` },
+  };
+
+  // Mirrors the visible FAQ section word for word (both read from homeFaqs).
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: homeFaqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
   };
 
   return (
@@ -82,18 +142,23 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
 
+      <TrackClicks />
       <Header />
 
       <main id="main" className="flex-1">
         <Hero serviceSearchItems={getServiceSearchItems()} />
-        <HeroProjectCTA />
-        <PlatformsMarquee />
-        <WhyWorkWithUs />
-        <ByTheNumbers />
-        <CTA />
-        <BusinessPlanningSolutions />
         <AiServicesShowcase />
+        <PlatformsMarquee />
+        <WhenAiFits />
+        <BuildLaunchGrow />
+        <WhatWeHaveBuilt />
+        <HomeFaq />
+        <ClosingEnquiry />
       </main>
 
       <Footer />

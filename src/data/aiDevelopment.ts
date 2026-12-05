@@ -59,6 +59,8 @@ export type AiSubService = {
   faqHeading: string;
   faqs: AiFaq[];
   relatedLink: AiRelatedLink;
+  /** Optional pointer to a sibling page on a neighbouring topic, shown after the overview. */
+  crossLink?: AiRelatedLink;
   /** Direct-answer AEO definition block, rendered right after the hero. */
   whatIsQuestion?: string;
   whatIsAnswer?: string;
@@ -543,6 +545,11 @@ export const aiSubServices: AiSubService[] = [
       label: "LabNova",
       href: "/software/labnova",
       description: "Our own laboratory management software — the real-world experience behind our AI Agents for Laboratories.",
+    },
+    crossLink: {
+      label: "AI Agent Development",
+      href: "/services/ai-development/ai-agent-development",
+      description: "Custom AI agents for support, operations and sales in any kind of business.",
     },
     whatIsQuestion: "What Are AI Agents for Healthcare, Laboratories & Schools?",
     whatIsAnswer:

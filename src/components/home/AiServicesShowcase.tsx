@@ -1,33 +1,49 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { motion, MotionConfig, type Variants } from "framer-motion";
+import { RevealGroup, RevealItem } from "./Reveal";
 import { aiServiceHref, aiServices } from "@/data/aiServices";
+import { aiBusinessPlanningSoftware } from "@/data/subServices/planning/aiBusinessPlanning";
 import ServiceCardShell from "@/components/services/card/ServiceCardShell";
+import { illustrationKeyFor } from "@/components/services/card/ServiceIllustration";
 
-const easeOut = [0.22, 1, 0.36, 1] as const;
-
-const container: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
+// The sixth card is the AI-powered planning software page. It replaces the old
+// ten-card planning block on the homepage; the ten planning pages stay live and
+// are still listed on the Software Development page.
+const planningCard = {
+  slug: aiBusinessPlanningSoftware.slug,
+  name: aiBusinessPlanningSoftware.name,
+  icon: aiBusinessPlanningSoftware.icon,
+  description: aiBusinessPlanningSoftware.shortDescription,
+  illustration: illustrationKeyFor(aiBusinessPlanningSoftware.slug, "software-development"),
+  chips: ["Forecasting", "Explanations", "Approvals"],
+  href: `/services/software-development/${aiBusinessPlanningSoftware.slug}`,
+  label: `Explore ${aiBusinessPlanningSoftware.name}`,
 };
 
-const rise: Variants = {
-  hidden: { opacity: 0, y: 26 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: easeOut } },
-};
+const cards = [
+  ...aiServices.map((service) => ({
+    slug: service.slug,
+    name: service.name,
+    icon: service.icon,
+    description: service.cardDescription,
+    illustration: `ai-kind-${service.kind}`,
+    chips: service.cardTags,
+    href: aiServiceHref(service.slug),
+    label: `Explore ${service.name}`,
+  })),
+  planningCard,
+];
 
 /**
- * Homepage showcase for the five AI services. Each card is one link to its
- * own page. Layout: 1 column on phones, 2 on tablets (last card spans both),
- * and on desktop a 3 + 2 arrangement.
+ * Homepage showcase for the six AI services. Each card is one link to its
+ * own page. Layout: 1 column on phones, 2 on tablets, 3 on desktop.
  */
 export default function AiServicesShowcase() {
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <section
         id="ai-services"
+        data-track-section="ai_services"
         aria-labelledby="ai-services-heading"
         className="relative overflow-hidden bg-white py-20 lg:py-28"
       >
@@ -36,61 +52,45 @@ export default function AiServicesShowcase() {
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-(--color-blue)/30 to-transparent"
         />
         <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
-          <motion.div
-            variants={container}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-            className="max-w-3xl"
-          >
-            <motion.p variants={rise} className="text-[13px] font-semibold uppercase tracking-[0.14em] text-(--color-blue)">
+          <RevealGroup className="max-w-3xl">
+            <RevealItem as="p" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-(--color-blue)">
               AI services
-            </motion.p>
-            <motion.h2
-              variants={rise}
+            </RevealItem>
+            <RevealItem
+              as="h2"
               id="ai-services-heading"
               className="mt-4 text-[32px] font-extrabold leading-[1.12] tracking-[-0.02em] text-(--color-ink) sm:text-[42px] lg:text-[48px]"
             >
               AI Built Around How Your Business Actually Works
-            </motion.h2>
-            <motion.p variants={rise} className="mt-5 text-[16.5px] leading-relaxed text-(--color-ink-soft)">
+            </RevealItem>
+            <RevealItem as="p" className="mt-5 text-[16.5px] leading-relaxed text-(--color-ink-soft)">
               Practical AI for support, operations and product: agents, chatbots, workflow automation, voice and
               SaaS. Each one is scoped to a real job, tested on your own data and honest about its limits.
-            </motion.p>
-          </motion.div>
+            </RevealItem>
+          </RevealGroup>
 
-          <motion.ul
-            variants={container}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-            className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-6"
-          >
-            {aiServices.map((service, index) => {
-              const Icon = service.icon;
-              // Desktop: first three cards take 2 of 6 columns, last two take 3 of 6.
-              const span = index < 3 ? "lg:col-span-2" : "lg:col-span-3";
-              // Tablet: odd one out (the fifth card) spans both columns.
-              const tablet = index === aiServices.length - 1 ? "sm:col-span-2" : "";
+          <RevealGroup as="ul" className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-6">
+            {cards.map((card) => {
+              const Icon = card.icon;
               return (
-                <motion.li key={service.slug} variants={rise} className={`${span} ${tablet}`}>
+                <RevealItem as="li" key={card.slug} className="lg:col-span-2">
                   <ServiceCardShell
-                    name={service.name}
-                    description={service.cardDescription}
+                    name={card.name}
+                    description={card.description}
                     icon={Icon}
-                    illustration={`ai-kind-${service.kind}`}
-                    chips={service.cardTags}
-                    chipsLabel={`${service.name} highlights`}
-                    href={aiServiceHref(service.slug)}
-                    cta={{ label: `Explore ${service.name}` }}
+                    illustration={card.illustration}
+                    chips={card.chips}
+                    chipsLabel={`${card.name} highlights`}
+                    href={card.href}
+                    cta={{ label: card.label }}
                     overlayLink
                   />
-                </motion.li>
+                </RevealItem>
               );
             })}
-          </motion.ul>
+          </RevealGroup>
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-5 rounded-3xl border border-(--color-line) bg-(--color-surface) p-7 sm:flex-row sm:items-center">
+          <div className="mt-12 flex flex-col items-start justify-between gap-5 rounded-3xl border border-(--color-line) bg-(--color-surface) p-7 lg:flex-row lg:items-center">
             <div>
               <h3 className="text-[20px] font-extrabold text-(--color-ink)">Not sure where AI would help first?</h3>
               <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-(--color-ink-soft)">
@@ -98,16 +98,24 @@ export default function AiServicesShowcase() {
                 right answer.
               </p>
             </div>
-            <Link
-              href="/contact"
-              className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-(--color-ink) px-7 py-4 text-[15px] font-semibold text-white transition-colors hover:bg-(--color-blue) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-blue)"
-            >
-              Talk to Us
-              <ArrowRight size={18} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
+            <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+              <Link
+                href="/services/ai-development"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-(--color-ink)/20 px-7 py-4 text-[15px] font-semibold text-(--color-ink) transition-colors hover:border-(--color-blue) hover:text-(--color-blue) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-blue)"
+              >
+                See All AI Services
+              </Link>
+              <Link
+                href="#start-a-project"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-(--color-ink) px-7 py-4 text-[15px] font-semibold text-white transition-colors hover:bg-(--color-blue) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-blue)"
+              >
+                Talk to Us
+                <ArrowRight size={18} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
-    </MotionConfig>
+    </>
   );
 }
