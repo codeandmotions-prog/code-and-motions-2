@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const knownContentChanges: Record<string, Date> = {
     [siteUrl]: new Date("2026-12-05"),
     [`${siteUrl}/services/ai-development`]: new Date("2026-12-05"),
+    [`${siteUrl}/software`]: new Date("2026-12-19"),
   };
 
   const staticRoutes: MetadataRoute.Sitemap = [

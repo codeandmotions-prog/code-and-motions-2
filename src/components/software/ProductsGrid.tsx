@@ -1,41 +1,30 @@
-"use client";
-
-import { motion, type Variants } from "framer-motion";
 import { softwareProducts } from "@/data/softwareProducts";
 import ProductCard from "./ProductCard";
 
-const easeOut = [0.22, 1, 0.36, 1] as const;
-
-const container: Variants = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.1 },
-  },
-};
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: easeOut },
-  },
-};
-
+/**
+ * Server-rendered product list. Cards are plain HTML from the first byte: no
+ * hidden "before animation" state, so the product names and descriptions are
+ * visible to people, to crawlers that do not run JavaScript, and to AI
+ * systems that read the raw page.
+ */
 export default function ProductsGrid() {
+  // While there is only one product, show it as a wide feature card instead of
+  // one narrow card in an otherwise empty three-column grid.
+  const single = softwareProducts.length === 1;
+
   return (
-    <motion.div
-      variants={container}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
-      className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7"
+    <ul
+      className={
+        single
+          ? "grid grid-cols-1 gap-6"
+          : "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7"
+      }
     >
       {softwareProducts.map((product) => (
-        <motion.div key={product.slug} variants={item} className="h-full">
-          <ProductCard product={product} />
-        </motion.div>
+        <li key={product.slug} className="h-full">
+          <ProductCard product={product} featured={single} />
+        </li>
       ))}
-    </motion.div>
+    </ul>
   );
 }

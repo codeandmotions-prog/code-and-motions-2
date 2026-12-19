@@ -80,6 +80,28 @@ export type SoftwareProduct = {
   tagline: string;
   /** Secondary hero line, e.g. "Complete. Secure. Simple." */
   heroTagline: string;
+  /**
+   * Plain-words product category shown on the /software hub and used in image
+   * alt text, e.g. "Laboratory management software". Name what the product is,
+   * and only call it "AI-powered" if it really has AI features.
+   */
+  category: string;
+  /** One factual sentence: what the product does. Used in the hub "at a glance" table. */
+  whatItDoes: string;
+  /** Short "who it is for" line for the hub card and table. */
+  bestFor: string;
+  /** Three or four genuine capabilities shown on the hub card (must exist in `features`). */
+  highlights: string[];
+  /** Plain-words platform line for the hub table, e.g. "Windows desktop". */
+  platformLabel: string;
+  /**
+   * Optional commercial facts for the hub. Leave undefined until they are
+   * confirmed: the hub only shows a trial or pricing row when these are set,
+   * so nothing is promised before it is true. Example: "7-day free trial, no card".
+   */
+  trialSummary?: string;
+  /** Example: "From $X per month". Same rule as `trialSummary`. */
+  pricingSummary?: string;
   /** One or two sentences used in hero / cards / homepage feature spot */
   shortDescription: string;
   /** Longer paragraph used in the "About" section of the detail page */
@@ -127,6 +149,17 @@ const labnova: SoftwareProduct = {
   name: "LabNova",
   tagline: "Smart Laboratory Management System",
   heroTagline: "Complete. Secure. Simple.",
+  category: "Laboratory management software",
+  whatItDoes:
+    "Manages patients, doctors, test results and printed reports for a laboratory in one system.",
+  bestFor: "Diagnostic, pathology and clinical laboratories",
+  highlights: [
+    "Patient, doctor and technician management",
+    "Test and result entry with critical-result alerts",
+    "Professional report generation and direct printing",
+    "SMS and WhatsApp notifications when reports are ready",
+  ],
+  platformLabel: "Windows desktop",
   shortDescription:
     "LabNova is a Windows desktop laboratory management software built to simplify and automate laboratory operations.",
   description:
