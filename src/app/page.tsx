@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/images/logo-full.png",
+        url: "/images/logo-full-v2.png",
         width: 1262,
         height: 696,
         alt: "Code & Motions logo",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: "AI Agency: Agents, Automation & Software | Code & Motions",
     description:
       "AI agency and software development company. AI agents, automation, chatbots and AI software, plus Shopify and web, for the USA, UK, Europe and Australia.",
-    images: ["/images/logo-full.png"],
+    images: ["/images/logo-full-v2.png"],
   },
 };
 
@@ -65,7 +65,7 @@ export default function Home() {
     "@id": `${siteUrl}/#organization`,
     name: "Code & Motions",
     url: siteUrl,
-    logo: `${siteUrl}/images/logo-full.png`,
+    logo: `${siteUrl}/images/logo-full-v2.png`,
     description:
       "AI agency and software development company. AI agents, workflow automation, chatbots, voice agents and AI software, plus Shopify, websites, SEO, design and animation, for businesses in the USA, UK, Europe and Australia.",
     slogan: "Design, Develop, Grow.",
@@ -104,7 +104,7 @@ export default function Home() {
           itemOffered: {
             "@type": "Service",
             name: "AI-Powered Business Planning",
-            url: `${siteUrl}/services/software-development/ai-business-planning-software`,
+            url: `${siteUrl}/services/ai-development/ai-business-planning-software`,
           },
         },
       ],

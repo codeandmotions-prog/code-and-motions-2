@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/images/logo-full.png",
+        url: "/images/logo-full-v2.png",
         width: 1262,
         height: 696,
         alt: "Code & Motions logo",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: pageTitle,
     description: socialDescription,
-    images: ["/images/logo-full.png"],
+    images: ["/images/logo-full-v2.png"],
   },
 };
 
@@ -99,7 +99,7 @@ export default function AboutPage() {
         name: "Code & Motions",
         alternateName: "Code and Motions",
         url: siteUrl,
-        logo: `${siteUrl}/images/logo-full.png`,
+        logo: `${siteUrl}/images/logo-full-v2.png`,
         description: `Code & Motions is a software house and digital agency in Sargodha, Pakistan, with ${aboutFacts.yearsOfExperience} years of experience in software development, web development, Shopify development, AI, video & animation, graphic design and SEO.`,
         slogan: "Design, Develop, Grow.",
         email: contactInfo.email,

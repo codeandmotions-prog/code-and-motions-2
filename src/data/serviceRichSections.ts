@@ -117,7 +117,7 @@ export const softwareDevelopmentRichSections: ServiceRichSections = {
     serviceCards: true,
     heading: "Custom Software Development Services We Offer",
     intro:
-      "Seven areas of work, from building a first product to connecting and automating the systems you already run.",
+      "Six areas of work, from building a first product to connecting and automating the systems you already run.",
     items: [
       {
         title: "Custom Software Development",
@@ -150,17 +150,6 @@ export const softwareDevelopmentRichSections: ServiceRichSections = {
         link: {
           label: "ERP integration services",
           href: "/services/software-development/erp-integration-services",
-        },
-      },
-      {
-        title: "AI Software Development",
-        art: "svc-sw-ai",
-        icon: "ai",
-        description:
-          "AI-powered features and applications, from intelligent workflows to assistants built into your own product.",
-        link: {
-          label: "AI software development",
-          href: "/services/ai-development/ai-software-development",
         },
       },
       {
@@ -211,16 +200,15 @@ export const softwareDevelopmentRichSections: ServiceRichSections = {
   },
 
   industryGroup: {
-    heading: "Industry-Specific and AI Software We Build",
+    heading: "Industry-Specific Software We Build",
     subheading:
-      "Specialist software for healthcare, laboratories, retail, security and education, plus AI-powered applications. Each has its own dedicated page.",
+      "Specialist software for healthcare, laboratories, retail, security and education. Each has its own dedicated page.",
     slugs: [
       "medical-hospital-software-development",
       "laboratory-software-development",
       "retail-shop-software-development",
       "cybersecurity-software-development",
       "school-software-development",
-      "ai-software-development",
     ],
   },
 
@@ -237,7 +225,6 @@ export const softwareDevelopmentRichSections: ServiceRichSections = {
       "sales-operations-planning-software",
       "retail-wholesale-planning-software",
       "business-analytics-reporting-software",
-      "ai-business-planning-software",
       "erp-integration-services",
     ],
   },
@@ -778,7 +765,6 @@ export const videoAnimationPageSections: PageSection[] = [
       "promotional-video-production",
       "corporate-video-production",
       "social-media-videos",
-      "ai-video-automation",
     ],
   },
   {

@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/images/logo-full.png",
+        url: "/images/logo-full-v2.png",
         width: 1262,
         height: 696,
         alt: "Code & Motions — SaaS MVP Cost & Timeline Estimator",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     title: "Free SaaS MVP Cost & Timeline Estimator | Code & Motions",
     description:
       "Answer a few questions about your project and get a real SaaS MVP cost and timeline range — major cost drivers, considerations, and priorities. Free, instant, no signup.",
-    images: ["/images/logo-full.png"],
+    images: ["/images/logo-full-v2.png"],
   },
 };
 

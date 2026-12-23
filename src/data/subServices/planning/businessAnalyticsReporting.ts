@@ -253,7 +253,7 @@ export const businessAnalyticsReportingSoftware: SubService = {
     },
     {
       label: "AI-Powered Business Planning",
-      href: "/services/software-development/ai-business-planning-software",
+      href: "/services/ai-development/ai-business-planning-software",
       description: "Ask questions of your planning data in plain language.",
     },
   ],

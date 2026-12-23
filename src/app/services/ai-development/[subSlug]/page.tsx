@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: AiSubServicePageProps): Promi
       locale: "en_US",
       images: [
         {
-          url: "/images/logo-full.png",
+          url: "/images/logo-full-v2.png",
           width: 1262,
           height: 696,
           alt: "Code & Motions logo",
@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: AiSubServicePageProps): Promi
       card: "summary_large_image",
       title: `${service.seoTitle} | Code & Motions`,
       description: service.metaDescription,
-      images: ["/images/logo-full.png"],
+      images: ["/images/logo-full-v2.png"],
     },
   };
 }

@@ -12,7 +12,7 @@ const aiLinks = [
   { label: "AI Automation", href: aiServiceHref("ai-workflow-automation") },
   { label: "Voice Agents", href: aiServiceHref("ai-voice-agent-development") },
   { label: "AI Software & SaaS", href: aiServiceHref("ai-saas-development") },
-  { label: "AI Business Planning", href: "/services/software-development/ai-business-planning-software" },
+  { label: "AI Business Planning", href: "/services/ai-development/ai-business-planning-software" },
 ];
 
 const company = [
@@ -44,8 +44,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_0.9fr_0.9fr_0.8fr_1.1fr]">
           <div className="max-w-xs">
             <Image
-              src="/images/logo-full.png"
-              alt="Code & Motions — Design, Develop, Grow."
+              src="/images/logo-full-v2.png"
+              alt="Code & Motions — AI Agency"
               width={1262}
               height={696}
               className="h-16 w-auto"

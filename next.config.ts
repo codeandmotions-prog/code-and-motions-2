@@ -14,6 +14,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        // AI-Powered Business Planning moved from Software Development to the
+        // AI Services section. Permanent (308) so search engines follow it.
+        source: "/services/software-development/ai-business-planning-software",
+        destination: "/services/ai-development/ai-business-planning-software",
+        permanent: true,
+      },
+      {
         // The Short/Reels/TikTok page was folded into Social Media Videos.
         // Permanent (308) so search engines move to the new address.
         source: "/services/video-animation/short-reels-tiktok-videos",

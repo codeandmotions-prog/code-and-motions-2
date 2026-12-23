@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     siteName: "Code & Motions",
     images: [
       {
-        url: "/images/logo-full.png",
+        url: "/images/logo-full-v2.png",
         width: 1262,
         height: 696,
         alt: "Code & Motions logo",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${pageTitle} | Code & Motions`,
     description: pageDescription,
-    images: ["/images/logo-full.png"],
+    images: ["/images/logo-full-v2.png"],
   },
 };
 
@@ -113,7 +113,7 @@ export default function SoftwareListingPage() {
     "@id": organizationId,
     name: "Code & Motions",
     url: siteUrl,
-    logo: `${siteUrl}/images/logo-full.png`,
+    logo: `${siteUrl}/images/logo-full-v2.png`,
   };
 
   return (

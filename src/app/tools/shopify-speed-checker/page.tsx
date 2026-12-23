@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/images/logo-full.png",
+        url: "/images/logo-full-v2.png",
         width: 1262,
         height: 696,
         alt: "Code & Motions — Shopify Speed & App Bloat Checker",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     title: "Free Shopify Speed Checker & App Bloat Checker | Code & Motions",
     description:
       "Run a real Shopify store speed test and find out which apps and scripts are slowing it down. Free, instant, no signup required.",
-    images: ["/images/logo-full.png"],
+    images: ["/images/logo-full-v2.png"],
   },
 };
 

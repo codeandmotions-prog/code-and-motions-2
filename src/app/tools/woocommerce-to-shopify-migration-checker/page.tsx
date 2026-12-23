@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/images/logo-full.png",
+        url: "/images/logo-full-v2.png",
         width: 1262,
         height: 696,
         alt: "Code & Motions — WooCommerce to Shopify Migration Checker",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     title: "Free WooCommerce to Shopify Migration Checker | Code & Motions",
     description:
       "Answer a few questions and get your Shopify migration readiness score — main risks, data and SEO considerations, and clear next steps. Free, instant, no signup.",
-    images: ["/images/logo-full.png"],
+    images: ["/images/logo-full-v2.png"],
   },
 };
 

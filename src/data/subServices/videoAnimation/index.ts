@@ -11,7 +11,6 @@ import { saasProductDemoVideos } from "./saasProductDemoVideos";
 import { promotionalVideoProduction } from "./promotionalVideos";
 import { corporateVideoProduction } from "./corporateVideoProduction";
 import { socialMediaVideoProduction } from "./socialMediaVideos";
-import { aiVideoAutomation } from "./aiVideoAutomation";
 
 /**
  * Sub-services nested under /services/video-animation/{slug}.
@@ -26,9 +25,9 @@ import { aiVideoAutomation } from "./aiVideoAutomation";
  *
  * The earlier Short/Reels/TikTok page was folded into Social Media Videos; its
  * old URL redirects there (see next.config.ts).
- *
- * "AI Video Automation" has no page here. It reuses the existing page at
- * /services/ai-development/ai-video-development through externalHref.
+
+ * AI video work (AI Video Automation) is listed with the AI Services, at
+ * /services/ai-development/ai-video-development, not here.
  */
 export const videoAnimationSubServices: SubService[] = [
   twoDAnimationServices,
@@ -43,5 +42,4 @@ export const videoAnimationSubServices: SubService[] = [
   promotionalVideoProduction,
   corporateVideoProduction,
   socialMediaVideoProduction,
-  aiVideoAutomation,
 ];

@@ -1,13 +1,11 @@
-import { Stethoscope, FlaskConical, Store, ShieldCheck, GraduationCap, Cpu } from "lucide-react";
+import { Stethoscope, FlaskConical, Store, ShieldCheck, GraduationCap } from "lucide-react";
 import type { SubService } from "../subServiceTypes";
 
 /**
  * Sub-services nested under /services/software-development/{slug}.
  *
- * "AI Software Development" deliberately has no dedicated page here —
- * it already has one at /services/ai-development/ai-software-development
- * (built in the AI Development pass). Its card reuses that page via
- * externalHref instead of generating a near-duplicate.
+ * AI software work (AI Software Development, AI Business Planning) is listed
+ * with the AI Services, under /services/ai-development/, not here.
  */
 export const softwareDevelopmentSubServices: SubService[] = [
   {
@@ -469,18 +467,5 @@ export const softwareDevelopmentSubServices: SubService[] = [
       href: "/services/ai-development/ai-agents",
       description: "Our dedicated AI agents service — for schools that want AI-driven automation on top of custom software.",
     },
-  },
-  // AI Software Development already has its own full dedicated page at
-  // /services/ai-development/ai-software-development (built in the AI
-  // Development pass). Reusing it here rather than creating a duplicate.
-  {
-    slug: "ai-software-development",
-    name: "AI Software Development",
-    shortDescription:
-      "Custom software with AI built into the core product — from a single AI-powered feature to a full application built around an AI workflow.",
-    tags: ["AI software development", "custom AI software", "AI-powered software"],
-    icon: Cpu,
-    gradient: "linear-gradient(155deg, #0B1C4D 0%, #142B6B 55%, #22D3EE 100%)",
-    externalHref: "/services/ai-development/ai-software-development",
   },
 ];

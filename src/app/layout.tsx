@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     siteName: "Code & Motions",
     images: [
       {
-        url: "/images/logo-full.png",
+        url: "/images/logo-full-v2.png",
         width: 1262,
         height: 696,
         alt: "Code & Motions logo",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     title: "Code & Motions — Design, Develop, Grow.",
     description:
       "We build digital experiences that move businesses forward: web, software, Shopify, SEO, design and video.",
-    images: ["/images/logo-full.png"],
+    images: ["/images/logo-full-v2.png"],
   },
   alternates: {
     canonical: siteUrl,

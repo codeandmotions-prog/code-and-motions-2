@@ -53,7 +53,7 @@ export default function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 transition-[height] duration-300 lg:px-10 h-20 lg:h-24">
           <Link href="/" className="flex shrink-0 items-center" aria-label="Code & Motions home">
             <Image
-              src="/images/logo-header.png"
+              src="/images/logo-header-v2.png"
               alt="Code & Motions"
               width={1262}
               height={610}

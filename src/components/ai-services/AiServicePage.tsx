@@ -36,13 +36,13 @@ export function aiServiceMetadata(slug: string): Metadata {
       type: "website",
       siteName: "Code & Motions",
       locale: "en_US",
-      images: [{ url: "/images/logo-full.png", width: 1262, height: 696, alt: "Code & Motions logo" }],
+      images: [{ url: "/images/logo-full-v2.png", width: 1262, height: 696, alt: "Code & Motions logo" }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${service.seoTitle} | Code & Motions`,
       description: service.metaDescription,
-      images: ["/images/logo-full.png"],
+      images: ["/images/logo-full-v2.png"],
     },
   };
 }

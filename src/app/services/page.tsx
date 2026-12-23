@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/images/logo-full.png",
+        url: "/images/logo-full-v2.png",
         width: 1262,
         height: 696,
         alt: "Code & Motions logo",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     title: "Digital Services | Code & Motions",
     description:
       "Software development, website development, Shopify, AI development, design, video and SEO — complete digital services for businesses in the USA, UK and Europe.",
-    images: ["/images/logo-full.png"],
+    images: ["/images/logo-full-v2.png"],
   },
 };
 

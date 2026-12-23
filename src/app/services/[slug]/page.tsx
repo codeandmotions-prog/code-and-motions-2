@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: ServiceDetailPageProps): Prom
       locale: "en_US",
       images: [
         {
-          url: "/images/logo-full.png",
+          url: "/images/logo-full-v2.png",
           width: 1262,
           height: 696,
           alt: "Code & Motions logo",
@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: ServiceDetailPageProps): Prom
       card: "summary_large_image",
       title: `${detail.seoTitle} | Code & Motions`,
       description: detail.metaDescription,
-      images: ["/images/logo-full.png"],
+      images: ["/images/logo-full-v2.png"],
     },
   };
 }

@@ -6,17 +6,17 @@ import { aiBusinessPlanningSoftware } from "@/data/subServices/planning/aiBusine
 import ServiceCardShell from "@/components/services/card/ServiceCardShell";
 import { illustrationKeyFor } from "@/components/services/card/ServiceIllustration";
 
-// The sixth card is the AI-powered planning software page. It replaces the old
-// ten-card planning block on the homepage; the ten planning pages stay live and
-// are still listed on the Software Development page.
+// The sixth card is the AI-powered planning software page. It lives with the
+// other AI pages under /services/ai-development. The nine planning pages stay
+// under Software Development.
 const planningCard = {
   slug: aiBusinessPlanningSoftware.slug,
   name: aiBusinessPlanningSoftware.name,
   icon: aiBusinessPlanningSoftware.icon,
   description: aiBusinessPlanningSoftware.shortDescription,
-  illustration: illustrationKeyFor(aiBusinessPlanningSoftware.slug, "software-development"),
+  illustration: illustrationKeyFor(aiBusinessPlanningSoftware.slug, "ai-development"),
   chips: ["Forecasting", "Explanations", "Approvals"],
-  href: `/services/software-development/${aiBusinessPlanningSoftware.slug}`,
+  href: `/services/ai-development/${aiBusinessPlanningSoftware.slug}`,
   label: `Explore ${aiBusinessPlanningSoftware.name}`,
 };
 

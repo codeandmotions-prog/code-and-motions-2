@@ -121,11 +121,9 @@ type SubServicePageContent = {
 
 /**
  * A sub-service whose card deliberately links straight to an existing,
- * already-dedicated page elsewhere on the site (e.g. "AI Software
- * Development" already has a full page under
- * /services/ai-development/ai-software-development) instead of
- * generating a near-duplicate page at a second URL. No page-content
- * fields are needed or generated for these.
+ * already-dedicated page elsewhere on the site instead of generating a
+ * near-duplicate page at a second URL. No page-content fields are needed or
+ * generated for these.
  */
 type SubServiceExternalLink = {
   externalHref: string;

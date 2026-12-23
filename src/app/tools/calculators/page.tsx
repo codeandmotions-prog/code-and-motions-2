@@ -29,13 +29,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Code & Motions",
     locale: "en_US",
-    images: [{ url: "/images/logo-full.png", width: 1262, height: 696, alt: "Code & Motions logo" }],
+    images: [{ url: "/images/logo-full-v2.png", width: 1262, height: 696, alt: "Code & Motions logo" }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${DIR_TITLE} | Code & Motions`,
     description: DIR_DESCRIPTION,
-    images: ["/images/logo-full.png"],
+    images: ["/images/logo-full-v2.png"],
   },
 };
 

@@ -3,7 +3,7 @@ import { serviceCategories } from "@/data/serviceCategories";
 import { softwareProducts } from "@/data/softwareProducts";
 import { aiSubServices } from "@/data/aiDevelopment";
 import { aiServices, aiServiceHref } from "@/data/aiServices";
-import { getAllSubServiceParams } from "@/data/subServices";
+import { getAllSubServiceParams, getAiTemplateSubServices } from "@/data/subServices";
 import { calculators } from "@/data/calculators/registry";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -15,7 +15,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // of its last real content change, whenever that page is edited.
   const knownContentChanges: Record<string, Date> = {
     [siteUrl]: new Date("2026-12-05"),
-    [`${siteUrl}/services/ai-development`]: new Date("2026-12-05"),
+    [`${siteUrl}/services/ai-development`]: new Date("2026-12-23"),
+    [`${siteUrl}/services/ai-development/ai-business-planning-software`]: new Date("2026-12-23"),
+    [`${siteUrl}/services/software-development`]: new Date("2026-12-23"),
+    [`${siteUrl}/services/video-animation`]: new Date("2026-12-23"),
     [`${siteUrl}/software`]: new Date("2026-12-19"),
   };
 
@@ -112,6 +115,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  // AI pages built from the generic sub-service template (AI Business Planning).
+  const aiTemplateRoutes: MetadataRoute.Sitemap = getAiTemplateSubServices().map((service) => ({
+    url: `${siteUrl}/services/ai-development/${service.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
   const aiServicePageRoutes: MetadataRoute.Sitemap = aiServices.map((service) => ({
     url: `${siteUrl}${aiServiceHref(service.slug)}`,
     changeFrequency: "monthly",
@@ -135,6 +145,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...calculatorRoutes,
     ...serviceRoutes,
     ...aiSubServiceRoutes,
+    ...aiTemplateRoutes,
     ...aiServicePageRoutes,
     ...softwareRoutes,
     ...subServiceRoutes,

@@ -32,7 +32,6 @@ export const serviceCategories: ServiceCategory[] = [
       "Custom Software",
       "SaaS Development",
       "Web Applications",
-      "AI Development",
       "API Development & Integrations",
       "CRM & ERP Solutions",
       "Automation & Internal Tools",
