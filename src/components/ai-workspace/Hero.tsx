@@ -60,10 +60,10 @@ export default function Hero() {
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a href="#early-access" className={`${primaryButton} w-full sm:w-auto`}>
+              <Link href="/ai-workspace/signup" className={`${primaryButton} w-full sm:w-auto`}>
                 Join early access
                 <ArrowRight size={18} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
+              </Link>
               <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className={`${humanButton} w-full sm:w-auto`}>
                 <WhatsAppIcon className="h-5 w-5" />
                 Chat with a human on WhatsApp

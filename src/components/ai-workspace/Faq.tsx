@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { whatsappHref } from "@/data/aiWorkspace";
-import { Confirm, Marker, Open, SectionHead, WhatsAppIcon } from "./ui";
+import { Confirm, Open, SectionHead, WhatsAppIcon } from "./ui";
 
 const linkClass =
   "font-semibold text-aw-indigo underline decoration-aw-indigo/30 underline-offset-4 transition-colors hover:decoration-aw-indigo";
@@ -25,18 +25,24 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Which AI models does it use?",
-    a: "It runs on several leading AI models and chooses the best one for each task, or you can choose.",
+    a: "It uses several leading AI models behind the scenes and picks the best one for each task. Inside the workspace you work with our own named models, so you never have to choose between providers.",
   },
   {
     q: "What happens if the AI is not helping?",
-    a: "Tap the WhatsApp button on any screen. A real person from Code & Motions connects with you within 5 minutes during support hours and helps you solve the problem: fixing the request, redoing the result, or taking the task over.",
+    a: (
+      <>
+        Tap the WhatsApp button on any screen. A real person from Code &amp; Motions connects with you within 5 minutes
+        (support hours: <Open fact="supportHours" />) and helps you solve the problem: fixing the request, redoing the
+        result, or taking the task over.
+      </>
+    ),
   },
   {
     q: "Is the 5-minute response guaranteed?",
     a: (
       <>
-        The 5-minute target is for the first human reply on WhatsApp during support hours (<Open fact="supportHours" />).
-        Outside those hours we reply first thing the next working day.
+        The 5-minute target is for the first human reply on WhatsApp. Support hours are <Open fact="supportHours" />.
+        It is our aim, not a legal guarantee: at a very busy moment a reply can take longer.
       </>
     ),
   },
@@ -84,8 +90,8 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "Is my data private?",
     a: (
       <>
-        Your work is private to your account, you can delete your history, and content goes to AI providers only to
-        produce your results. <Confirm id="privacyPrivateAccount" />
+        Your work is private to your account, you can delete your history and your account, and content goes to our AI
+        providers only to produce your results. <Confirm id="privacyProviderTerms" />
       </>
     ),
   },
@@ -93,8 +99,9 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "How much does it cost?",
     a: (
       <>
-        <Marker label="YOUR PRICE" /> for early access. Paid plans will include human help on WhatsApp. Joining the waitlist
-        is free. <Confirm id="waitlistFree" />
+        Prices and monthly limits are announced at launch. Early users get a free trial and paid packages follow, and paid
+        plans include human help on WhatsApp. Joining the waitlist is free and needs no credit card.{" "}
+        <Confirm id="waitlistFree" />
       </>
     ),
   },
@@ -110,7 +117,8 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "Which countries is it available in?",
     a: (
       <>
-        It is available online to businesses in the USA, UK, Europe, Australia and Pakistan. <Confirm id="countriesNoLimits" />
+        It is available online to businesses in the USA, UK, Europe, Australia and Pakistan, and to people in many other
+        countries. If a country is not supported yet, sign-up tells you so. <Confirm id="countriesNoLimits" />
       </>
     ),
   },
@@ -138,7 +146,7 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "When does it launch?",
     a: (
       <>
-        Early access opens on <Open fact="launchDate" />. Join the list and we will invite you as spots open.
+        Early access opens <Open fact="launchDate" />. Join the list and we will invite you as spots open.
       </>
     ),
   },

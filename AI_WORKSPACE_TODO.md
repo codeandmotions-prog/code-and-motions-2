@@ -1,43 +1,54 @@
-# AI Workspace page: what is still open before launch
+# AI Workspace: what is still open before launch
 
-The page is at `/ai-workspace`. Everything that still needs a decision from the business shows on the page as a
-yellow `[MARKER]`. All of it is controlled from one file: `src/data/aiWorkspace.ts`.
+Updated 24 December 2026. The page is at `/ai-workspace`. Everything that is still undecided is controlled from one
+file: `src/data/aiWorkspace.ts`. A yellow `[MARKER]` on the page means a statement is not confirmed yet.
 
 While anything below is open, the page is **noindex** and **left out of the sitemap**. When every item is filled in
 and confirmed, the page switches itself to "index, follow" and appears in `sitemap.xml`. Nothing else has to change.
+The sign-up screens (`/ai-workspace/signup`, `/signin`, `/forgot-password`) are always `noindex`.
 
-## Facts to fill in (`facts` in the data file)
-- Support hours and time zones for the 5-minute WhatsApp reply
-- Launch date for early access
-- Pakistani payment methods (bank transfer, Easypaisa, JazzCash, ...)
-- Free trial, free tier or founding-member offer
-- Where customer data is stored (region and host)
+## Done (confirmed 24 December 2026)
+- Support hours: 24 hours a day, 7 days a week
+- Launch date: shown as "soon"
+- Pakistani payment methods: JazzCash, Easypaisa and bank transfer
+- Early users: a free trial and paid packages; prices and monthly limits shown as "Announced at launch"
+- Joining is free and needs no credit card
+- Sign-in with Google and with email; work is private to each account; history and account can be deleted
+- Available worldwide (the page names USA, UK, Europe, Australia, Pakistan "and many other countries")
+- AI providers stay internal; the app shows our own model names (the page never names the providers)
+- Homepage reply line now says "We reply to project enquiries within 24 hours", so it no longer clashes with the 5-minute WhatsApp target
 
-## Prices (`plans` in the data file)
-- Price for Early access, Starter, Pro and Team
-- Limits and inclusions for each plan
+## Still open
+Facts:
+- Where customer data is stored (region and host). Recommended: US East (North Virginia); Frankfurt if UK and EU buyers are the core. Fill `facts.dataRegion` once chosen. The page says "will be stated here before launch" until then.
 
-## Statements to confirm (`confirmations`)
-- No credit card needed to join the waitlist, and joining is free
-- Sign in with Google, and the Google password is not stored
-- Drafts, audits and images are private to the account
-- History and account can be deleted at any time
-- Content is sent to AI providers only to produce results (check each provider's terms, including training use)
-- Available online in the USA, UK, Europe, Australia and Pakistan with no legal or payment limits
+Statements:
+- "Your content is sent to our AI model providers only to produce your results" (`privacyProviderTerms`). Shows a yellow [CONFIRM] until each provider's terms are checked, including training on user content.
 
-## Decisions with no marker on the page (`launchChecks`)
-- Product name: "Code & Motions AI Workspace" is a working name
-- Every "At early access" line exists in the product (otherwise move it to "Coming next")
-- Someone really answers WhatsApp within 5 minutes during the support hours (staffed and tested)
+Decisions and checks with no marker (`launchChecks`):
+- Product name and the names of our own models shown in the app (`productNameConfirmed`, `modelNamesChosen`)
+- Every "At early access" line exists in the product (`featuresBuilt`), plus the account system (`accountSystemBuilt`) and delete history and account (`deleteHistoryAndAccountBuilt`)
+- A rota covers 24 hours a day, 7 days a week, and the 5-minute WhatsApp reply is tested (`fiveMinuteReplyStaffedAndTested`)
 - Monthly cap on human help per plan, and who pays for the agent time
-- Keep the current WhatsApp number (+61 494 113 866) or use a dedicated support line
-- The homepage says "We reply within 24 hours, Monday to Saturday": make the two response times consistent
+- WhatsApp number: keep +61 494 113 866 or use a dedicated support line
+- Database region chosen (`dataRegionDecided`)
+- The payment route really supports JazzCash, Easypaisa and bank transfer in rupees (`payRouteSupportsPkrMethods`)
+- Each AI provider's terms checked: rebranding, training, supported countries (`providerTermsChecked`)
+- `blockedCountries` filled from the providers' supported-country lists, so sign-up refuses unsupported countries (`unsupportedCountriesBlocked`)
 - Privacy policy and terms cover the workspace and its model providers
-- Commercial-use terms of each image model (no usage-rights line is on the page yet)
+- Commercial-use terms of each image model
 - Re-check the Claude column of the comparison table on the publish date (last checked 23 December 2026)
 - Approve the social preview image (`public/images/ai-workspace/og-ai-workspace.png`)
 
-## Where the page is linked
-- Footer: "AI Workspace" at the top of the AI Services column
-- AI Services page: banner under the sub-services grid
-- Not in the top menu and not on the homepage yet
+## Sign-up screens: how they work today
+- `accountsLive` (in `src/data/aiWorkspace.ts`) is **false**. The screens run as an early-access list. Name, country,
+  WhatsApp number and email are sent through the site's existing enquiry form (`/api/enquiry`), so they arrive wherever
+  the other forms arrive. The password field is shown but locked, and **no password is ever sent or stored**.
+- The real account system (Google and email sign-up, email verification, sign-in, password reset) is connected in
+  one place: `src/lib/aiWorkspaceAuth.ts`. Until then every call there refuses, even if `accountsLive` is switched on
+  by mistake. When it is connected, set `NEXT_PUBLIC_AW_ACCOUNTS_LIVE=1`.
+- Flags: flag-icons (MIT), 4:3 SVGs in `public/images/flags`. Country names and dialling codes: `src/data/countries.ts`.
+
+## Where the AI Workspace is linked
+- Top menu (desktop and phone) with a "New" tag; homepage hero chip and a feature section under the AI services; footer band and the AI Services column; AI Services page banner
+- To hide the links everywhere at once, set `showAiWorkspaceLinks` to `false` in `src/data/aiWorkspace.ts`

@@ -135,7 +135,7 @@ export default function ClosingEnquiry() {
                   From One Idea to a Complete Digital Solution.
                 </h2>
                 <p className="mt-4 text-[15px] leading-relaxed text-white/75">
-                  Tell us what you need. Free consultation. We reply within 24 hours, Monday to Saturday.
+                  Tell us what you need. Free consultation. We reply to project enquiries within 24 hours, Monday to Saturday.
                 </p>
                 <p className="mt-6 text-[14px] text-white/65">
                   Prefer to write directly?{" "}
@@ -161,7 +161,7 @@ export default function ClosingEnquiry() {
                       Thanks{firstName ? `, ${firstName}` : ""}. We have your enquiry.
                     </p>
                     <p className="text-[14.5px] leading-relaxed text-white/75">
-                      We reply within 24 hours, Monday to Saturday.
+                      We reply to project enquiries within 24 hours, Monday to Saturday.
                     </p>
                   </div>
                 ) : (

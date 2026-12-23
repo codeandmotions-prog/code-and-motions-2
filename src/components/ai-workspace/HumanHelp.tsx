@@ -76,7 +76,7 @@ export default function HumanHelp() {
 
               <p className="mt-6 max-w-2xl text-[14px] leading-relaxed text-white/65">
                 Support hours: <Open fact="supportHours" />. The 5-minute target is the time to the first human reply on
-                WhatsApp during those hours. Outside them we reply first thing the next working day.
+                WhatsApp. It is our aim, not a legal guarantee: at a very busy moment a reply can take longer.
               </p>
             </div>
 

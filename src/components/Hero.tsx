@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { motion, type Variants } from "framer-motion";
 import MotionStreaks from "./MotionStreaks";
+import { showAiWorkspaceLinks } from "@/data/aiWorkspace";
 import HeroServiceSearch from "./home/HeroServiceSearch";
 import type { ServiceSearchItem } from "@/data/serviceSearchIndex";
 
@@ -37,7 +38,10 @@ const fadeUp: Variants = {
 
 // Each pill is a direct link to a real page, so the hero doubles as navigation
 // to the five detailed AI service pages plus the Shopify and web services.
-const servicePills = [
+type ServicePill = { label: string; icon: typeof Bot; href: string; badge?: string };
+
+const servicePills: ServicePill[] = [
+  ...(showAiWorkspaceLinks ? [{ label: "AI Workspace", icon: Sparkles, href: "/ai-workspace", badge: "New" }] : []),
   { label: "AI Agents", icon: Bot, href: "/services/ai-development/ai-agent-development" },
   { label: "AI Automation", icon: Workflow, href: "/services/ai-development/ai-workflow-automation" },
   { label: "AI Chatbots", icon: MessageSquare, href: "/services/ai-development/ai-chatbot-development" },
@@ -156,7 +160,7 @@ export default function Hero({ serviceSearchItems = [] }: { serviceSearchItems?:
           transition={{ delayChildren: 0.46 }}
           className="mx-auto mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-2.5"
         >
-          {servicePills.map(({ label, icon: Icon, href }) => (
+          {servicePills.map(({ label, icon: Icon, href, badge }) => (
             <motion.span
               key={label}
               variants={fadeUp}
@@ -168,6 +172,11 @@ export default function Hero({ serviceSearchItems = [] }: { serviceSearchItems?:
               >
                 <Icon size={14} className="text-(--color-cyan-soft)" strokeWidth={1.9} />
                 {label}
+                {badge && (
+                  <span className="rounded-full bg-linear-to-r from-[#DA55FC] via-[#8731FA] to-[#256FFD] px-2 py-[3px] text-[9.5px] font-bold uppercase leading-none tracking-[0.06em] text-white">
+                    {badge}
+                  </span>
+                )}
               </Link>
             </motion.span>
           ))}
@@ -207,7 +216,7 @@ export default function Hero({ serviceSearchItems = [] }: { serviceSearchItems?:
           transition={{ delay: 0.68 }}
           className="mt-5 text-[13px] text-white/60"
         >
-          Free consultation. We reply within 24 hours, Monday to Saturday.
+          Free consultation. We reply to project enquiries within 24 hours, Monday to Saturday.
         </motion.p>
 
         {/* subtle brand mark, preserved */}

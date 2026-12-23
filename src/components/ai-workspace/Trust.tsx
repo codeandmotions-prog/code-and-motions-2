@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { plans } from "@/data/aiWorkspace";
-import { Confirm, Marker, Open, SectionHead, cardClass } from "./ui";
+import { facts, plans } from "@/data/aiWorkspace";
+import { Confirm, Marker, SectionHead, cardClass } from "./ui";
 
 /** Extra text shown on a plan card next to the limits, from the plan decisions in the page copy. */
 const planExtras: Record<string, string> = {
@@ -50,11 +50,11 @@ export default function Trust() {
             </h2>
             <ul className="mt-6 space-y-3.5">
               {[
-                { t: "You sign in with Google; we do not store your Google password.", id: "privacyGoogleSignIn" as const },
+                { t: "Sign in with Google or with your email address.", id: "privacyGoogleSignIn" as const },
                 { t: "Your drafts, audits and images are private to your account.", id: "privacyPrivateAccount" as const },
                 { t: "You can delete your history and your account at any time.", id: "privacyDeleteData" as const },
                 {
-                  t: "Your content is sent to AI model providers only to produce your results.",
+                  t: "Your content is sent to our AI model providers only to produce your results.",
                   id: "privacyProviderTerms" as const,
                 },
               ].map((l) => (
@@ -68,7 +68,9 @@ export default function Trust() {
               <li className="flex gap-3 text-[16.5px] leading-[1.65] text-aw-ink-soft">
                 <Check size={19} className="mt-[0.3em] shrink-0 text-aw-green" strokeWidth={2.4} aria-hidden="true" />
                 <span>
-                  Where the data is stored: <Open fact="dataRegion" />.
+                  {facts.dataRegion
+                    ? `Where the data is stored: ${facts.dataRegion}.`
+                    : "Where your data is stored will be stated here before launch."}
                 </span>
               </li>
             </ul>
@@ -95,8 +97,12 @@ export default function Trust() {
             {plans.map((p) => (
               <li key={p.id} className={`${cardClass} flex flex-col`}>
                 <p className="font-display text-[22px] font-semibold tracking-[-0.015em] text-(--color-ink)">{p.name}</p>
-                <p className="mt-1 text-[14.5px] text-aw-muted">{p.forWho}</p>
-                <p className="mt-6 font-display text-[30px] font-bold tracking-[-0.02em] text-(--color-ink)">
+                <p className="mt-1 text-[14.5px] text-aw-muted lg:min-h-[2.75rem]">{p.forWho}</p>
+                <p
+                  className={`mt-6 font-display font-bold tracking-[-0.02em] text-(--color-ink) ${
+                    p.price && p.price.length > 10 ? "text-[22px] leading-[2.05rem]" : "text-[30px]"
+                  }`}
+                >
                   {p.price ?? <Marker label="YOUR PRICE" className="text-[15px]!" />}
                 </p>
                 <p className="mt-4 text-[15px] leading-relaxed text-aw-ink-soft">
@@ -107,7 +113,7 @@ export default function Trust() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-[14.5px] text-aw-muted">Paid plans will include human help on WhatsApp.</p>
+          <p className="mt-6 max-w-3xl text-[14.5px] leading-relaxed text-aw-muted">Early users get a free trial, and paid packages follow. Prices and monthly limits are announced at launch. Paid plans include human help on WhatsApp.</p>
         </div>
       </div>
     </section>

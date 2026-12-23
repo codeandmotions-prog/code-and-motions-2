@@ -6,16 +6,29 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { showAiWorkspaceLinks } from "@/data/aiWorkspace";
 
-const navLinks = [
+type NavLink = { label: string; href: string; badge?: string };
+
+const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "AI Services", href: "/services/ai-development" },
+  ...(showAiWorkspaceLinks ? [{ label: "AI Workspace", href: "/ai-workspace", badge: "New" }] : []),
   { label: "Services", href: "/services" },
   { label: "Software", href: "/software" },
   { label: "Tools", href: "/tools" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
 ];
+
+/** Small gradient tag shown next to a new section in the menu. */
+function Badge({ children }: { children: string }) {
+  return (
+    <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-full bg-linear-to-r from-[#DA55FC] via-[#8731FA] to-[#256FFD] px-2 py-[3px] text-[10px] font-bold uppercase leading-none tracking-[0.06em] text-white">
+      {children}
+    </span>
+  );
+}
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -62,14 +75,16 @@ export default function Header() {
             />
           </Link>
 
-          <nav className="hidden lg:flex lg:items-center lg:gap-5 xl:gap-9" aria-label="Primary">
+          <nav className="hidden lg:flex lg:items-center lg:gap-4 xl:gap-7 2xl:gap-9" aria-label="Primary">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="whitespace-nowrap text-[15px] font-medium text-(--color-ink-soft) transition-colors hover:text-(--color-ink)"
+                aria-current={pathname === link.href ? "page" : undefined}
+                className="inline-flex items-center whitespace-nowrap text-[14.5px] font-medium text-(--color-ink-soft) transition-colors hover:text-(--color-ink) aria-[current=page]:text-(--color-ink) xl:text-[15px]"
               >
                 {link.label}
+                {link.badge && <Badge>{link.badge}</Badge>}
               </Link>
             ))}
           </nav>
@@ -112,9 +127,10 @@ export default function Header() {
                   key={link.label}
                   href={link.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className="rounded-xl px-3 py-3 text-[17px] font-medium text-(--color-ink-soft) transition-colors hover:bg-(--color-surface) hover:text-(--color-ink)"
+                  className="flex items-center rounded-xl px-3 py-3 text-[17px] font-medium text-(--color-ink-soft) transition-colors hover:bg-(--color-surface) hover:text-(--color-ink)"
                 >
                   {link.label}
+                  {link.badge && <Badge>{link.badge}</Badge>}
                 </Link>
               ))}
               <Link

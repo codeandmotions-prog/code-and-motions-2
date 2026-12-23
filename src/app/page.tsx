@@ -10,6 +10,8 @@ import BuildLaunchGrow from "@/components/home/BuildLaunchGrow";
 import WhatWeHaveBuilt from "@/components/home/WhatWeHaveBuilt";
 import HomeFaq from "@/components/home/HomeFaq";
 import AiServicesShowcase from "@/components/home/AiServicesShowcase";
+import AiWorkspaceFeature from "@/components/home/AiWorkspaceFeature";
+import { showAiWorkspaceLinks } from "@/data/aiWorkspace";
 import { contactInfo } from "@/data/contactInfo";
 import { aiServiceHref, aiServices } from "@/data/aiServices";
 import { homeFaqs } from "@/data/homeFaqs";
@@ -153,6 +155,7 @@ export default function Home() {
       <main id="main" className="flex-1">
         <Hero serviceSearchItems={getServiceSearchItems()} />
         <AiServicesShowcase />
+        {showAiWorkspaceLinks && <AiWorkspaceFeature />}
         <PlatformsMarquee />
         <WhenAiFits />
         <BuildLaunchGrow />

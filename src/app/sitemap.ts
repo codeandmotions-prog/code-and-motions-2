@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     [`${siteUrl}/services/software-development`]: new Date("2026-12-23"),
     [`${siteUrl}/services/video-animation`]: new Date("2026-12-23"),
     [`${siteUrl}/software`]: new Date("2026-12-19"),
-    [`${siteUrl}/ai-workspace`]: new Date("2026-12-23"),
+    [`${siteUrl}/ai-workspace`]: new Date("2026-12-24"),
   };
 
   const staticRoutes: MetadataRoute.Sitemap = [

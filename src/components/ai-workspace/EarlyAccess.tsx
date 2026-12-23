@@ -108,7 +108,7 @@ export default function EarlyAccess() {
                 id="early-access-heading"
                 eyebrow="Early access"
                 title="Get early access to the AI workspace with a human behind it"
-                lead="Tell us about your business and we will invite you as soon as your spot opens. If you would rather talk to a person first, message us on WhatsApp and we will reply within 5 minutes during support hours."
+                lead="Tell us about your business and we will invite you as soon as your spot opens. If you would rather talk to a person first, message us on WhatsApp and we will reply within 5 minutes, any hour of the day."
               />
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className={humanButton}>
@@ -146,6 +146,7 @@ export default function EarlyAccess() {
                 </div>
               ) : (
                 <form
+                  method="post"
                   onSubmit={handleSubmit}
                   noValidate
                   aria-busy={status === "sending"}

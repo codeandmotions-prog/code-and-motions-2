@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { aiWorkspace } from "@/data/aiWorkspace";
-import { Marker, SectionHead } from "./ui";
+import { SectionHead } from "./ui";
 
 const rows: { label: string; claude: ReactNode; ours: ReactNode }[] = [
   {
@@ -31,12 +31,12 @@ const rows: { label: string; claude: ReactNode; ours: ReactNode }[] = [
   {
     label: "Help when it goes wrong",
     claude: "Help centre; extra support depends on the plan",
-    ours: "A real person on WhatsApp, first reply within 5 minutes in support hours",
+    ours: "A real person on WhatsApp, first reply within 5 minutes (our target)",
   },
   {
     label: "Price",
     claude: "Set by Anthropic\u2019s plans",
-    ours: <Marker label="YOUR PRICE" />,
+    ours: "Announced at launch. Early users get a free trial.",
   },
 ];
 

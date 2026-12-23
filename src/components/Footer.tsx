@@ -3,11 +3,18 @@ import Image from "next/image";
 import { services } from "@/data/services";
 import { contactInfo } from "@/data/contactInfo";
 import { aiServiceHref } from "@/data/aiServices";
+import { ArrowRight } from "lucide-react";
+import { showAiWorkspaceLinks } from "@/data/aiWorkspace";
 import SocialIcon, { type SocialNetwork } from "./SocialIcon";
 
 // Short labels for the AI pages; the last one is the AI-assisted planning software page.
 const aiLinks = [
-  { label: "AI Workspace", href: "/ai-workspace" },
+  ...(showAiWorkspaceLinks
+    ? [
+        { label: "AI Workspace", href: "/ai-workspace" },
+        { label: "AI Workspace sign-up", href: "/ai-workspace/signup" },
+      ]
+    : []),
   { label: "AI Agents", href: aiServiceHref("ai-agent-development") },
   { label: "AI Chatbots", href: aiServiceHref("ai-chatbot-development") },
   { label: "AI Automation", href: aiServiceHref("ai-workflow-automation") },
@@ -49,7 +56,49 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-(--color-line) bg-(--color-surface)">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+      {showAiWorkspaceLinks && (
+      <div className="mx-auto max-w-7xl px-6 pt-14 lg:px-10">
+          <div
+            className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#0a0e1a] px-7 py-8 text-white sm:px-10 sm:py-9"
+            style={{
+              backgroundImage:
+                "radial-gradient(60% 140% at 0% 0%, rgba(218,85,252,0.4), transparent 62%), radial-gradient(55% 140% at 100% 100%, rgba(0,146,253,0.34), transparent 62%)",
+            }}
+          >
+            <div className="relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+              <div className="max-w-2xl">
+                <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-3.5 py-1 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-white/90">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#00CEFD]" />
+                  New · Early access
+                </p>
+                <h2 className="mt-4 text-[26px] font-extrabold leading-tight tracking-[-0.01em] sm:text-[30px]">
+                  Code&nbsp;&amp;&nbsp;Motions AI Workspace
+                </h2>
+                <p className="mt-2.5 text-[15.5px] leading-relaxed text-white/75">
+                  Content writing, SEO audits and ad images in one workspace, with a real person on WhatsApp when the AI isn&rsquo;t
+                  enough.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+                <Link
+                  href="/ai-workspace/signup"
+                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-[15px] font-semibold text-(--color-ink) transition-colors hover:bg-[#f1efff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  Join early access
+                  <ArrowRight size={17} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  href="/ai-workspace"
+                  className="inline-flex items-center justify-center rounded-full border border-white/30 px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  See how it works
+                </Link>
+              </div>
+            </div>
+          </div>
+      </div>
+      )}
+      <div className={`mx-auto max-w-7xl px-6 pb-16 lg:px-10 ${showAiWorkspaceLinks ? "pt-14" : "pt-16"}`}>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_0.9fr_0.9fr_0.8fr_1.1fr]">
           <div className="max-w-xs">
             <Image
