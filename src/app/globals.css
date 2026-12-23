@@ -15,6 +15,23 @@
   --color-surface: #f5f6fa;
   --color-surface-raised: #ffffff;
   --color-line: #e3e6f0;
+
+  /* AI Workspace page: heading and label fonts (loaded by /ai-workspace only; other pages never use these) */
+  --font-display: var(--font-space-grotesk), var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* AI Workspace page: the gradient colours of the new logo, plus the "human help" green */
+  --color-aw-magenta: #da55fc;
+  --color-aw-violet: #8731fa;
+  --color-aw-indigo: #493df5;
+  --color-aw-blue: #256ffd;
+  --color-aw-sky: #0092fd;
+  --color-aw-cyan: #00cefd;
+  --color-aw-green: #0b7a3e;
+  --color-aw-green-bright: #25d366;
+  --color-aw-ink-soft: #2f3852;
+  --color-aw-muted: #4a5470;
+  --color-aw-wash: #f7f5ff;
 }
 
 html {
@@ -61,4 +78,19 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-blue);
   outline-offset: 3px;
+}
+
+/* AI Workspace page: slow blinking caret after the H1. Static for people who prefer reduced motion. */
+@keyframes aw-blink {
+  0%, 45% { opacity: 1; }
+  55%, 100% { opacity: 0; }
+}
+.aw-caret {
+  animation: aw-blink 1.15s steps(1, end) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aw-caret {
+    animation: none;
+    opacity: 1;
+  }
 }

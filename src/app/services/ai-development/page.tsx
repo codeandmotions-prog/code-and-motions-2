@@ -10,6 +10,7 @@ import AiProcessSteps from "@/components/services/ai-development/AiProcessSteps"
 import ServiceFAQSection from "@/components/services/detail/ServiceFAQSection";
 import RelatedServices from "@/components/services/detail/RelatedServices";
 import ClosingCTA from "@/components/shared/ClosingCTA";
+import HubBanner from "@/components/ai-workspace/HubBanner";
 import { aiDevelopment } from "@/data/aiDevelopment";
 
 const siteUrl = "https://codeandmotions.com";
@@ -165,6 +166,8 @@ export default function AiDevelopmentPage() {
         <AiCoreServicesGrid />
 
         <AiSubServicesGrid />
+
+        <HubBanner />
 
         <AiProcessSteps heading="Our AI Development Process" />
 

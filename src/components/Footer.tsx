@@ -7,6 +7,7 @@ import SocialIcon, { type SocialNetwork } from "./SocialIcon";
 
 // Short labels for the AI pages; the last one is the AI-assisted planning software page.
 const aiLinks = [
+  { label: "AI Workspace", href: "/ai-workspace" },
   { label: "AI Agents", href: aiServiceHref("ai-agent-development") },
   { label: "AI Chatbots", href: aiServiceHref("ai-chatbot-development") },
   { label: "AI Automation", href: aiServiceHref("ai-workflow-automation") },

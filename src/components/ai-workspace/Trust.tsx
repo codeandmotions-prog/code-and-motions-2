@@ -1,0 +1,115 @@
+import Link from "next/link";
+import { Check } from "lucide-react";
+import { plans } from "@/data/aiWorkspace";
+import { Confirm, Marker, Open, SectionHead, cardClass } from "./ui";
+
+/** Extra text shown on a plan card next to the limits, from the plan decisions in the page copy. */
+const planExtras: Record<string, string> = {
+  early: "",
+  starter: "and human help on WhatsApp",
+  pro: "more brand profiles and human help",
+  team: "seats, shared brand profiles and priority human help",
+};
+
+export default function Trust() {
+  return (
+    <section id="trust" aria-labelledby="trust-heading" className="scroll-mt-24 py-16 lg:py-24">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <SectionHead
+              id="trust-heading"
+              eyebrow="Who is behind it"
+              title="Built by people, backed by people"
+              lead={
+                <>
+                  The AI Workspace is built by Code &amp; Motions, an AI agency that designs and builds AI agents,
+                  automation, chatbots, voice agents, websites and software for businesses in the USA, UK, Europe and
+                  Australia, with a team in Sydney and Sargodha. The same people who build for clients answer the WhatsApp
+                  chat. Read more <Link href="/about" className="font-semibold text-aw-indigo underline decoration-aw-indigo/30 underline-offset-4 hover:decoration-aw-indigo">about the team</Link> or
+                  our{" "}
+                  <Link href="/services/ai-development" className="font-semibold text-aw-indigo underline decoration-aw-indigo/30 underline-offset-4 hover:decoration-aw-indigo">AI services</Link>.
+                </>
+              }
+            />
+            <div className={`${cardClass} mt-8`}>
+              <h3 className="font-display text-[20px] font-semibold tracking-[-0.015em] text-(--color-ink)">
+                Early access, said plainly
+              </h3>
+              <p className="mt-2 text-[16px] leading-[1.7] text-aw-ink-soft">
+                The workspace is in early access. The three studios above are the first release. We add features in the order
+                early users ask for them, and we tell you what works and what does not.
+              </p>
+            </div>
+          </div>
+
+          <div id="privacy" className="scroll-mt-24">
+            <p className="font-label text-[12px] font-medium uppercase tracking-[0.12em] text-aw-indigo">Privacy and security</p>
+            <h2 className="mt-3 text-balance font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-(--color-ink)">
+              Your data, your control
+            </h2>
+            <ul className="mt-6 space-y-3.5">
+              {[
+                { t: "You sign in with Google; we do not store your Google password.", id: "privacyGoogleSignIn" as const },
+                { t: "Your drafts, audits and images are private to your account.", id: "privacyPrivateAccount" as const },
+                { t: "You can delete your history and your account at any time.", id: "privacyDeleteData" as const },
+                {
+                  t: "Your content is sent to AI model providers only to produce your results.",
+                  id: "privacyProviderTerms" as const,
+                },
+              ].map((l) => (
+                <li key={l.t} className="flex gap-3 text-[16.5px] leading-[1.65] text-aw-ink-soft">
+                  <Check size={19} className="mt-[0.3em] shrink-0 text-aw-green" strokeWidth={2.4} aria-hidden="true" />
+                  <span>
+                    {l.t} <Confirm id={l.id} />
+                  </span>
+                </li>
+              ))}
+              <li className="flex gap-3 text-[16.5px] leading-[1.65] text-aw-ink-soft">
+                <Check size={19} className="mt-[0.3em] shrink-0 text-aw-green" strokeWidth={2.4} aria-hidden="true" />
+                <span>
+                  Where the data is stored: <Open fact="dataRegion" />.
+                </span>
+              </li>
+            </ul>
+            <p className="mt-6 rounded-2xl border border-(--color-line) bg-aw-wash px-5 py-4 text-[15px] leading-relaxed text-aw-ink-soft">
+              <span className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-aw-muted">
+                Shown under every result
+              </span>
+              <br />
+              AI can make mistakes. Check important facts before you publish.
+            </p>
+            <p className="mt-4 text-[14.5px] text-aw-muted">
+              Read our{" "}
+              <Link href="/privacy-policy" className="font-semibold text-aw-indigo underline decoration-aw-indigo/30 underline-offset-4 hover:decoration-aw-indigo">
+                Privacy Policy
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+
+        <div id="pricing" className="mt-20 scroll-mt-24 lg:mt-28">
+          <SectionHead id="pricing-heading" eyebrow="Pricing" title="Early-access pricing" />
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {plans.map((p) => (
+              <li key={p.id} className={`${cardClass} flex flex-col`}>
+                <p className="font-display text-[22px] font-semibold tracking-[-0.015em] text-(--color-ink)">{p.name}</p>
+                <p className="mt-1 text-[14.5px] text-aw-muted">{p.forWho}</p>
+                <p className="mt-6 font-display text-[30px] font-bold tracking-[-0.02em] text-(--color-ink)">
+                  {p.price ?? <Marker label="YOUR PRICE" className="text-[15px]!" />}
+                </p>
+                <p className="mt-4 text-[15px] leading-relaxed text-aw-ink-soft">
+                  <span className="font-semibold text-(--color-ink)">Includes: </span>
+                  {p.includes ?? <Marker label="LIMITS" />}
+                  {planExtras[p.id] ? `, ${planExtras[p.id]}` : ""}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-[14.5px] text-aw-muted">Paid plans will include human help on WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -5,6 +5,7 @@ import { aiSubServices } from "@/data/aiDevelopment";
 import { aiServices, aiServiceHref } from "@/data/aiServices";
 import { getAllSubServiceParams, getAiTemplateSubServices } from "@/data/subServices";
 import { calculators } from "@/data/calculators/registry";
+import { isAiWorkspaceReady } from "@/data/aiWorkspace";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = "https://codeandmotions.com";
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     [`${siteUrl}/services/software-development`]: new Date("2026-12-23"),
     [`${siteUrl}/services/video-animation`]: new Date("2026-12-23"),
     [`${siteUrl}/software`]: new Date("2026-12-19"),
+    [`${siteUrl}/ai-workspace`]: new Date("2026-12-23"),
   };
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -97,6 +99,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // redirect target, not a public SEO landing page.
   ];
 
+  // The AI Workspace page is listed only once every open item in src/data/aiWorkspace.ts is filled
+  // in and confirmed. Until then the page is noindex and stays out of the sitemap.
+  const aiWorkspaceRoutes: MetadataRoute.Sitemap = isAiWorkspaceReady()
+    ? [{ url: `${siteUrl}/ai-workspace`, changeFrequency: "weekly", priority: 0.9 }]
+    : [];
+
   const calculatorRoutes: MetadataRoute.Sitemap = calculators.map((calc) => ({
     url: `${siteUrl}/tools/${calc.slug}`,
     changeFrequency: "monthly",
@@ -142,6 +150,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
+    ...aiWorkspaceRoutes,
     ...calculatorRoutes,
     ...serviceRoutes,
     ...aiSubServiceRoutes,
