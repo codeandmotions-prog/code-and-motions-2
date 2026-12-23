@@ -14,7 +14,7 @@ export const aiWorkflowAutomation: AiServiceContent = {
 
   seoTitle: "AI Workflow Automation Services",
   metaDescription:
-    "AI workflow automation services for businesses. Connect your tools, automate repetitive processes and use AI for documents, emails and requests, with checks and monitoring.",
+    "AI workflow automation for businesses. Connect your tools, automate repetitive processes and use AI for documents, emails and requests, with checks and monitoring.",
   primaryKeyword: "AI workflow automation services",
   secondaryKeywords: [
     "business process automation with AI",

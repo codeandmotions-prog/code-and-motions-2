@@ -9,7 +9,7 @@ import ClosingCTA from "@/components/shared/ClosingCTA";
 const siteUrl = "https://codeandmotions.com";
 
 export const metadata: Metadata = {
-  title: "SaaS MVP Cost Calculator — Free Cost & Timeline Estimator",
+  title: "SaaS MVP Cost Calculator — Free Estimator",
   description:
     "Free SaaS MVP cost calculator. Estimate your SaaS or software MVP development cost and timeline from your actual features — instant, no signup required.",
   keywords: [

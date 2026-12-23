@@ -12,7 +12,7 @@ import ClosingCTA from "@/components/shared/ClosingCTA";
 const siteUrl = "https://codeandmotions.com";
 
 export const metadata: Metadata = {
-  title: "WooCommerce to Shopify Migration Checker — Free Readiness Score",
+  title: "WooCommerce to Shopify Migration Checker (Free)",
   description:
     "Free WooCommerce to Shopify migration checker. Get your Shopify migration readiness score, main risks, and a clear migration checklist — no signup required.",
   keywords: [

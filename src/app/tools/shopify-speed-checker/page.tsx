@@ -13,7 +13,7 @@ import ClosingCTA from "@/components/shared/ClosingCTA";
 const siteUrl = "https://codeandmotions.com";
 
 export const metadata: Metadata = {
-  title: "Shopify Speed Checker — Free Shopify Store Speed Test",
+  title: "Shopify Speed Checker — Free Store Speed Test",
   description:
     "Free Shopify Speed Checker & App Bloat Checker. Run a real Shopify store speed test, find apps slowing down your store, and get clear fixes — no login required.",
   keywords: [

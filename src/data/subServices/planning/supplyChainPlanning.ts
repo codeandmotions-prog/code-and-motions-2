@@ -13,7 +13,7 @@ export const supplyChainPlanningSoftware: SubService = {
 
   seoTitle: "Supply Chain Planning Software Development",
   metaDescription:
-    "Custom supply chain planning software that links demand, inventory, purchasing and capacity in one planning layer on top of your ERP. Built for US, UK and European businesses.",
+    "Custom supply chain planning software that links demand, inventory, purchasing and capacity in one layer on top of your ERP, for US, UK and European businesses.",
   h1: "Custom Supply Chain Planning Software",
   primaryKeyword: "supply chain planning software",
   secondaryKeywords: [

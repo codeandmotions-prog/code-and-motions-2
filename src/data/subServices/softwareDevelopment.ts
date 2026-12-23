@@ -125,7 +125,7 @@ export const softwareDevelopmentSubServices: SubService[] = [
     gradient: "linear-gradient(155deg, #0B1C4D 0%, #142B6B 55%, #0070FE 100%)",
     seoTitle: "Laboratory Software Development Services",
     metaDescription:
-      "Custom laboratory software development — patient management, test and result entry, and report generation, built on our experience shipping LabNova, for labs in the USA, UK and Europe.",
+      "Custom laboratory software: patient management, test and result entry and report generation, built on our LabNova experience, for labs in the USA, UK and Europe.",
     h1: "Laboratory Software Development",
     primaryKeyword: "laboratory software development",
     secondaryKeywords: ["lab management software development", "laboratory information system", "LIS development"],

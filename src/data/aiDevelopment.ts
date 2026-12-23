@@ -207,7 +207,7 @@ export const aiSubServices: AiSubService[] = [
     gradient: "linear-gradient(155deg, #0A0E1A 0%, #1547E0 55%, #22D3EE 100%)",
     seoTitle: "AI Video Development Services",
     metaDescription:
-      "AI video development services — AI-assisted video creation, editing and production workflows for marketing, product and social video, for brands in the USA, UK and Europe.",
+      "AI video development: AI-assisted video creation, editing and production workflows for marketing, product and social video, for brands in the USA, UK and Europe.",
     h1: "AI Video Development",
     primaryKeyword: "AI video creation",
     secondaryKeywords: ["AI video development", "AI video production services"],
@@ -266,7 +266,7 @@ export const aiSubServices: AiSubService[] = [
     gradient: "linear-gradient(155deg, #1547E0 0%, #2F6BFF 55%, #22D3EE 100%)",
     seoTitle: "AI Website Development Services",
     metaDescription:
-      "AI website development services — AI-powered search, chat and personalization features built into fast, custom-coded or WordPress websites, for businesses in the USA, UK and Europe.",
+      "AI website development: AI-powered search, chat and personalization built into fast, custom-coded or WordPress websites, for businesses in the USA, UK and Europe.",
     h1: "AI Website Development",
     primaryKeyword: "AI website development",
     secondaryKeywords: ["AI-powered website", "AI website features"],
@@ -323,7 +323,7 @@ export const aiSubServices: AiSubService[] = [
     gradient: "linear-gradient(155deg, #22D3EE 0%, #1547E0 55%, #384057 100%)",
     seoTitle: "AI Image Creation Services",
     metaDescription:
-      "AI image creation and generation services — AI-generated marketing, product and web imagery designed to fit your existing brand, for businesses in the USA, UK and Europe.",
+      "AI image creation: AI-generated marketing, product and web imagery designed to fit your existing brand, for businesses in the USA, UK and Europe.",
     h1: "AI Image Creation",
     primaryKeyword: "AI image generation",
     secondaryKeywords: ["AI image creation", "AI-generated graphics"],

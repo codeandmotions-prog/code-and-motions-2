@@ -13,7 +13,7 @@ export const aiBusinessPlanningSoftware: SubService = {
 
   seoTitle: "AI-Powered Business Planning Software",
   metaDescription:
-    "AI-assisted business planning software: machine-learning forecasts, explained recommendations and a data-grounded assistant with human approval. Custom built for your data.",
+    "AI-assisted business planning software: machine-learning forecasts, explained recommendations and a data-grounded assistant with human approval, built on your data.",
   h1: "AI-Powered Business Planning Software",
   primaryKeyword: "AI business planning software",
   secondaryKeywords: [

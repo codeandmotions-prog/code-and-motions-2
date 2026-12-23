@@ -143,7 +143,7 @@ export const websiteDevelopmentSubServices: SubService[] = [
     gradient: "linear-gradient(155deg, #0B1C4D 0%, #1547E0 55%, #22D3EE 100%)",
     seoTitle: "Hospital & Medical Website Development Services",
     metaDescription:
-      "Custom hospital and clinic website development — department information, appointment requests and patient-facing content for healthcare providers in the USA, UK and Europe.",
+      "Custom hospital and clinic websites: department information, appointment requests and patient content for healthcare providers in the USA, UK and Europe.",
     h1: "Hospital Website Development",
     primaryKeyword: "hospital website development",
     secondaryKeywords: ["medical website design", "clinic website development", "healthcare website design"],
