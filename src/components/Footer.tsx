@@ -30,6 +30,14 @@ const legalLinks = [
   { label: "Refund & Cancellation", href: "/refund-cancellation" },
 ];
 
+// Countries shown under the logo. Flag artwork: flag-icons (MIT), 4:3 tiles in
+// /public/images/flags. Order: Australia, USA, Pakistan.
+const regions = [
+  { code: "au", name: "Australia" },
+  { code: "us", name: "USA" },
+  { code: "pk", name: "Pakistan" },
+];
+
 // Only profiles that are really ours. Add a network here once its URL is confirmed.
 const social: { label: string; href: string; network: SocialNetwork }[] = [
   { label: "Instagram", href: contactInfo.instagramUrl, network: "instagram" },
@@ -55,6 +63,28 @@ export default function Footer() {
               automation, software, Shopify and web for businesses in the
               USA, UK, Europe and Australia.
             </p>
+
+            <div className="mt-6">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-(--color-ink-soft)">
+                Where we work
+              </p>
+              <ul className="mt-3 grid max-w-[17rem] grid-cols-3 gap-x-3">
+                {regions.map(({ code, name }) => (
+                  <li key={code} className="flex flex-col items-start gap-2 text-[13px] font-medium leading-none text-(--color-ink)">
+                    <Image
+                      src={`/images/flags/${code}.svg`}
+                      alt=""
+                      aria-hidden="true"
+                      width={28}
+                      height={21}
+                      unoptimized
+                      className="block h-[21px] w-7 shrink-0 rounded-[3px] object-cover shadow-[0_0_0_1px_rgba(10,14,26,0.14)]"
+                    />
+                    <span>{name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div>
