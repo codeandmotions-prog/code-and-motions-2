@@ -4,18 +4,23 @@ import { SectionHead, Status, cardClass } from "./ui";
 const steps = [
   { title: "Sign in", text: "Join early access and sign in with Google." },
   { title: "Save your brand profile", text: "Two minutes: what you sell, who for, your tone, words to avoid, colors and logo." },
-  { title: "Pick a studio", text: "Content Studio, SEO Audit & Fix Pack, or Image & Ad Creative." },
+  {
+    title: "Pick a studio or ask our team",
+    text: "Content Studio, SEO Audit & Fix Pack or Image & Ad Creative, or ask our team for coding, a Shopify store, product research or video.",
+  },
   { title: "Fill a short form", text: "Topic, goal, audience, page address or product. No prompt writing." },
   { title: "Review and export", text: "Edit the draft, audit or images, then download." },
   { title: "Stuck? Tap WhatsApp", text: "A real person joins within 5 minutes during support hours." },
 ];
 
-const jobs: { text: string; next?: boolean }[] = [
+const jobs: { text: string; status?: "next" | "request" }[] = [
   { text: "Write four weeks of social posts for a local bakery, in a friendly tone." },
   { text: "Audit a service page and list the ten fixes that matter most, with the new title and description ready to paste." },
   { text: "Create five ad images and matching headlines for a new product, in three sizes." },
-  { text: "Turn one blog post into a newsletter, a LinkedIn post and three short captions.", next: true },
+  { text: "Turn one blog post into a newsletter, a LinkedIn post and three short captions.", status: "next" },
   { text: "Rewrite product descriptions for an online store in one consistent voice." },
+  { text: "Set up a Shopify store with layouts and product pages, and find the product angle to launch with.", status: "request" },
+  { text: "Make a short explainer video for a new product, from script to finished animation.", status: "request" },
 ];
 
 const audiences: { Icon: LucideIcon; title: string; text: string; next?: boolean }[] = [
@@ -63,7 +68,7 @@ export default function HowItWorks() {
               {jobs.map((j) => (
                 <li key={j.text} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-4 text-[16.5px] leading-[1.6] text-aw-ink-soft">
                   <span>{j.text}</span>
-                  {j.next && <Status kind="next" />}
+                  {j.status && <Status kind={j.status} />}
                 </li>
               ))}
             </ul>

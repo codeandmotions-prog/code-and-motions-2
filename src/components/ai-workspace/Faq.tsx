@@ -9,7 +9,41 @@ const linkClass =
 const faqs: { q: string; a: ReactNode }[] = [
   {
     q: "What is the Code & Motions AI Workspace?",
-    a: "It is a browser-based AI workspace for businesses. It combines content writing, SEO audits with a fix list, and image and ad creation in one login, runs on several leading AI models, and gives you a real human on WhatsApp when the AI is not enough.",
+    a: "It is a browser-based, all-in-one AI workspace for businesses. It combines content writing, SEO audits with a fix list, and image and ad creation in one private login, adds our team for coding, Shopify stores, product research and video, runs on several leading AI models, and gives you a real human on WhatsApp when the AI is not enough.",
+  },
+  {
+    q: "Which services does the AI Workspace cover?",
+    a: (
+      <>
+        Six service areas: coding and software development; website and Shopify store building; winning product
+        research; a complete SEO suite (technical, on-page, off-page and local); video and animation; and digital
+        marketing and visuals. At early access, AI studios handle content, SEO audits and ad creative. Our team does the
+        rest on request, and a real person is on WhatsApp throughout.
+      </>
+    ),
+  },
+  {
+    q: "Is the AI Workspace an alternative to Fiverr and Upwork?",
+    a: (
+      <>
+        For many jobs, yes. Fiverr and Upwork are marketplaces where you hire a separate freelancer for each task. The AI
+        Workspace puts AI and the Code &amp; Motions team behind one private account for coding, Shopify, SEO, video and
+        marketing. If you need one very specific creative style, or a specialist you have already vetted, a marketplace
+        can still be the better fit. See the{" "}
+        <a href="#vs-fiverr-upwork" className={linkClass}>
+          side-by-side comparison
+        </a>
+        .
+      </>
+    ),
+  },
+  {
+    q: "Can the AI Workspace replace the freelancers I hire today?",
+    a: "It can take over the repeatable, everyday jobs and give you one place to ask for the rest. It is not a promise that every task is automated: bigger builds are done by our team, and some work, such as a one-of-a-kind creative style, may still suit a specialist you choose yourself.",
+  },
+  {
+    q: "Is it cheaper than hiring freelancers on Fiverr or Upwork?",
+    a: "We cannot give a number yet, because prices are announced at launch. The difference is how you pay: a monthly plan and a free trial for early users, rather than a new quote and a new freelancer for every job. Joining the waitlist is free.",
   },
   {
     q: "How is it different from Claude?",
@@ -49,6 +83,67 @@ const faqs: { q: string; a: ReactNode }[] = [
   {
     q: "Who answers on WhatsApp?",
     a: "Members of the Code & Motions team, the same people who build AI agents, automation, websites and software for clients. It is not a chatbot.",
+  },
+  {
+    q: "Can it build a Shopify store or a website for me?",
+    a: (
+      <>
+        Yes, with our team. Ask for a complete store setup, layouts and product pages, or a business website, and the Code
+        &amp; Motions Shopify and web developers build it. See our{" "}
+        <Link href="/services/shopify-development" className={linkClass}>
+          Shopify development
+        </Link>{" "}
+        and{" "}
+        <Link href="/services/website-development" className={linkClass}>
+          website development
+        </Link>{" "}
+        services.
+      </>
+    ),
+  },
+  {
+    q: "Can it write code or build software?",
+    a: (
+      <>
+        Our{" "}
+        <Link href="/services/software-development" className={linkClass}>
+          software team
+        </Link>{" "}
+        builds web apps, automations and internal tools in modern programming languages, and you ask for the work inside
+        the workspace or on WhatsApp. For a quick coding question, a general assistant such as Claude or ChatGPT is still
+        a good tool to use alongside it.
+      </>
+    ),
+  },
+  {
+    q: "What is winning product research?",
+    a: "It is the work of finding products and angles worth testing before you spend on stock or ads: who would buy, what they want and how to present the offer. Our team prepares market angles and a store-ready offer. No one can guarantee that a product will sell. Research reduces guesswork, it does not remove risk.",
+  },
+  {
+    q: "Does it cover technical, on-page, off-page and local SEO?",
+    a: (
+      <>
+        Yes, across the workspace and our team. The SEO Audit &amp; Fix Pack checks technical and on-page signals on a page
+        you enter and gives a ranked fix list. Off-page SEO and local SEO are done by our{" "}
+        <Link href="/services/seo" className={linkClass}>
+          SEO team
+        </Link>{" "}
+        on request. No one can guarantee rankings.
+      </>
+    ),
+  },
+  {
+    q: "Can it make explainer videos and animations?",
+    a: (
+      <>
+        Our{" "}
+        <Link href="/services/video-animation" className={linkClass}>
+          video team
+        </Link>{" "}
+        makes explainer videos, 3D and product animation, whiteboard animation, and promo and corporate videos. At early
+        access this is a request to our team, not a one-click studio.
+      </>
+    ),
   },
   {
     q: "What does the SEO Audit & Fix Pack include?",
@@ -111,7 +206,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Who is it for?",
-    a: "Small-business owners, online stores, local service businesses, marketing teams, agencies and freelancers. If your work is mostly content, SEO and ad visuals, it is built for you.",
+    a: "Small-business owners, online stores, local service businesses, marketing teams, agencies and freelancers. If your work is mostly content, SEO and ad visuals, it is built for you, and our team covers the bigger builds.",
   },
   {
     q: "Which countries is it available in?",

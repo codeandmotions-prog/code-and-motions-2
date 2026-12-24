@@ -6,7 +6,7 @@ const rows: { label: string; claude: ReactNode; ours: ReactNode }[] = [
   {
     label: "Made for",
     claude: "General-purpose assistant for writing, analysis, research and coding",
-    ours: "Business jobs: marketing content, SEO audits and fixes, ad images",
+    ours: "Business jobs: marketing content, SEO audits and fixes, ad images, with our team for coding, Shopify and video",
   },
   {
     label: "You start with",
@@ -61,7 +61,7 @@ export default function Compare() {
           id="compare-heading"
           eyebrow="Compared with Claude"
           title="How the Code & Motions AI Workspace is different from Claude"
-          lead="Claude is a general-purpose AI assistant made by Anthropic. The Code & Motions AI Workspace is a business workspace with task-first tools for content, SEO and ad creative, several AI models behind it, and real human agents on WhatsApp. They solve different problems, and many teams will use both."
+          lead="Claude is a general-purpose AI assistant made by Anthropic. The Code & Motions AI Workspace is a business workspace with task-first tools for content, SEO and ad creative, our agency team for bigger builds, several AI models behind it, and real human agents on WhatsApp. They solve different problems, and many teams will use both."
         />
 
         <div className="mt-12 overflow-hidden rounded-3xl border border-(--color-line) bg-white shadow-[0_18px_40px_-28px_rgba(73,61,245,0.28)]">
@@ -153,8 +153,9 @@ export default function Compare() {
           <div>
             <h3 className="font-display text-[19px] font-semibold tracking-[-0.01em] text-(--color-ink)">What we are not</h3>
             <p className="mt-2 text-[16px] leading-[1.7] text-aw-ink-soft">
-              We do not replace a general assistant for deep coding, long research or building your own agents. We are the
-              faster route for the three jobs above, with a person behind them.
+              We do not replace a general assistant for long research, analysis or building your own agents. We are the
+              faster route for everyday business jobs, with a person behind them, and our team can take on the bigger
+              builds.
             </p>
           </div>
         </div>

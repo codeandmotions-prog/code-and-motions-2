@@ -34,15 +34,15 @@ export default function Hero() {
                 <span className="absolute inline-flex h-full w-full rounded-full bg-aw-indigo/50 motion-safe:animate-ping" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-aw-indigo" />
               </span>
-              <span className="sm:hidden">Early access · AI Workspace</span>
-              <span className="hidden sm:inline">Early access · AI Workspace by Code &amp; Motions</span>
+              <span className="sm:hidden">Early access · All-in-one AI Workspace</span>
+              <span className="hidden sm:inline">Early access · All-in-one AI Workspace by Code &amp; Motions</span>
             </p>
 
             <h1
               id="aw-hero-heading"
               className="mt-6 text-balance font-display text-[clamp(2.25rem,4.4vw,3.75rem)] font-bold leading-[1.05] tracking-[-0.03em] text-(--color-ink)"
             >
-              The AI Workspace for Business, With a{" "}
+              The All-in-One AI Workspace for Business, With a{" "}
               <span className="bg-linear-to-r from-[#CF4BF7] via-aw-violet to-aw-blue bg-clip-text text-transparent">
                 Real Human
               </span>{" "}
@@ -54,9 +54,9 @@ export default function Hero() {
             </h1>
 
             <p className="mt-6 max-w-xl text-[18px] leading-[1.7] text-aw-ink-soft">
-              Write content, audit your SEO and create ad images in one workspace, powered by leading AI models. When the
-              AI isn&rsquo;t helping, tap WhatsApp: a real person from Code &amp; Motions connects within 5 minutes and
-              helps you solve it.
+              Write content, audit your SEO and create ad images in one private workspace, powered by leading AI models, and
+              bring in our real team for coding, Shopify stores, product research and video. When the AI isn&rsquo;t
+              helping, tap WhatsApp: a person from Code &amp; Motions connects within 5 minutes and helps you solve it.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">

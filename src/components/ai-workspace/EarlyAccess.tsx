@@ -10,7 +10,16 @@ import { submitEnquiry } from "@/lib/enquiry/client";
 import { ENQUIRY_LIMITS, validateEnquiry, type EnquiryErrors } from "@/lib/enquiry/validate";
 import { humanButton, SectionHead, WhatsAppIcon } from "./ui";
 
-const jobs = ["Write content", "Audit my SEO", "Create ad images", "Not sure yet"] as const;
+const jobs = [
+  "Write content",
+  "Audit my SEO",
+  "Create ad images",
+  "Build a website or Shopify store",
+  "Make a video or animation",
+  "Get software built",
+  "Research products to sell",
+  "Not sure yet",
+] as const;
 
 const inputClass =
   "w-full rounded-2xl border bg-white px-4 py-3.5 text-[15px] text-(--color-ink) outline-none transition placeholder:text-aw-muted focus:border-aw-indigo focus:ring-4 focus:ring-aw-indigo/15";

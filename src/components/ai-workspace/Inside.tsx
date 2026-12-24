@@ -94,7 +94,7 @@ export default function Inside() {
           id="inside-heading"
           eyebrow="What is inside"
           title="What is inside the Code & Motions AI Workspace"
-          lead="The workspace has three studios, one shared brand profile and one human-help button. Content Studio writes, SEO Audit & Fix Pack finds and fixes search problems, Image & Ad Creative makes the visuals, and every screen has a WhatsApp button that reaches a real person."
+          lead="The workspace opens with three AI studios, one shared brand profile and one human-help button. Content Studio writes, SEO Audit & Fix Pack finds and fixes search problems, and Image & Ad Creative makes the visuals. Coding, store building, product research and video are handled by our team through the same workspace, and every screen has a WhatsApp button that reaches a real person."
         />
 
         <div className="mt-12 grid gap-5 lg:grid-cols-3">

@@ -21,6 +21,8 @@ export const aiWorkspace = {
   lastUpdated: { iso: "2026-12-24", display: "24 December 2026" },
   /** Date Claude's public plan and feature pages were last checked for the comparison table. */
   comparisonCheckedOn: "23 December 2026",
+  /** Date the Fiverr and Upwork comparison and its price guides were last checked. */
+  marketplaceCheckedOn: "24 December 2026",
 } as const;
 
 /** WhatsApp number used for human help. Same number as the rest of the site until a dedicated line is chosen. */
@@ -105,6 +107,8 @@ export const launchChecks = {
   privacyPolicyCoversWorkspace: false, // privacy policy and terms cover the workspace and its model providers
   imageRightsChecked: false, // commercial-use terms of each image model
   claudeColumnRechecked: false, // comparison table re-checked on the publish date
+  freelancerComparisonRechecked: false, // Fiverr and Upwork comparison, and the price guides behind the "$500-$3,000+" line, re-checked on the publish date; the range itself was supplied by the owner
+  fullStackDeliveryConfirmed: false, // for each of the six service areas: what the AI studios do, what the team does, whether team work is included in plans, and how it is requested. Also confirm "winning product research" and the off-page and local SEO work, which are not listed on the site's service pages yet
   ogImageApproved: false, // social preview image approved
   dataRegionDecided: false, // database region chosen (US East or Frankfurt recommended); it cannot be changed later without a migration. Then fill facts.dataRegion
   payRouteSupportsPkrMethods: false, // the payment route really supports JazzCash, Easypaisa and bank transfer in rupees

@@ -6,6 +6,8 @@ import Definition from "@/components/ai-workspace/Definition";
 import HumanHelp from "@/components/ai-workspace/HumanHelp";
 import Why from "@/components/ai-workspace/Why";
 import Inside from "@/components/ai-workspace/Inside";
+import FullStack from "@/components/ai-workspace/FullStack";
+import FreelancerCompare from "@/components/ai-workspace/FreelancerCompare";
 import Compare from "@/components/ai-workspace/Compare";
 import HowItWorks from "@/components/ai-workspace/HowItWorks";
 import Markets from "@/components/ai-workspace/Markets";
@@ -14,17 +16,18 @@ import Faq from "@/components/ai-workspace/Faq";
 import EarlyAccess from "@/components/ai-workspace/EarlyAccess";
 import StickyHelp from "@/components/ai-workspace/StickyHelp";
 import { aiWorkspace, isAiWorkspaceReady } from "@/data/aiWorkspace";
+import { stackServices } from "@/data/aiWorkspaceStack";
 
 const siteUrl = "https://codeandmotions.com";
 const pageUrl = aiWorkspace.url;
 
-// 40 characters; the site template adds " | Code & Motions".
-const title = "AI Workspace for Business: Content & SEO";
+// 43 characters; the site template adds " | Code & Motions".
+const title = "All-in-One AI Workspace: Fiverr Alternative";
 const description =
-  "Write content, audit SEO and create ad images in one AI workspace. If the AI isn't helping, a real human joins you on WhatsApp within 5 minutes.";
-const socialTitle = "Code & Motions AI Workspace: AI plus real humans";
+  "One private AI workspace for coding, Shopify, SEO, video and marketing, with a real team on WhatsApp within 5 minutes. A Fiverr and Upwork alternative.";
+const socialTitle = "Code & Motions AI Workspace: AI plus a real team in one login";
 const socialDescription =
-  "Content, SEO audits and ad creative in one workspace. Stuck? A real person joins on WhatsApp within 5 minutes.";
+  "Coding, Shopify, SEO, video and marketing in one private workspace. Stuck? A real person joins on WhatsApp within 5 minutes.";
 const ogImage = "/images/ai-workspace/og-ai-workspace.png";
 
 export const metadata: Metadata = {
@@ -77,9 +80,26 @@ export default function AiWorkspacePage() {
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
         description:
-          "A browser-based AI workspace for businesses that combines content writing, SEO audits with a fix list, and image and ad creation, with real human agents on WhatsApp when the AI is not enough.",
+          "A browser-based, all-in-one AI workspace for businesses. AI studios for content writing, SEO audits with a fix list, and image and ad creation, plus the Code & Motions team for coding, Shopify stores, product research and video, with real human agents on WhatsApp when the AI is not enough.",
         url: pageUrl,
         publisher: { "@id": `${siteUrl}/#organization` },
+        featureList: [
+          "Content Studio: drafts in your brand voice",
+          "SEO Audit & Fix Pack: ranked fix list with ready-to-paste fixes",
+          "Image & Ad Creative: ad images and ad copy variants",
+          "Human help on WhatsApp",
+        ],
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${pageUrl}#services`,
+        name: "Service areas in the Code & Motions AI Workspace",
+        itemListElement: stackServices.map((service, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: service.title,
+          url: `${siteUrl}${service.href}`,
+        })),
       },
       {
         "@type": "BreadcrumbList",
@@ -104,6 +124,8 @@ export default function AiWorkspacePage() {
         <HumanHelp />
         <Why />
         <Inside />
+        <FullStack />
+        <FreelancerCompare />
         <Compare />
         <HowItWorks />
         <Markets />
