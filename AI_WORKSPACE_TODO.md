@@ -39,7 +39,7 @@ Decisions and checks with no marker (`launchChecks`):
 - Commercial-use terms of each image model
 - Re-check the Claude column of the comparison table on the publish date (last checked 23 December 2026)
 - Re-check the Fiverr and Upwork comparison on the publish date (last checked 24 December 2026), including the "$500 to $3,000+" cost line and the three price guides linked under the table (`freelancerComparisonRechecked`). The range itself was supplied by the owner; the page words it as a combined total and says single small gigs cost less.
-- Confirm how each of the six service areas is delivered (`fullStackDeliveryConfirmed`): what the AI studios do, what the team does on request, whether team work is included in each plan, and how a request is made. Two items are not listed on the site's service pages yet: **winning product research** and **off-page and local SEO** as team work. Either add them to the service pages or reword the page.
+- Confirm how each of the six service areas is delivered (`fullStackDeliveryConfirmed`): what the AI studios do, what the team does on request, whether team work is included in each plan, and how a request is made. The animated window on the homepage and the page shows the AI drafting a brief that goes to the team (sample content in `src/data/aiWorkspaceDemo.ts`), so check that this matches how requests will really work. Two items are not listed on the site's service pages yet: **winning product research** and **off-page and local SEO** as team work. Either add them to the service pages or reword the page.
 - Approve the social preview image (`public/images/ai-workspace/og-ai-workspace.png`)
 
 ## What the page says about the six service areas

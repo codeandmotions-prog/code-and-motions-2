@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { whatsappHref } from "@/data/aiWorkspace";
 import { Confirm, humanButton, primaryButton, WhatsAppIcon } from "./ui";
-import ProductPreview from "./ProductPreview";
+import PromptDemo from "./PromptDemo";
 
 export default function Hero() {
   return (
@@ -16,7 +16,7 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-6 pb-16 pt-8 lg:px-10 lg:pb-24 lg:pt-10">
+      <div className="relative mx-auto max-w-7xl px-6 pb-14 pt-5 lg:px-10 lg:pb-20 lg:pt-6">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] font-medium text-aw-muted">
           <Link href="/" className="transition-colors hover:text-(--color-ink)">
             Home
@@ -27,7 +27,7 @@ export default function Hero() {
           </span>
         </nav>
 
-        <div className="mt-8 grid items-center gap-14 lg:mt-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
+        <div className="mt-5 grid items-center gap-12 lg:mt-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
           <div className="min-w-0">
             <p className="inline-flex items-center gap-2.5 rounded-full border border-aw-indigo/20 bg-white/80 px-4 py-1.5 font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-aw-indigo backdrop-blur">
               <span aria-hidden="true" className="relative flex h-2 w-2">
@@ -40,7 +40,7 @@ export default function Hero() {
 
             <h1
               id="aw-hero-heading"
-              className="mt-6 text-balance font-display text-[clamp(2.25rem,4.4vw,3.75rem)] font-bold leading-[1.05] tracking-[-0.03em] text-(--color-ink)"
+              className="mt-6 text-balance font-display text-[clamp(2.25rem,4vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.03em] text-(--color-ink)"
             >
               The All-in-One AI Workspace for Business, With a{" "}
               <span className="bg-linear-to-r from-[#CF4BF7] via-aw-violet to-aw-blue bg-clip-text text-transparent">
@@ -77,7 +77,20 @@ export default function Hero() {
             </p>
           </div>
 
-          <ProductPreview />
+          <figure className="relative mx-auto w-full min-w-0 max-w-[620px]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-8 -z-10 rounded-[3rem] opacity-70 blur-3xl"
+              style={{
+                background:
+                  "radial-gradient(60% 60% at 20% 20%, rgba(218,85,252,0.35), transparent 70%), radial-gradient(60% 60% at 85% 80%, rgba(0,206,253,0.35), transparent 70%)",
+              }}
+            />
+            <PromptDemo />
+            <figcaption className="mt-4 text-center text-[13px] text-aw-muted">
+              Early access preview with sample content. Screens may change.
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

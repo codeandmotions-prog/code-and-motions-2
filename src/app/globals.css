@@ -95,6 +95,16 @@ body {
   }
 }
 
+/* AI Workspace animated demo: the three "working" dots. */
+@keyframes aw-dot {
+  0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+.aw-dot { animation: aw-dot 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .aw-dot { animation: none; opacity: 1; }
+}
+
 /* AI Workspace sign-up: soft fade for the country list and view changes. */
 @keyframes aw-pop {
   from { opacity: 0; transform: translateY(-4px) scale(0.985); }
