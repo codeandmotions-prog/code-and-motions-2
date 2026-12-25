@@ -1,15 +1,33 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Check, ImagePlus, PenLine, ScanSearch } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import { facts, whatsappHref } from "@/data/aiWorkspace";
+import { demoScenarios } from "@/data/aiWorkspaceDemo";
 import { WhatsAppIcon } from "../ui";
 
-const studios = [
-  { name: "Content Studio", text: "Blog posts, landing-page copy, product descriptions and emails in your voice.", Icon: PenLine, gradient: "linear-gradient(135deg,#DA55FC,#8731FA)" },
-  { name: "SEO Audit & Fix Pack", text: "A ranked list of problems on your page, plus ready-to-paste fixes.", Icon: ScanSearch, gradient: "linear-gradient(135deg,#493DF5,#256FFD)" },
-  { name: "Image & Ad Creative", text: "Ad images and social visuals, resized for every format.", Icon: ImagePlus, gradient: "linear-gradient(135deg,#256FFD,#00CEFD)" },
-];
+/**
+ * The six service areas, in the same order, names, icons and colors as the sidebar of the animated demo on the
+ * AI Workspace page. "AI studio" areas are done by an AI studio in the workspace at early access; "Our team" areas
+ * are done by the Code & Motions team, on request (see src/data/aiWorkspaceStack.ts). No prices or times are promised.
+ */
+const serviceText: Record<string, string> = {
+  coding: "Web apps, automations and internal tools, built by our software team.",
+  shopify: "Store setup, layouts and product pages, built by our Shopify and web team.",
+  "product-research": "Market angles and store-ready offers from our team.",
+  seo: "Technical and on-page audits with a ranked fix list and a Fix Pack.",
+  video: "Explainers, 3D, whiteboard, promo and corporate video from our video team.",
+  marketing: "Content, ad creatives and social media assets in your brand voice and colors.",
+};
+
+const services = demoScenarios.map((s) => ({
+  id: s.id,
+  name: s.label,
+  text: serviceText[s.id],
+  who: s.who,
+  Icon: s.Icon,
+  gradient: s.gradient,
+}));
 
 const perks = ["Free to join", "No credit card", "Delete your data any time"];
 
@@ -82,28 +100,51 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
               on WhatsApp
             </h1>
             <p className="mt-5 text-[17px] leading-[1.7] text-white/75">
-              Write content, audit your SEO and create ad images in one place. When the AI isn&rsquo;t helping, a real person from
-              Code&nbsp;&amp;&nbsp;Motions joins you on WhatsApp.
+              Six services in one private workspace: AI studios for SEO, content and ad images, and our team for coding, Shopify,
+              product research and video. When the AI isn&rsquo;t helping, a real person from Code&nbsp;&amp;&nbsp;Motions joins
+              you on WhatsApp.
             </p>
 
-            <ul className="mt-8 hidden space-y-4 lg:block">
-              {studios.map(({ name, text, Icon, gradient }) => (
-                <li key={name} className="flex items-start gap-4">
+            {/* Phones and tablets: all six services as compact tags */}
+            <ul aria-label="The six services" className="mt-7 flex flex-wrap gap-2 lg:hidden">
+              {services.map(({ id, name, Icon, gradient }) => (
+                <li key={id} className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] py-1.5 pl-1.5 pr-3.5 text-[13.5px] font-medium text-white/90">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white" style={{ background: gradient }}>
+                    <Icon size={13} strokeWidth={2} aria-hidden="true" />
+                  </span>
+                  {name}
+                </li>
+              ))}
+            </ul>
+
+            {/* Desktop: all six services with one line each */}
+            <ul aria-label="The six services" className="mt-8 hidden grid-cols-1 gap-x-6 gap-y-4 lg:grid">
+              {services.map(({ id, name, text, who, Icon, gradient }) => (
+                <li key={id} className="flex items-start gap-4">
                   <span
                     className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_10px_24px_-10px_rgba(0,0,0,0.6)]"
                     style={{ background: gradient }}
                   >
                     <Icon size={21} strokeWidth={1.9} aria-hidden="true" />
                   </span>
-                  <div>
-                    <p className="font-display text-[16.5px] font-semibold">{name}</p>
-                    <p className="mt-0.5 text-[14.5px] leading-relaxed text-white/65">{text}</p>
+                  <div className="min-w-0">
+                    <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-display text-[16.5px] font-semibold">
+                      {name}
+                      <span
+                        className={`rounded-full px-2 py-0.5 font-label text-[10px] font-medium uppercase tracking-[0.1em] ${
+                          who === "studio" ? "bg-white/12 text-white/85" : "bg-[#25D366]/15 text-[#7ff0ac]"
+                        }`}
+                      >
+                        {who === "studio" ? "AI studio" : "Our team"}
+                      </span>
+                    </p>
+                    <p className="mt-0.5 text-[14.5px] leading-snug text-white/65">{text}</p>
                   </div>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-9 hidden rounded-2xl border border-white/12 bg-white/[0.06] p-5 backdrop-blur lg:block">
+            <div className="mt-8 hidden rounded-2xl border border-white/12 bg-white/[0.06] p-5 backdrop-blur lg:block">
               <div className="flex items-center gap-4">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-[#06210f]">
                   <WhatsAppIcon className="h-6 w-6" />

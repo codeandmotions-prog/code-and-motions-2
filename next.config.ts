@@ -1,8 +1,36 @@
 import type { NextConfig } from "next";
 
+/**
+ * Real dashboard (the separate "workspace app" project). Leave NEXT_PUBLIC_AW_APP_URL empty and the sign-up,
+ * sign-in and reset pages stay an early-access list. Set it to the app's address (for example
+ * https://app.codeandmotions.com) and those three pages hand visitors straight to the real sign-up, sign-in and
+ * password-reset screens of the app. Only https addresses are accepted (http only for localhost).
+ */
+function dashboardOrigin(): string | null {
+  const raw = process.env.NEXT_PUBLIC_AW_APP_URL?.trim();
+  if (!raw) return null;
+  try {
+    const url = new URL(raw);
+    const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+    if (url.protocol !== "https:" && !(local && url.protocol === "http:")) return null;
+    return url.origin;
+  } catch {
+    return null;
+  }
+}
+const dashboard = dashboardOrigin();
+
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      ...(dashboard
+        ? [
+            // Temporary (307) on purpose: these pages go back to the early-access list the moment the variable is removed.
+            { source: "/ai-workspace/signup", destination: `${dashboard}/signup`, permanent: false },
+            { source: "/ai-workspace/signin", destination: `${dashboard}/signin`, permanent: false },
+            { source: "/ai-workspace/forgot-password", destination: `${dashboard}/forgot-password`, permanent: false },
+          ]
+        : []),
       {
         // www -> apex. Matches only the exact host www.codeandmotions.com, so the
         // apex, localhost and any preview host are never redirected (no loop).

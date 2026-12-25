@@ -59,7 +59,7 @@ const levelTone = {
   Low: "bg-[#e8edf5] text-[#38465f]",
 } as const;
 
-export default function PromptDemo({ className = "" }: { className?: string }) {
+export default function PromptDemo({ className = "", fit = false }: { className?: string; fit?: boolean }) {
   const reduced = useSyncExternalStore(subscribeMotion, prefersReduced, () => false);
   const [state, setState] = useState({ idx: 0, t: 0 });
   const [paused, setPaused] = useState(false);
@@ -149,7 +149,7 @@ export default function PromptDemo({ className = "" }: { className?: string }) {
   const rise = reduced ? "" : "aw-rise";
 
   return (
-    <div ref={rootRef} className={`relative w-full min-w-0 max-w-full text-(--color-ink) ${className}`}>
+    <div ref={rootRef} className={`@container relative w-full min-w-0 max-w-full text-(--color-ink) ${className}`}>
       <p className="sr-only">
         Animated example. A visitor types &ldquo;{scenario.prompt}&rdquo; and the workspace returns a sample result. Choose a
         service in the list to see its example, or use the pause button to stop the animation.
@@ -175,7 +175,7 @@ export default function PromptDemo({ className = "" }: { className?: string }) {
         </div>
 
         {/* Services: chips on phones, a list on larger screens */}
-        <div ref={chipsRef} className="no-scrollbar flex gap-2 overflow-x-auto border-b border-(--color-line) bg-[#fbfbfe] px-3 py-2.5 sm:hidden">
+        <div ref={chipsRef} className="no-scrollbar flex gap-2 overflow-x-auto border-b border-(--color-line) bg-[#fbfbfe] px-3 py-2.5 @lg:hidden">
           {demoScenarios.map((s, i) => (
             <button
               key={s.id}
@@ -191,8 +191,9 @@ export default function PromptDemo({ className = "" }: { className?: string }) {
           ))}
         </div>
 
-        <div className="grid sm:grid-cols-[186px_1fr]">
-          <aside className="hidden flex-col gap-1 border-r border-(--color-line) bg-[#fbfbfe] p-3 sm:flex">
+        <div className="grid @lg:grid-cols-[186px_1fr]">
+          <aside className="relative hidden border-r border-(--color-line) bg-[#fbfbfe] @lg:block">
+            <div className="flex flex-col gap-1 p-3 @lg:absolute @lg:inset-0 @lg:overflow-hidden">
             <div className="mb-2 flex items-center gap-2 px-1.5 py-1">
               <Image src="/images/ai-workspace/cm-mark.png" alt="" width={24} height={24} className="h-6 w-6" />
               <span className="text-[13px] font-bold">Workspace</span>
@@ -218,7 +219,7 @@ export default function PromptDemo({ className = "" }: { className?: string }) {
                 </button>
               );
             })}
-            <div className="mt-3 space-y-2 rounded-2xl border border-(--color-line) bg-white p-3 text-[11px] leading-snug text-aw-ink-soft">
+            <div className="mt-3 space-y-2 rounded-2xl border border-(--color-line) bg-white p-3 text-[11px] leading-snug text-aw-ink-soft [@media(max-height:820px)]:hidden">
               <p className="flex items-start gap-2">
                 <span aria-hidden="true" className="mt-[3px] h-2 w-2 shrink-0 rounded-full bg-aw-indigo" />
                 <span>
@@ -232,11 +233,16 @@ export default function PromptDemo({ className = "" }: { className?: string }) {
                 </span>
               </p>
             </div>
+            </div>
           </aside>
 
           <div className="min-w-0">
             {/* Conversation (fixed height so nothing jumps) */}
-            <div aria-hidden="true" className="flex h-[392px] flex-col gap-3 overflow-hidden px-4 pt-4 sm:px-5">
+            <div
+              aria-hidden="true"
+              data-aw-conv=""
+              className={`flex flex-col gap-3 overflow-hidden px-4 pt-4 @lg:px-5 ${fit ? "h-[392px] lg:h-(--aw-conv-h)" : "h-[392px]"}`}
+            >
               {!sent && (
                 <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
                   <span className="relative block">
@@ -281,7 +287,7 @@ export default function PromptDemo({ className = "" }: { className?: string }) {
             </div>
 
             {/* Composer */}
-            <div aria-hidden="true" className="mx-4 mb-3 flex h-[62px] items-center gap-2 rounded-2xl border border-(--color-line) bg-white py-1.5 pl-4 pr-1.5 shadow-[0_10px_24px_-18px_rgba(73,61,245,0.5)] sm:mx-5">
+            <div aria-hidden="true" data-aw-composer="" className="mx-4 mb-3 flex h-[62px] items-center gap-2 rounded-2xl border border-(--color-line) bg-white py-1.5 pl-4 pr-1.5 shadow-[0_10px_24px_-18px_rgba(73,61,245,0.5)] @lg:mx-5">
               <p className="min-w-0 flex-1 text-[12.5px] leading-snug">
                 {typed > 0 && !sent ? (
                   <>
@@ -304,11 +310,8 @@ export default function PromptDemo({ className = "" }: { className?: string }) {
               </span>
             </div>
 
-            {/* Footer strip */}
-            <div className="flex items-center justify-between gap-3 border-t border-(--color-line) bg-[#fbfbfe] px-4 py-1.5 text-[11px] text-aw-muted sm:px-5">
-              <span className="truncate">
-                {scenario.who === "studio" ? "Sample result · AI studio, at early access" : "Sample brief · our team, on request"}
-              </span>
+            {/* Footer strip: pause on the left, so nothing important sits under the page's round WhatsApp button */}
+            <div className="flex items-center gap-3 border-t border-(--color-line) bg-[#fbfbfe] px-3 py-1.5 text-[11px] text-aw-muted @lg:px-4">
               <button
                 type="button"
                 onClick={() => setPaused((p) => !p)}
@@ -319,6 +322,9 @@ export default function PromptDemo({ className = "" }: { className?: string }) {
                 {paused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
                 {paused ? "Play" : "Pause"}
               </button>
+              <span className="truncate">
+                {scenario.who === "studio" ? "Sample result · AI studio, at early access" : "Sample brief · our team, on request"}
+              </span>
             </div>
           </div>
         </div>
@@ -374,23 +380,23 @@ function ResultBody({ result: r, rows, rise }: { result: DemoResult; rows: numbe
 
   if (r.kind === "ad") {
     return (
-      <div className="mt-3 space-y-3">
+      <div className="mt-2.5 space-y-2.5">
         <div className={`${rise} flex items-end gap-2.5`}>
           <div
-            className="flex aspect-square w-[92px] flex-col justify-between rounded-xl p-2.5 text-white shadow-[0_12px_24px_-14px_rgba(73,61,245,0.8)]"
+            className="flex aspect-square w-[80px] flex-col justify-between rounded-xl p-2 text-white shadow-[0_12px_24px_-14px_rgba(73,61,245,0.8)]"
             style={{ background: "linear-gradient(145deg,#DA55FC,#493DF5 55%,#00CEFD)" }}
           >
             <span className="text-[9px] font-semibold uppercase tracking-[0.1em] opacity-80">{r.sizes[0]}</span>
-            <span className="text-[16px] font-extrabold leading-[1.05] tracking-[-0.02em]">{r.headline}</span>
+            <span className="text-[15px] font-extrabold leading-[1.05] tracking-[-0.02em]">{r.headline}</span>
           </div>
           <div
-            className="flex h-[92px] w-[52px] items-end rounded-xl p-1.5 text-white"
+            className="flex h-[80px] w-[46px] items-end rounded-xl p-1.5 text-white"
             style={{ background: "linear-gradient(180deg,#493DF5,#DA55FC)" }}
           >
             <span className="text-[8px] font-semibold uppercase tracking-[0.1em] opacity-85">{r.sizes[1]}</span>
           </div>
           <div
-            className="flex h-[44px] min-w-0 flex-1 items-end rounded-xl p-1.5 text-white"
+            className="flex h-[38px] min-w-0 flex-1 items-end rounded-xl p-1.5 text-white"
             style={{ background: "linear-gradient(90deg,#256FFD,#00CEFD)" }}
           >
             <span className="text-[8px] font-semibold uppercase tracking-[0.1em] opacity-85">{r.sizes[2]}</span>

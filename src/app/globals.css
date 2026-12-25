@@ -95,6 +95,21 @@ body {
   }
 }
 
+/* AI Workspace hero: the demo window follows the screen height, so the whole typing and result animation
+   stays above the fold on laptops. 330px is the shortest chat area that still shows the tallest sample
+   result in full; 392px is the roomy default. Phones and tablets stack the window under the text. */
+@media (min-width: 64rem) {
+  .aw-hero-demo { --aw-conv-h: clamp(330px, calc(100svh - 21.5rem), 392px); }
+}
+@media (min-width: 64rem) and (max-height: 700px) {
+  .aw-hero-wrap { padding-top: 0.5rem; }
+  .aw-hero-grid { margin-top: 0.75rem; }
+  .aw-hero-demo { --aw-conv-h: clamp(320px, calc(100svh - 19.4rem), 392px); }
+  .aw-hero-demo [data-aw-conv] { padding-top: 0.75rem; row-gap: 0.625rem; }
+  .aw-hero-demo [data-aw-composer] { height: 54px; margin-bottom: 0.5rem; }
+  .aw-hero-demo > figcaption { margin-top: 0.375rem; }
+}
+
 /* AI Workspace animated demo: the three "working" dots. */
 @keyframes aw-dot {
   0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }

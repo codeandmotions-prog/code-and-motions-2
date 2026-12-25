@@ -54,6 +54,11 @@ Decisions and checks with no marker (`launchChecks`):
 - The real account system (Google and email sign-up, email verification, sign-in, password reset) is connected in
   one place: `src/lib/aiWorkspaceAuth.ts`. Until then every call there refuses, even if `accountsLive` is switched on
   by mistake. When it is connected, set `NEXT_PUBLIC_AW_ACCOUNTS_LIVE=1`.
+- **Real accounts live in the separate dashboard app** (`code-and-motions-workspace-app`, Better Auth: Google and email).
+  To hand the website's sign-up, sign-in and reset pages to it, set `NEXT_PUBLIC_AW_APP_URL` (for example
+  `https://app.codeandmotions.com`) in the website's environment and rebuild. The three pages then redirect (307) to the
+  app's `/signup`, `/signin` and `/forgot-password`. Leave it empty and nothing changes: the pages stay an early-access list.
+  The website and the app are on different addresses, so no password or login cookie ever passes through the website.
 - Flags: flag-icons (MIT), 4:3 SVGs in `public/images/flags`. Country names and dialling codes: `src/data/countries.ts`.
 
 ## Where the AI Workspace is linked

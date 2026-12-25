@@ -1,9 +1,11 @@
 /**
  * AI Workspace account system: the single place to connect real sign-in.
  *
- * Nothing here talks to a server yet, on purpose. The sign-up screens are finished, but the
- * account system behind them (Google and email sign-up, email verification, password reset)
- * is built later as its own app. Until then:
+ * Nothing here talks to a server, on purpose. The account system (Google and email sign-up, email
+ * verification, password reset) is its own app (the "workspace app" project). When that app is deployed, set
+ * `NEXT_PUBLIC_AW_APP_URL` and next.config.ts sends /ai-workspace/signup, /signin and /forgot-password
+ * to the app's own screens, so these forms are not shown and no password ever reaches this website.
+ * Until then:
  *
  *  - `accountsLive` (src/data/aiWorkspace.ts) is false, so the screens run as an early-access list.
  *    Only name, country, WhatsApp number and email are saved, through /api/enquiry.
