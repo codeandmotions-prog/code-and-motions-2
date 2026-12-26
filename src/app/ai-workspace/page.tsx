@@ -13,6 +13,7 @@ import HowItWorks from "@/components/ai-workspace/HowItWorks";
 import Markets from "@/components/ai-workspace/Markets";
 import Trust from "@/components/ai-workspace/Trust";
 import Faq from "@/components/ai-workspace/Faq";
+import { PlanDialog } from "@/components/ai-workspace/EarlyAccessPlan";
 import EarlyAccess from "@/components/ai-workspace/EarlyAccess";
 import StickyHelp from "@/components/ai-workspace/StickyHelp";
 import { aiWorkspace, isAiWorkspaceReady } from "@/data/aiWorkspace";
@@ -134,6 +135,7 @@ export default function AiWorkspacePage() {
         <EarlyAccess />
       </main>
 
+      <PlanDialog />
       <StickyHelp />
       <Footer />
     </>

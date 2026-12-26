@@ -77,7 +77,7 @@ export const plans: {
   includes: string | null;
   price: string | null;
 }[] = [
-  { id: "early", name: "Early access", forWho: "Founding users", includes: "15 AI replies a day, plus one of each studio deliverable every 10 days (see the pricing page)", price: PRICE_TEXT },
+  { id: "early", name: "Early Access plan", forWho: "Founding users", includes: "15 AI text replies every 24 hours, plus a human-edited video, website audit, ad creative, code, home page design and product research every 10 days", price: "Free to join" },
   { id: "starter", name: "Starter", forWho: "One business", includes: LIMITS_TEXT, price: PRICE_TEXT },
   { id: "pro", name: "Pro", forWho: "Growing businesses and freelancers", includes: LIMITS_TEXT, price: PRICE_TEXT },
   { id: "team", name: "Team", forWho: "Agencies and teams", includes: LIMITS_TEXT, price: PRICE_TEXT },

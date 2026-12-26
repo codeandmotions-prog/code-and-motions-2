@@ -42,6 +42,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        // There is no separate pricing page: the Early Access plan lives on the AI Workspace page.
+        // Temporary (307) so a real pricing page can come back later. #plan opens the plan card.
+        source: "/pricing",
+        destination: "/ai-workspace#plan",
+        permanent: false,
+      },
+      {
         // AI-Powered Business Planning moved from Software Development to the
         // AI Services section. Permanent (308) so search engines follow it.
         source: "/services/software-development/ai-business-planning-software",

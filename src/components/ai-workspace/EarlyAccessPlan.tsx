@@ -1,165 +1,202 @@
+"use client";
+
+import { useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Clock, Hourglass, UserRound } from "lucide-react";
+import { ArrowRight, Check, Clock, Hourglass, Sparkles, UserRound, X } from "lucide-react";
 import { whatsappHref } from "@/data/aiWorkspace";
-import { earlyAccessPlan as plan } from "@/data/earlyAccessPlan";
-import { humanButton, WhatsAppIcon } from "./ui";
+import { planDaily, planIncluded, planTenDay } from "@/data/earlyAccessPlan";
+import { WhatsAppIcon } from "./ui";
 
-const tick = <Check size={18} strokeWidth={2.4} aria-hidden="true" className="mt-[3px] shrink-0 text-aw-green" />;
+/** Any button on the page can open the plan: it fires this event and the one dialog below listens. */
+const OPEN_PLAN_EVENT = "aw-open-plan";
 
-/** Small "Opens soon" tag for the one allowance that is not connected yet. */
+/** A button that opens the Early Access plan card. Used by the link beside the breadcrumb, the plans grid and the FAQ. */
+export function PlanButton({ className, children }: { className?: string; children: ReactNode }) {
+  return (
+    <button type="button" className={className} aria-haspopup="dialog" onClick={() => window.dispatchEvent(new Event(OPEN_PLAN_EVENT))}>
+      {children}
+    </button>
+  );
+}
+
+/** The small pill placed right after the breadcrumb in the hero. */
+export function PlanPill() {
+  return (
+    <PlanButton className="group inline-flex items-center gap-1.5 rounded-full border border-aw-indigo/25 bg-[linear-gradient(90deg,rgba(218,85,252,0.12),rgba(73,61,245,0.12),rgba(0,206,253,0.14))] py-1 pl-2.5 pr-2 text-[12.5px] font-semibold text-aw-indigo transition-colors hover:border-aw-indigo/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aw-indigo">
+      <Sparkles size={13} aria-hidden="true" />
+      Early Access plan
+      <span className="rounded-full bg-aw-indigo px-1.5 py-px font-label text-[10px] font-medium uppercase tracking-[0.08em] text-white">Free</span>
+      <ArrowRight size={13} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5" />
+    </PlanButton>
+  );
+}
+
 function SoonTag() {
   return (
-    <span className="ml-2 inline-flex items-center rounded-full border border-aw-violet/30 px-2 py-0.5 align-middle font-label text-[11px] font-medium uppercase tracking-[0.1em] text-aw-violet">
+    <span className="ml-2 inline-flex items-center rounded-full border border-white/25 px-2 py-px align-middle font-label text-[10px] font-medium uppercase tracking-[0.1em] text-aw-cyan">
       Opens soon
     </span>
   );
 }
 
-/** The two lists of the Early Access plan: what resets every 24 hours and what resets every 10 days. */
-export function PlanLists({ headingLevel = 3 }: { headingLevel?: 3 | 4 }) {
-  const H = `h${headingLevel}` as "h3" | "h4";
+function Row({ title, blurb, soon, human }: { title: string; blurb: string; soon?: boolean; human?: boolean }) {
   return (
-    <div className="grid gap-8 md:grid-cols-2 md:gap-10">
-      <div>
-        <H className="flex items-center gap-2 font-display text-[20px] font-semibold tracking-[-0.01em] text-(--color-ink)">
-          <Clock size={19} aria-hidden="true" className="text-aw-indigo" />
-          Every 24 hours
-        </H>
-        <p className="mt-1 text-[14.5px] text-aw-muted">Resets 24 hours after you first use it.</p>
-        <ul className="mt-4 space-y-4">
-          {plan.daily.map((d) => (
-            <li key={d.id} className="flex gap-3">
-              {tick}
-              <div>
-                <p className="text-[16.5px] font-semibold leading-snug text-(--color-ink)">
-                  {d.label}
-                  {d.soon && <SoonTag />}
-                </p>
-                <p className="mt-0.5 text-[15px] leading-relaxed text-aw-ink-soft">{d.detail}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+    <li className="flex gap-2.5">
+      <Check size={16} strokeWidth={2.6} aria-hidden="true" className="mt-[3px] shrink-0 text-aw-cyan" />
+      <div className="min-w-0">
+        <p className="text-[14.5px] font-semibold leading-snug text-white">
+          {title}
+          {human && (
+            <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-aw-green-bright/15 px-2 py-px align-middle font-label text-[10px] font-medium uppercase tracking-[0.08em] text-aw-green-bright">
+              <UserRound size={10} aria-hidden="true" />
+              Real humans
+            </span>
+          )}
+          {soon && <SoonTag />}
+        </p>
+        <p className="text-[12.5px] leading-snug text-white/60">{blurb}</p>
       </div>
-
-      <div>
-        <H className="flex items-center gap-2 font-display text-[20px] font-semibold tracking-[-0.01em] text-(--color-ink)">
-          <Hourglass size={19} aria-hidden="true" className="text-aw-indigo" />
-          Every 10 days
-        </H>
-        <p className="mt-1 text-[14.5px] text-aw-muted">A rolling reset: each one comes back 10 days after you use it.</p>
-        <ul className="mt-4 space-y-4">
-          {plan.tenDay.map((d) => (
-            <li key={d.id} className="flex gap-3">
-              {tick}
-              <div>
-                <p className="text-[16.5px] font-semibold leading-snug text-(--color-ink)">{d.label}</p>
-                <p className="mt-0.5 text-[15px] leading-relaxed text-aw-ink-soft">{d.detail}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    </li>
   );
 }
 
-/** What comes with the plan on top of the limits: a real human, and a status on video work. */
-export function PlanIncluded() {
+/** The premium Early Access plan card. Sized to sit inside one screen on a laptop. */
+export function PlanCard({ headingId, onClose }: { headingId: string; onClose?: () => void }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2">
-      {plan.included.map((i) => (
-        <li key={i.id} className="flex gap-3 rounded-2xl border border-(--color-line) bg-white/70 p-4">
-          <UserRound size={19} aria-hidden="true" className="mt-0.5 shrink-0 text-aw-indigo" />
-          <div>
-            <p className="text-[16px] font-semibold leading-snug text-(--color-ink)">{i.label}</p>
-            <p className="mt-0.5 text-[14.5px] leading-relaxed text-aw-ink-soft">{i.detail}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** The featured Early Access plan card (used on /pricing). */
-export function PlanCard({ headingId }: { headingId: string }) {
-  return (
-    <div
-      className="relative overflow-hidden rounded-[32px] border border-white p-7 shadow-[0_30px_80px_-40px_rgba(73,61,245,0.4)] sm:p-10 lg:p-12"
-      style={{
-        background:
-          "radial-gradient(60% 70% at 0% 0%, rgba(218,85,252,0.18), transparent 65%), radial-gradient(60% 70% at 100% 100%, rgba(0,206,253,0.2), transparent 65%), #f7f5ff",
-      }}
-    >
-      <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
-        <div className="max-w-2xl">
-          <p className="inline-flex rounded-full bg-aw-indigo px-3 py-1 font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-white">Featured plan</p>
-          <h2 id={headingId} className="mt-4 font-display text-[clamp(1.75rem,3.2vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-(--color-ink)">
-            {plan.name}
-          </h2>
-          <p className="mt-3 text-[17px] leading-relaxed text-aw-ink-soft">
-            For founding users of the AI Workspace. Joining the list is free and needs no credit card. Prices for paid plans are announced at launch.
-          </p>
-        </div>
-        <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-          <Link
-            href="/ai-workspace#early-access"
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-(--color-ink) px-7 py-4 font-display text-[16px] font-semibold text-white transition-colors hover:bg-aw-indigo focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-aw-indigo"
+    <div className="rounded-[28px] bg-[linear-gradient(135deg,#da55fc,#493df5_45%,#00cefd)] p-px shadow-[0_40px_90px_-30px_rgba(73,61,245,0.65)]">
+      <div
+        className="relative overflow-hidden rounded-[27px] p-6 text-white sm:p-8"
+        style={{
+          background:
+            "radial-gradient(60% 75% at 0% 0%, rgba(218,85,252,0.30), transparent 62%), radial-gradient(55% 70% at 100% 100%, rgba(0,206,253,0.22), transparent 62%), linear-gradient(160deg,#151b3f,#0a0e1a)",
+        }}
+      >
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            Join Early Access
-            <ArrowRight size={17} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
+            <X size={18} aria-hidden="true" />
+          </button>
+        )}
+
+        <div className="grid gap-6 md:grid-cols-[0.82fr_1.3fr] md:gap-8">
+          <div className="flex flex-col">
+            <p className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-label text-[11px] font-medium uppercase tracking-[0.12em] text-aw-cyan">
+              <Sparkles size={12} aria-hidden="true" />
+              Founding users
+            </p>
+            <h2 id={headingId} className="mt-4 font-display text-[clamp(1.75rem,3vw,2.35rem)] font-semibold leading-[1.05] tracking-[-0.02em]">
+              Early Access plan
+            </h2>
+            <p className="mt-4 font-display text-[38px] font-bold leading-none tracking-[-0.03em] sm:text-[42px]">
+              <span className="bg-linear-to-r from-white via-[#e6c7ff] to-aw-cyan bg-clip-text text-transparent">Free to join</span>
+            </p>
+            <p className="mt-2 text-[13.5px] leading-snug text-white/65">No credit card needed. Prices for paid plans are announced at launch.</p>
+
+            <ul className="mt-4 space-y-2">
+              {planIncluded.map((t) => (
+                <li key={t} className="flex items-center gap-2 text-[13.5px] text-white/85">
+                  <UserRound size={14} aria-hidden="true" className="shrink-0 text-aw-green-bright" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-6 flex flex-col gap-2.5 md:mt-auto md:pt-6">
+              <Link
+                href="/ai-workspace/signup"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-display text-[15px] font-semibold text-(--color-ink) transition-colors hover:bg-[#efe9ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                Join Early Access
+                <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+              <a
+                href={whatsappHref("Hi, I have a question about the Early Access plan of the Code & Motions AI Workspace.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-aw-green px-6 py-3 font-display text-[14.5px] font-semibold text-white transition-colors hover:bg-[#096a35] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-aw-green-bright"
+              >
+                <WhatsAppIcon className="h-4.5 w-4.5" />
+                Ask a human on WhatsApp
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur-sm sm:p-6">
+            <h3 className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-[-0.005em]">
+              <Clock size={15} aria-hidden="true" className="text-aw-cyan" />
+              Every 24 hours
+            </h3>
+            <ul className="mt-3 space-y-3">
+              {planDaily.map((d) => (
+                <Row key={d.id} {...d} />
+              ))}
+            </ul>
+
+            <div className="my-4 h-px bg-white/10" />
+
+            <h3 className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-[-0.005em]">
+              <Hourglass size={15} aria-hidden="true" className="text-aw-cyan" />
+              Every 10 days
+              <span className="font-sans text-[12px] font-normal text-white/55">rolling reset</span>
+            </h3>
+            <ul className="mt-3 space-y-3">
+              {planTenDay.map((d) => (
+                <Row key={d.id} {...d} />
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
-
-      <div className="mt-9 rounded-3xl border border-(--color-line) bg-white p-6 sm:p-8">
-        <PlanLists />
-      </div>
-
-      <div className="mt-6">
-        <p className="mb-3 font-label text-[12px] font-medium uppercase tracking-[0.12em] text-aw-indigo">Included with the plan</p>
-        <PlanIncluded />
-      </div>
     </div>
   );
 }
 
-/** A compact version for the Early Access sign-up section on /ai-workspace. */
-export function PlanSummary() {
-  return (
-    <div className="mt-8 rounded-3xl border border-(--color-line) bg-white/80 p-6" data-testid="plan-summary">
-      <p className="font-label text-[12px] font-medium uppercase tracking-[0.12em] text-aw-indigo">What the Early Access plan includes</p>
-      <p className="mt-3 text-[15.5px] font-semibold text-(--color-ink)">Every 24 hours</p>
-      <ul className="mt-1.5 space-y-1 text-[15px] leading-relaxed text-aw-ink-soft">
-        {plan.daily.map((d) => (
-          <li key={d.id}>
-            {d.label}
-            {d.soon && <SoonTag />}
-          </li>
-        ))}
-      </ul>
-      <p className="mt-4 text-[15.5px] font-semibold text-(--color-ink)">Every 10 days</p>
-      <ul className="mt-1.5 space-y-1 text-[15px] leading-relaxed text-aw-ink-soft">
-        {plan.tenDay.map((d) => (
-          <li key={d.id}>{d.label}</li>
-        ))}
-      </ul>
-      <p className="mt-4 text-[14.5px] leading-relaxed text-aw-ink-soft">Plus a direct line to a real human expert on WhatsApp.</p>
-      <Link href="/pricing" className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold text-aw-indigo underline decoration-aw-indigo/30 underline-offset-4 hover:decoration-aw-indigo">
-        See the full plan and how the resets work
-        <ArrowRight size={15} aria-hidden="true" />
-      </Link>
-    </div>
-  );
-}
+/**
+ * The one dialog on /ai-workspace. It opens from any PlanButton and from the address #plan (so an old /pricing link,
+ * which redirects to /ai-workspace#plan, opens it too). Escape, the X and a click outside close it.
+ */
+export function PlanDialog() {
+  const ref = useRef<HTMLDialogElement>(null);
 
-/** Green WhatsApp button used at the end of /pricing. */
-export function HumanLink({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    const open = () => {
+      const d = ref.current;
+      if (d && !d.open) d.showModal();
+    };
+    const fromHash = () => {
+      if (window.location.hash === "#plan") open();
+    };
+    window.addEventListener(OPEN_PLAN_EVENT, open);
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+    return () => {
+      window.removeEventListener(OPEN_PLAN_EVENT, open);
+      window.removeEventListener("hashchange", fromHash);
+    };
+  }, []);
+
+  const close = () => ref.current?.close();
+
   return (
-    <a href={whatsappHref("Hi, I have a question about the Early Access plan of the Code & Motions AI Workspace.")} target="_blank" rel="noopener noreferrer" className={humanButton}>
-      <WhatsAppIcon className="h-5 w-5" />
-      {children}
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
+    <dialog
+      ref={ref}
+      aria-labelledby="plan-dialog-heading"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close();
+      }}
+      onClose={() => {
+        if (window.location.hash === "#plan") window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }}
+      className="m-auto w-[min(980px,calc(100vw-1.25rem))] max-w-none overflow-visible border-0 bg-transparent p-0 text-left backdrop:bg-[#0a0e1a]/65 backdrop:backdrop-blur-sm"
+    >
+      <div className="max-h-[calc(100dvh-1.25rem)] overflow-y-auto rounded-[28px]">
+        <PlanCard headingId="plan-dialog-heading" onClose={close} />
+      </div>
+    </dialog>
   );
 }

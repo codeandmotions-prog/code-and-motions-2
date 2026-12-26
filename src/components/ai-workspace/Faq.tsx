@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { whatsappHref } from "@/data/aiWorkspace";
+import { earlyAccessSummary } from "@/data/earlyAccessPlan";
+import { PlanButton } from "./EarlyAccessPlan";
 import { Confirm, Open, SectionHead, WhatsAppIcon } from "./ui";
 
 const linkClass =
@@ -195,13 +197,31 @@ const faqs: { q: string; a: ReactNode }[] = [
     a: (
       <>
         Joining the waitlist is free and needs no credit card. <Confirm id="waitlistFree" /> The Early Access plan is set (15 AI replies a day and one of each studio deliverable every 10 days):{" "}
-        <Link href="/pricing" className={linkClass}>
-          see the pricing page
-        </Link>
+        <PlanButton className={linkClass}>see the plan</PlanButton>
         . Early users get a free trial and paid packages follow; prices for paid plans are announced at launch, and paid
         plans include human help on WhatsApp.
       </>
     ),
+  },
+  {
+    q: "What does the Early Access plan include?",
+    a: `${earlyAccessSummary} It also includes a direct option to connect with a real human expert. Image generation (5 images a day) is part of the plan and switches on after the first release.`,
+  },
+  {
+    q: "How do the daily and 10-day resets work?",
+    a: "There are two separate resets. Your 15 AI text replies reset every 24 hours. Your studio deliverables (video, website audit, ad creative, code, home page design and product research) reset every 10 days. Both are rolling: the clock starts with your first use after the last reset, so it is not a calendar day and not midnight. Your Usage page shows each meter and when it comes back.",
+  },
+  {
+    q: "What happens when I use all 15 AI replies?",
+    a: "The workspace tells you plainly that today\u2019s replies are used and when they come back, and your unsent request stays in the box. If you need help sooner, you can message a real human expert on WhatsApp.",
+  },
+  {
+    q: "How does the 2-hour human video delivery work?",
+    a: "Raw video to short-form is done by real human experts, not by AI. You upload up to 3 minutes of raw footage and our team edits it into a short-form video for Shorts or Reels and delivers it within 2 hours. The workspace shows a status on the task, for example \u201CIn progress: delivered within 2 hours by our team\u201D. You get one video every 10 days on the Early Access plan.",
+  },
+  {
+    q: "Is the Early Access website audit a full audit?",
+    a: "No. It is one audit every 10 days that shows 3 real errors or improvements found on your page. It is analysis only: the Early Access plan does not include the fixes. The audit works from the page content you give it.",
   },
   {
     q: "Is there a free trial?",
