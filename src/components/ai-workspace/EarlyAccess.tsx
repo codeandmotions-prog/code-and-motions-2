@@ -8,6 +8,7 @@ import { contactInfo } from "@/data/contactInfo";
 import { whatsappHref } from "@/data/aiWorkspace";
 import { submitEnquiry } from "@/lib/enquiry/client";
 import { ENQUIRY_LIMITS, validateEnquiry, type EnquiryErrors } from "@/lib/enquiry/validate";
+import { PlanSummary } from "./EarlyAccessPlan";
 import { humanButton, SectionHead, WhatsAppIcon } from "./ui";
 
 const jobs = [
@@ -126,6 +127,7 @@ export default function EarlyAccess() {
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </div>
+              <PlanSummary />
               <p className="mt-6 text-[14.5px] text-aw-muted">
                 Prefer email?{" "}
                 <a

@@ -64,3 +64,9 @@ Decisions and checks with no marker (`launchChecks`):
 ## Where the AI Workspace is linked
 - Top menu (desktop and phone) with a "New" tag; homepage hero chip and a feature section under the AI services; footer band and the AI Services column; AI Services page banner
 - To hide the links everywhere at once, set `showAiWorkspaceLinks` to `false` in `src/data/aiWorkspace.ts`
+
+## Early Access plan and /pricing (website v7)
+- New page `/pricing` (src/app/pricing/page.tsx). Plan numbers live in `src/data/earlyAccessPlan.ts`; keep them in step with the dashboard (`src/lib/plan.ts` in the AI Workspace app).
+- `/pricing` follows the same rule as `/ai-workspace`: noindex and left out of the sitemap until every launch check in `src/data/aiWorkspace.ts` is confirmed, then it switches to index by itself.
+- Only the Early Access plan is shown. Paid plans and prices stay "announced at launch"; do not add prices until they are real.
+- Image generation (5 a day) is shown as "Opens soon" until the dashboard connects an image service.

@@ -194,9 +194,12 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "How much does it cost?",
     a: (
       <>
-        Prices and monthly limits are announced at launch. Early users get a free trial and paid packages follow, and paid
-        plans include human help on WhatsApp. Joining the waitlist is free and needs no credit card.{" "}
-        <Confirm id="waitlistFree" />
+        Joining the waitlist is free and needs no credit card. <Confirm id="waitlistFree" /> The Early Access plan is set (15 AI replies a day and one of each studio deliverable every 10 days):{" "}
+        <Link href="/pricing" className={linkClass}>
+          see the pricing page
+        </Link>
+        . Early users get a free trial and paid packages follow; prices for paid plans are announced at launch, and paid
+        plans include human help on WhatsApp.
       </>
     ),
   },

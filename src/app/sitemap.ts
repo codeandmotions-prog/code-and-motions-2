@@ -102,7 +102,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // The AI Workspace page is listed only once every open item in src/data/aiWorkspace.ts is filled
   // in and confirmed. Until then the page is noindex and stays out of the sitemap.
   const aiWorkspaceRoutes: MetadataRoute.Sitemap = isAiWorkspaceReady()
-    ? [{ url: `${siteUrl}/ai-workspace`, changeFrequency: "weekly", priority: 0.9 }]
+    ? [
+        { url: `${siteUrl}/ai-workspace`, changeFrequency: "weekly", priority: 0.9 },
+        { url: `${siteUrl}/pricing`, changeFrequency: "weekly", priority: 0.8 },
+      ]
     : [];
 
   const calculatorRoutes: MetadataRoute.Sitemap = calculators.map((calc) => ({

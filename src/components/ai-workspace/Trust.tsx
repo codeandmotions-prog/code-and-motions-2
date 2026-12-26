@@ -113,7 +113,13 @@ export default function Trust() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 max-w-3xl text-[14.5px] leading-relaxed text-aw-muted">Early users get a free trial, and paid packages follow. Prices and monthly limits are announced at launch. Paid plans include human help on WhatsApp.</p>
+          <p className="mt-6 max-w-3xl text-[14.5px] leading-relaxed text-aw-muted">
+            Early users get a free trial, and paid packages follow. The Early Access plan is set: see exactly what it includes and how its limits reset on the{" "}
+            <Link href="/pricing" className="font-semibold text-aw-indigo underline decoration-aw-indigo/30 underline-offset-4 hover:decoration-aw-indigo">
+              AI Workspace pricing page
+            </Link>
+            . Prices and limits for paid plans are announced at launch. Paid plans include human help on WhatsApp.
+          </p>
         </div>
       </div>
     </section>
