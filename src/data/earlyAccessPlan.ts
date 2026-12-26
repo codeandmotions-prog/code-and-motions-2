@@ -37,6 +37,12 @@ export const planTenDay: Item[] = [
 /** Included with the plan on top of the limits. */
 export const planIncluded: string[] = ["A direct line to a real human expert", "A clear status on video tasks"];
 
+/** Shown with a cross on the plan card, so it is clear what the plan does not do. Only things that are true of the plan today. */
+export const planNotIncluded: string[] = ["Fixes for the audit findings (Early Access is analysis only)", "Higher limits (paid plans, announced at launch)"];
+
+/** The line above the checklist on the plan card. */
+export const planTurnaround = "Video edits back within 2 hours";
+
 /** The same facts as one sentence, used in the FAQ. Keep in step with the lists above. */
 export const earlyAccessSummary =
   "15 AI text replies every 24 hours and, every 10 days, one website audit showing 3 real errors or improvements, one ad creative, 1 to 2 pages of code, one home page design, 3 products researched and one raw video edited into a short-form video by real human experts within 2 hours.";

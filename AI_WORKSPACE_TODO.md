@@ -74,3 +74,7 @@ Decisions and checks with no marker (`launchChecks`):
 ## AI Workspace header (website v7.3)
 - On `/ai-workspace` the header swaps its normal links for the page's sections (Why, Features, Compare, How it works, Pricing, FAQ) and the button becomes "Join Early Access". A link click smooth-scrolls to its section, and the link of the section being read is highlighted (`aria-current="location"`). The list is in `src/data/aiWorkspaceNav.ts` (keep it in the page's section order); the logic is in `src/components/Header.tsx`.
 - The "Early Access plan" pill beside the breadcrumb was removed.
+
+## Plans section (website v7.4)
+- The plans section on `/ai-workspace` (anchor `#pricing`, header link "Pricing") is its own component, `src/components/ai-workspace/Plans.tsx`: one large Early Access plan card (price, audience, buttons, allowances as a short tree, turnaround line, checklist with what is not included) and three quiet "announced at launch" cards for the paid plans. No prices are shown for paid plans.
+- The plan text lives in `src/data/earlyAccessPlan.ts`. The pop-up card (`EarlyAccessPlan.tsx`) is still used by the FAQ and the sign-up section.
