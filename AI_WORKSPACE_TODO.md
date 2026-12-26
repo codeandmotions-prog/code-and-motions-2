@@ -66,7 +66,7 @@ Decisions and checks with no marker (`launchChecks`):
 - To hide the links everywhere at once, set `showAiWorkspaceLinks` to `false` in `src/data/aiWorkspace.ts`
 
 ## Early Access plan (website v7.1)
-- There is no separate pricing page. The Early Access plan is a card inside `/ai-workspace`: it opens from the "Early Access plan" pill beside the breadcrumb, from the plans grid and from the FAQ (`src/components/ai-workspace/EarlyAccessPlan.tsx`). The address `/pricing` redirects (307) to `/ai-workspace#plan`, which opens the card.
+- There is no separate pricing page. The Early Access plan is a card inside `/ai-workspace`: it opens from the "Early Access plan" pill beside the breadcrumb, from the plans grid and from the FAQ (`src/components/ai-workspace/EarlyAccessPlan.tsx`). The address `/pricing` redirects (307) to `/ai-workspace#plan`, which opens the card. `src/app/pricing/page.tsx` is kept as a tiny redirect on purpose: a ZIP extracted over old files never deletes the old pricing page, and that stale page would break the build.
 - Plan numbers live in `src/data/earlyAccessPlan.ts`; keep them in step with the dashboard (`src/lib/plan.ts` in the AI Workspace app).
 - Only the Early Access plan is shown. Paid plans and prices stay "announced at launch"; do not add prices until they are real.
 - Image generation (5 a day) is shown as "Opens soon" until the dashboard connects an image service.
