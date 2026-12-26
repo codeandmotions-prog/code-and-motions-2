@@ -10,24 +10,12 @@ import { WhatsAppIcon } from "./ui";
 /** Any button on the page can open the plan: it fires this event and the one dialog below listens. */
 const OPEN_PLAN_EVENT = "aw-open-plan";
 
-/** A button that opens the Early Access plan card. Used by the link beside the breadcrumb, the plans grid and the FAQ. */
+/** A button that opens the Early Access plan card. Used by the plans grid, the sign-up section and the FAQ. */
 export function PlanButton({ className, children }: { className?: string; children: ReactNode }) {
   return (
     <button type="button" className={className} aria-haspopup="dialog" onClick={() => window.dispatchEvent(new Event(OPEN_PLAN_EVENT))}>
       {children}
     </button>
-  );
-}
-
-/** The small pill placed right after the breadcrumb in the hero. */
-export function PlanPill() {
-  return (
-    <PlanButton className="group inline-flex items-center gap-1.5 rounded-full border border-aw-indigo/25 bg-[linear-gradient(90deg,rgba(218,85,252,0.12),rgba(73,61,245,0.12),rgba(0,206,253,0.14))] py-1 pl-2.5 pr-2 text-[12.5px] font-semibold text-aw-indigo transition-colors hover:border-aw-indigo/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aw-indigo">
-      <Sparkles size={13} aria-hidden="true" />
-      Early Access plan
-      <span className="rounded-full bg-aw-indigo px-1.5 py-px font-label text-[10px] font-medium uppercase tracking-[0.08em] text-white">Free</span>
-      <ArrowRight size={13} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5" />
-    </PlanButton>
   );
 }
 

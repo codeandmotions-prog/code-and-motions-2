@@ -3,7 +3,6 @@ import { ArrowRight, ChevronRight } from "lucide-react";
 import { whatsappHref } from "@/data/aiWorkspace";
 import { Confirm, humanButton, primaryButton, WhatsAppIcon } from "./ui";
 import PromptDemo from "./PromptDemo";
-import { PlanPill } from "./EarlyAccessPlan";
 
 export default function Hero() {
   return (
@@ -18,7 +17,6 @@ export default function Hero() {
       />
 
       <div className="aw-hero-wrap relative mx-auto max-w-7xl px-6 pb-14 pt-5 lg:px-10 lg:pb-12 lg:pt-4">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] font-medium text-aw-muted">
           <Link href="/" className="transition-colors hover:text-(--color-ink)">
             Home
@@ -28,8 +26,6 @@ export default function Hero() {
             AI Workspace
           </span>
         </nav>
-        <PlanPill />
-        </div>
 
         <div className="aw-hero-grid mt-5 grid items-start gap-12 lg:mt-4 lg:grid-cols-2 lg:gap-12">
           <div className="min-w-0">
