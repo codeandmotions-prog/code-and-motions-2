@@ -198,8 +198,8 @@ const faqs: { q: string; a: ReactNode }[] = [
       <>
         Joining the waitlist is free and needs no credit card. <Confirm id="waitlistFree" /> The Early Access plan is set (15 AI replies a day and one of each studio deliverable every 10 days):{" "}
         <PlanButton className={linkClass}>see the plan</PlanButton>
-        . Early users get a free trial and paid packages follow; prices for paid plans are announced at launch, and paid
-        plans include human help on WhatsApp.
+        . Early users get a free trial and paid packages follow. The prices shown for Starter, Pro and Team are provisional; final prices
+        are announced at launch, and paid plans include human help on WhatsApp.
       </>
     ),
   },

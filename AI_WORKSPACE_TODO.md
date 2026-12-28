@@ -78,3 +78,9 @@ Decisions and checks with no marker (`launchChecks`):
 ## Plans section (website v7.4)
 - The plans section on `/ai-workspace` (anchor `#pricing`, header link "Pricing") is its own component, `src/components/ai-workspace/Plans.tsx`: one large Early Access plan card (price, audience, buttons, allowances as a short tree, turnaround line, checklist with what is not included) and three quiet "announced at launch" cards for the paid plans. No prices are shown for paid plans.
 - The plan text lives in `src/data/earlyAccessPlan.ts`. The pop-up card (`EarlyAccessPlan.tsx`) is still used by the FAQ and the sign-up section.
+
+## Pricing section redesign (website v7.5)
+The Pricing section on /ai-workspace now follows the layout of the reference page the owner chose: a short line, a Monthly / Quarterly / Yearly toggle ("Save up to X%" is calculated from the prices), four plan cards side by side (badge, struck-through price, button, allowances, turnaround, checklist with crosses), then "Not sure which plan fits?" and "Need more?".
+- **Early Access is the only final plan** (Free). **Starter, Pro and Team use PLACEHOLDER prices and limits** in `src/data/pricing.ts` (dummy numbers, nothing can be bought). The page says so under the cards. Replace the numbers in that one file when the plans are decided; the dashboard keeps a copy in `src/lib/pricing.ts` of the AI Workspace app, keep the two in step.
+- The paid cards' buttons say "Join the waitlist" and go to the sign-up form (no payment exists).
+- Other pages still say plans are "announced at launch"; that stays true (final prices), but re-read them when real prices are set: Compare.tsx, FreelancerCompare.tsx, FullStack.tsx, the FAQ.
