@@ -84,3 +84,10 @@ The Pricing section on /ai-workspace now follows the layout of the reference pag
 - **Early Access is the only final plan** (Free). **Starter, Pro and Team use PLACEHOLDER prices and limits** in `src/data/pricing.ts` (dummy numbers, nothing can be bought). The page says so under the cards. Replace the numbers in that one file when the plans are decided; the dashboard keeps a copy in `src/lib/pricing.ts` of the AI Workspace app, keep the two in step.
 - The paid cards' buttons say "Join the waitlist" and go to the sign-up form (no payment exists).
 - Other pages still say plans are "announced at launch"; that stays true (final prices), but re-read them when real prices are set: Compare.tsx, FreelancerCompare.tsx, FullStack.tsx, the FAQ.
+
+## Pricing cards made compact (website v7.6)
+Layout only; no prices, limits or wording of the plans changed.
+- The four cards are about half as tall as before (about 520px instead of about 1,060px), so the toggle and all four plans fit on one screen on a normal desktop window. They sit four across from 1024px wide, two across below that, one on a phone.
+- The cards share their rows (a CSS subgrid), so name, price, button, limits and checklist line up across all four. The "popular" card is no longer raised, to keep the row even.
+- The six studios (Raw video to Shorts & Reels, Website audit, Ad creative, Code generation, Home page design, Product research) are the same on every plan, so they are listed once in a strip under the cards instead of four times inside them. The "See every Early Access limit" link moved into that strip. The number of each studio per 10 days stays on each card.
+- Files: `src/components/ai-workspace/PricingGrid.tsx`, spacing in `Plans.tsx`.

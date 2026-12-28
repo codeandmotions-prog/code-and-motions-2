@@ -13,23 +13,23 @@ const link = "font-semibold text-aw-indigo underline decoration-aw-indigo/30 und
  */
 export default function Plans() {
   return (
-    <section id="pricing" aria-labelledby="pricing-heading" className="scroll-mt-24 py-16 lg:py-24">
+    <section id="pricing" aria-labelledby="pricing-heading" className="scroll-mt-16 py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div
-          className="rounded-[36px] border border-white px-5 py-10 sm:px-8 lg:px-12 lg:py-14"
+          className="rounded-[36px] border border-white px-5 py-9 sm:px-8 lg:px-8 lg:py-8"
           style={{
             background:
               "radial-gradient(55% 40% at 0% 0%, rgba(218,85,252,0.16), transparent 62%), radial-gradient(55% 40% at 100% 0%, rgba(0,206,253,0.18), transparent 62%), #f7f5ff",
           }}
         >
-          <div className="mx-auto max-w-3xl text-center">
+          <div className="mx-auto max-w-4xl text-center">
             <div className="flex justify-center">
               <Eyebrow>Pricing</Eyebrow>
             </div>
-            <h2 id="pricing-heading" className="mt-3 text-balance font-display text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.025em] text-(--color-ink)">
+            <h2 id="pricing-heading" className="mt-2 text-balance font-display text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.025em] text-(--color-ink)">
               Start free. Grow when you are ready.
             </h2>
-            <p className="mt-4 text-[18px] leading-[1.65] text-aw-ink-soft">
+            <p className="mt-2.5 text-[16px] leading-[1.6] text-aw-ink-soft">
               Early Access is free while we open the workspace, with{" "}
               <span className="bg-linear-to-r from-[#CF4BF7] via-aw-violet to-aw-blue bg-clip-text font-semibold text-transparent">a real human on WhatsApp</span>{" "}
               whenever the AI is not enough.
@@ -38,7 +38,7 @@ export default function Plans() {
 
           <PricingGrid />
 
-          <div className="mx-auto mt-12 max-w-2xl space-y-3 text-center text-[16px] leading-relaxed text-aw-ink-soft">
+          <div className="mx-auto mt-8 max-w-2xl space-y-2 text-center text-[15.5px] leading-relaxed text-aw-ink-soft">
             <p>
               <strong className="font-semibold text-(--color-ink)">Not sure which plan fits?</strong>{" "}
               <a href={whatsappHref("Hi, I'm not sure which Code & Motions AI Workspace plan fits me.")} target="_blank" rel="noopener noreferrer" className={link}>
@@ -52,7 +52,7 @@ export default function Plans() {
             </p>
           </div>
 
-          <div className="mt-8 flex flex-col items-center gap-4">
+          <div className="mt-6 flex flex-col items-center gap-3.5">
             <Link
               href="/ai-workspace/signup"
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#8731FA] via-[#493DF5] to-[#256FFD] px-8 py-4 font-display text-[17px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(73,61,245,0.7)] transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-aw-indigo"
