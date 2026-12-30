@@ -1,10 +1,16 @@
+import { createHmac } from "node:crypto";
 import type { EnquiryInput } from "./validate";
 
 /**
- * Delivers an enquiry. Two optional channels, each switched on by an
+ * Delivers an enquiry. Three optional channels, each switched on by an
  * environment variable, so nothing is hard-coded and nothing needs a new
  * dependency:
  *
+ *   DASHBOARD_INBOX_URL  The AI Workspace's Messages inbox (admin panel). The
+ *   DASHBOARD_INBOX_SECRET  enquiry is sent from this server, signed with the
+ *                        shared secret, and the team answers it from the admin.
+ *                        URL looks like https://app.codeandmotions.com/api/inbox/website
+ *                        and the secret must equal WEBSITE_INBOX_SECRET there.
  *   ENQUIRY_WEBHOOK_URL  POST the enquiry as JSON to this URL (Make, n8n,
  *                        Zapier, a Slack or Google Apps Script webhook, a CRM).
  *   RESEND_API_KEY       Send an email through Resend. Optional companions:
@@ -41,6 +47,39 @@ function rows(input: EnquiryInput): Array<[string, string]> {
     ["Message", input.message || "-"],
     ["Sent from", `${input.source || "-"} (${input.form || "unknown form"})`],
   ];
+}
+
+/**
+ * Sends the enquiry to the dashboard's inbox. The request is signed: "v1=" + HMAC-SHA256 of "<unix seconds>.<raw body>" with the shared
+ * secret, so only this server can add to the inbox. The enquiry id makes a retry harmless (the inbox ignores an id it already has).
+ */
+async function sendInbox(url: string, secret: string, input: EnquiryInput): Promise<boolean> {
+  const body = JSON.stringify({
+    id: input.id,
+    name: input.name,
+    email: input.email,
+    need: input.need,
+    phone: input.phone ?? "",
+    country: input.country ?? "",
+    message: input.message ?? "",
+    source: input.source ?? "",
+    form: input.form ?? "",
+  });
+  const timestamp = String(Math.floor(Date.now() / 1000));
+  const signature = `v1=${createHmac("sha256", secret).update(`${timestamp}.${body}`).digest("hex")}`;
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-inbox-timestamp": timestamp, "x-inbox-signature": signature },
+      body,
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!res.ok) console.error(`Dashboard inbox responded ${res.status}.`);
+    return res.ok;
+  } catch (err) {
+    console.error("Dashboard inbox request failed.", err instanceof Error ? err.message : err);
+    return false;
+  }
 }
 
 async function sendWebhook(url: string, input: EnquiryInput): Promise<boolean> {
@@ -97,11 +136,15 @@ async function sendResend(apiKey: string, input: EnquiryInput): Promise<boolean>
 }
 
 export async function deliverEnquiry(input: EnquiryInput): Promise<DeliveryResult> {
+  const inboxUrl = process.env.DASHBOARD_INBOX_URL?.trim();
+  const inboxSecret = process.env.DASHBOARD_INBOX_SECRET?.trim();
+  const inbox = inboxUrl && inboxSecret && inboxSecret.length >= 24 && input.id ? { url: inboxUrl, secret: inboxSecret } : null;
   const webhook = process.env.ENQUIRY_WEBHOOK_URL?.trim();
   const resendKey = process.env.RESEND_API_KEY?.trim();
-  if (!webhook && !resendKey) return { ok: false, reason: "not_configured" };
+  if (!inbox && !webhook && !resendKey) return { ok: false, reason: "not_configured" };
 
   const attempts: Array<Promise<[string, boolean]>> = [];
+  if (inbox) attempts.push(sendInbox(inbox.url, inbox.secret, input).then((ok) => ["inbox", ok]));
   if (webhook) attempts.push(sendWebhook(webhook, input).then((ok) => ["webhook", ok]));
   if (resendKey) attempts.push(sendResend(resendKey, input).then((ok) => ["email", ok]));
 

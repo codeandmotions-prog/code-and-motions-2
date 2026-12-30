@@ -2,6 +2,10 @@
 
 A from-scratch homepage for the Code & Motions digital agency, built with Next.js (App Router), TypeScript, Tailwind CSS v4 and Framer Motion.
 
+## Version 7.7 (contact form to the admin inbox)
+
+The homepage and Contact page forms can now send each enquiry straight to the AI Workspace admin's Messages inbox (signed, server to server). Nothing changes on the page itself. Turn it on with `DASHBOARD_INBOX_URL` and `DASHBOARD_INBOX_SECRET` on the host; see `ENQUIRY_SETUP.md`. The older delivery options (email through Resend, a webhook) keep working and can be used together with it.
+
 ## Getting started
 
 ```bash

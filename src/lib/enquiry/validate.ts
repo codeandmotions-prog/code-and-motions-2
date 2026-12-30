@@ -4,6 +4,8 @@
  * counts), so the two can never disagree about what a valid enquiry is.
  */
 export type EnquiryInput = {
+  /** One id per enquiry, made by the server. It lets the admin inbox ignore the same enquiry sent twice (a retry). Not typed by visitors. */
+  id?: string;
   name: string;
   email: string;
   /** What the person needs, as shown in the form (one choice, or several joined by commas). */

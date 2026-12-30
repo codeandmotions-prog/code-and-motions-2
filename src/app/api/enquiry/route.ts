@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { deliverEnquiry } from "@/lib/enquiry/deliver";
 import { isEnquiryRateLimited } from "@/lib/enquiry/rateLimit";
@@ -40,11 +41,11 @@ export async function POST(req: NextRequest) {
     return fail(422, "invalid_fields", "Please check the highlighted fields.", { errors });
   }
 
-  const result = await deliverEnquiry(input);
+  const result = await deliverEnquiry({ ...input, id: randomUUID() });
   if (result.ok) return NextResponse.json({ ok: true });
 
   if (result.reason === "not_configured") {
-    console.error("Enquiry received but no delivery channel is configured. Set ENQUIRY_WEBHOOK_URL or RESEND_API_KEY.");
+    console.error("Enquiry received but no delivery channel is configured. Set DASHBOARD_INBOX_URL and DASHBOARD_INBOX_SECRET, or ENQUIRY_WEBHOOK_URL, or RESEND_API_KEY.");
     return fail(503, "not_configured", "Our enquiry form is temporarily unavailable. Please email us directly.");
   }
   return fail(502, "delivery_failed", "We could not send your enquiry just now. Please try again or email us directly.");
