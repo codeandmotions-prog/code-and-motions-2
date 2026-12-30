@@ -64,11 +64,10 @@ export const factLabels: Record<FactKey, string> = {
 };
 
 /**
- * Pricing plans. Confirmed 24 December 2026: prices and limits are "announced at launch".
- * Replace these two strings with real numbers when they are decided.
+ * Pricing plans. Monthly prices set by the owner on 30 December 2026 (Starter $18, Pro $52, Team $120), provisional until payments open.
+ * The cards themselves are drawn from src/data/pricing.ts; this list only feeds the launch checklist.
  */
-const PRICE_TEXT = "Announced at launch";
-const LIMITS_TEXT = "monthly limits announced at launch";
+const LIMITS_TEXT = "more replies, pictures and video edits, with revisions: see the plan cards";
 
 export const plans: {
   id: string;
@@ -77,10 +76,10 @@ export const plans: {
   includes: string | null;
   price: string | null;
 }[] = [
-  { id: "early", name: "Early Access plan", forWho: "Founding users", includes: "15 AI text replies every 24 hours, plus a human-edited video, website audit, ad creative, code, home page design and product research every 10 days", price: "Free to join" },
-  { id: "starter", name: "Starter", forWho: "One business", includes: LIMITS_TEXT, price: PRICE_TEXT },
-  { id: "pro", name: "Pro", forWho: "Growing businesses and freelancers", includes: LIMITS_TEXT, price: PRICE_TEXT },
-  { id: "team", name: "Team", forWho: "Agencies and teams", includes: LIMITS_TEXT, price: PRICE_TEXT },
+  { id: "early", name: "Early Access plan", forWho: "Founding users", includes: "15 AI text replies every 24 hours, plus a human-edited video (with one revision), website audit, ad creative, code, home page design and product research every 10 days, and 5 AI images a day", price: "Free to join" },
+  { id: "starter", name: "Starter", forWho: "One business", includes: LIMITS_TEXT, price: "$18 a month (provisional)" },
+  { id: "pro", name: "Pro", forWho: "Growing businesses and freelancers", includes: LIMITS_TEXT, price: "$52 a month (provisional)" },
+  { id: "team", name: "Team", forWho: "Agencies and teams", includes: LIMITS_TEXT, price: "$120 a month (provisional)" },
 ];
 
 /** Statements on the page that are written but not yet confirmed as true. `true` once confirmed. */

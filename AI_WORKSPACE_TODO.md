@@ -68,7 +68,7 @@ Decisions and checks with no marker (`launchChecks`):
 ## Early Access plan (website v7.1)
 - There is no separate pricing page. The Early Access plan is a card inside `/ai-workspace`: it opens from the "View the plan" button in the plans grid, from the sign-up section and from the FAQ (`src/components/ai-workspace/EarlyAccessPlan.tsx`). The address `/pricing` redirects (307) to `/ai-workspace#plan`, which opens the card. `src/app/pricing/page.tsx` is kept as a tiny redirect on purpose: a ZIP extracted over old files never deletes the old pricing page, and that stale page would break the build.
 - Plan numbers live in `src/data/earlyAccessPlan.ts`; keep them in step with the dashboard (`src/lib/plan.ts` in the AI Workspace app).
-- Only the Early Access plan is shown. Paid plans and prices stay "announced at launch"; do not add prices until they are real.
+- (Superseded in v7.9: the owner set real prices, see the pricing section below.)
 - Image generation (5 a day) is shown as "Opens soon" until the dashboard connects an image service.
 
 ## AI Workspace header (website v7.3)
@@ -81,9 +81,9 @@ Decisions and checks with no marker (`launchChecks`):
 
 ## Pricing section redesign (website v7.5)
 The Pricing section on /ai-workspace now follows the layout of the reference page the owner chose: a short line, a Monthly / Quarterly / Yearly toggle ("Save up to X%" is calculated from the prices), four plan cards side by side (badge, struck-through price, button, allowances, turnaround, checklist with crosses), then "Not sure which plan fits?" and "Need more?".
-- **Early Access is the only final plan** (Free). **Starter, Pro and Team use PLACEHOLDER prices and limits** in `src/data/pricing.ts` (dummy numbers, nothing can be bought). The page says so under the cards. Replace the numbers in that one file when the plans are decided; the dashboard keeps a copy in `src/lib/pricing.ts` of the AI Workspace app, keep the two in step.
+- **Early Access is the only final plan** (Free). **Starter, Pro and Team now show the owner's real monthly prices** (v7.9: $18, $52, $120) in `src/data/pricing.ts`; the quarterly/yearly discounts and the revision counts (2/3/5) are assumptions, and nothing can be bought. The page says so under the cards. Replace the numbers in that one file when the plans are decided; the dashboard keeps a copy in `src/lib/pricing.ts` of the AI Workspace app, keep the two in step.
 - The paid cards' buttons say "Join the waitlist" and go to the sign-up form (no payment exists).
-- Other pages still say plans are "announced at launch"; that stays true (final prices), but re-read them when real prices are set: Compare.tsx, FreelancerCompare.tsx, FullStack.tsx, the FAQ.
+- v7.9: Compare.tsx, FreelancerCompare.tsx, FullStack.tsx, the FAQ and the plan card now quote the real prices as provisional. Remove "provisional" wording when payments open.
 
 ## Pricing cards made compact (website v7.6)
 Layout only; no prices, limits or wording of the plans changed.

@@ -45,7 +45,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Is it cheaper than hiring freelancers on Fiverr or Upwork?",
-    a: "We cannot give a number yet, because prices are announced at launch. The difference is how you pay: a monthly plan and a free trial for early users, rather than a new quote and a new freelancer for every job. Joining the waitlist is free.",
+    a: "Paid plans start at $18 a month (Starter), then $52 (Pro) and $120 (Team), against often $500 or more when you hire a separate freelancer for each job. These prices are provisional until paid plans open, and nothing can be bought yet. The difference is how you pay: one monthly plan, and a free Early Access plan for early users, rather than a new quote and a new freelancer for every job. Joining the waitlist is free.",
   },
   {
     q: "How is it different from Claude?",
@@ -198,14 +198,14 @@ const faqs: { q: string; a: ReactNode }[] = [
       <>
         Joining the waitlist is free and needs no credit card. <Confirm id="waitlistFree" /> The Early Access plan is set (15 AI replies a day and one of each studio deliverable every 10 days):{" "}
         <PlanButton className={linkClass}>see the plan</PlanButton>
-        . Early users get a free trial and paid packages follow. The prices shown for Starter, Pro and Team are provisional; final prices
-        are announced at launch, and paid plans include human help on WhatsApp.
+        . Paid plans are Starter at $18 a month, Pro at $52 and Team at $120. These prices are provisional until paid plans open, and nothing can be bought yet.
+        Paid plans include human help on WhatsApp.
       </>
     ),
   },
   {
     q: "What does the Early Access plan include?",
-    a: `${earlyAccessSummary} It also includes a direct option to connect with a real human expert. Image generation (5 images a day) is part of the plan and switches on after the first release.`,
+    a: `${earlyAccessSummary} It also includes a direct option to connect with a real human expert. It also includes 5 AI images a day and one revision on your edited video.`,
   },
   {
     q: "How do the daily and 10-day resets work?",
@@ -217,7 +217,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: "How does the 2-hour human video delivery work?",
-    a: "Raw video to short-form is done by real human experts, not by AI. You upload up to 3 minutes of raw footage and our team edits it into a short-form video for Shorts or Reels and delivers it within 2 hours. The workspace shows a status on the task, for example \u201CIn progress: delivered within 2 hours by our team\u201D. You get one video every 10 days on the Early Access plan.",
+    a: "Raw video to short-form is done by real human experts, not by AI. You upload up to 3 minutes of raw footage and our team edits it into a short-form video for Shorts or Reels and delivers it within 2 hours. The workspace shows a status on the task, for example \u201CIn progress: delivered within 2 hours by our team\u201D. You get one video every 10 days on the Early Access plan, and you can ask for one revision of it if you want a change.",
   },
   {
     q: "Is the Early Access website audit a full audit?",

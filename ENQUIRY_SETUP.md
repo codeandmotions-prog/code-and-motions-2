@@ -12,3 +12,15 @@ Set at least one of these delivery options on the host (for example Railway), th
 | `ENQUIRY_FROM_EMAIL` | Optional. Sender address. Needs a domain verified in Resend. Resend's test sender only delivers to the Resend account owner. |
 
 If none of the options above is set, the form tells the visitor it is temporarily unavailable and shows the email address. It never pretends the message was sent.
+
+## Visitor counter (version 7.8)
+
+The website now counts visits with a small first-party counter and shows them in the AI Workspace admin under **Visitors**. It needs **no new setting**: it reuses `DASHBOARD_INBOX_URL` and `DASHBOARD_INBOX_SECRET` from above (the visitor address is worked out from the inbox address, e.g. `https://app.codeandmotions.com/api/inbox/visit`). If those two are not set, the counter does nothing and visitors never notice.
+
+| Variable | What it does |
+| --- | --- |
+| `VISITOR_TRACKING` | Optional. Set to `off` to switch the counter off completely (the page still posts to the counter route, which answers and drops every report). |
+
+What is recorded per page opened: a random code kept in the visitor's browser (localStorage, no cookies), the page path, the website they came from (name only), `utm_` campaign tags, a phone / tablet / computer class, and a country. The country comes from the host's own header when there is one (Cloudflare, Vercel, CloudFront, App Engine, Fastly), otherwise the dashboard looks the address up offline and then throws the address away. Visitors who send "Do Not Track" or "Global Privacy Control", crawlers and scripted browsers are not counted. Google Analytics stays as it was; its numbers will differ from the admin's because the two count differently.
+
+To keep your own visits out of the numbers, open any page of the website once with `?notrack=1` at the end of the address (for example `https://codeandmotions.com/?notrack=1`) in each browser you use. `?notrack=0` turns counting back on in that browser.

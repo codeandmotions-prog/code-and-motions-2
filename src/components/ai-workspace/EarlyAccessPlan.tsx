@@ -82,7 +82,7 @@ export function PlanCard({ headingId, onClose }: { headingId: string; onClose?: 
             <p className="mt-4 font-display text-[38px] font-bold leading-none tracking-[-0.03em] sm:text-[42px]">
               <span className="bg-linear-to-r from-white via-[#e6c7ff] to-aw-cyan bg-clip-text text-transparent">Free to join</span>
             </p>
-            <p className="mt-2 text-[13.5px] leading-snug text-white/65">No credit card needed. Prices for paid plans are announced at launch.</p>
+            <p className="mt-2 text-[13.5px] leading-snug text-white/65">No credit card needed. Paid plans from $18 a month open at launch.</p>
 
             <ul className="mt-4 space-y-2">
               {planIncluded.map((t) => (

@@ -9,7 +9,7 @@ import LegalSection from "@/components/legal/LegalSection";
 import { contactInfo } from "@/data/contactInfo";
 
 const siteUrl = "https://codeandmotions.com";
-const lastUpdated = "September 29, 2026";
+const lastUpdated = "December 30, 2026";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -135,6 +135,14 @@ export default function PrivacyPolicyPage() {
                   example, which pages are viewed and roughly how long visitors stay). Google Analytics may use
                   cookies or similar technologies to collect this information. This data is aggregated and used for
                   website improvement purposes; it is not used to individually identify you.
+                </p>
+                <p>
+                  We also run a small counter of our own so we can see how many people visit this website and from
+                  which countries. For each page opened it records a random code stored in your browser, the page,
+                  the website you came from, any campaign tags in the link, your approximate country and whether you
+                  use a phone, tablet or computer. Your IP address is used only to work out the country and is not
+                  saved, and the counter does not use cookies, names or email addresses. It does not run if your
+                  browser sends a &quot;Do Not Track&quot; or &quot;Global Privacy Control&quot; signal.
                 </p>
                 <p>
                   You can control or disable cookies through your browser settings. Disabling cookies may affect

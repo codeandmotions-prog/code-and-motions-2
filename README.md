@@ -2,6 +2,14 @@
 
 A from-scratch homepage for the Code & Motions digital agency, built with Next.js (App Router), TypeScript, Tailwind CSS v4 and Framer Motion.
 
+## Version 7.9 (AI Workspace plan prices and copy)
+
+The four plan cards on `/ai-workspace` now show the prices set on 30 December 2026: Early Access free, Starter $18, Pro $52 and Team $120 a month (the page opens on monthly billing; quarterly about 15% off and yearly about 33% off are assumptions in `src/data/pricing.ts`: change them there). Early Access gains one video revision (Starter 2, Pro 3, Team 5), and "AI images a day" is no longer marked "Opens soon" (the dashboard draws pictures since its version 19). The FAQ, the comparison tables and `src/data/earlyAccessPlan.ts` were updated to match. Prices are still described as provisional: nothing can be bought until payments open. `src/data/pricing.ts` is a copy of the dashboard's `src/lib/pricing.ts`: keep the two in step.
+
+## Version 7.8 (visitor counter for the admin)
+
+A small first-party visitor counter (`src/components/shared/SiteTracker.tsx`, `src/app/api/t/route.ts`, `src/lib/visitors/`) reports visits to the AI Workspace admin (Visitors). It reuses the contact form's `DASHBOARD_INBOX_URL` and `DASHBOARD_INBOX_SECRET`, so no new setting is needed; `VISITOR_TRACKING=off` switches it off. It respects "Do Not Track" and "Global Privacy Control" and ignores crawlers. The privacy policy has a short paragraph about it (please have it reviewed before relying on it). Details: `ENQUIRY_SETUP.md`. Google Analytics is unchanged. Needs the dashboard version 18 (migration 0010) to receive the reports.
+
 ## Version 7.7 (contact form to the admin inbox)
 
 The homepage and Contact page forms can now send each enquiry straight to the AI Workspace admin's Messages inbox (signed, server to server). Nothing changes on the page itself. Turn it on with `DASHBOARD_INBOX_URL` and `DASHBOARD_INBOX_SECRET` on the host; see `ENQUIRY_SETUP.md`. The older delivery options (email through Resend, a webhook) keep working and can be used together with it.

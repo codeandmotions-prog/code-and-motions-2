@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { manrope } from "@/fonts";
+import SiteTracker from "@/components/shared/SiteTracker";
 import WhatsAppButton from "@/components/shared/WhatsAppButton";
 import "./globals.css";
 
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-(--color-surface-raised) text-(--color-ink)">
         {children}
         <WhatsAppButton />
+        <SiteTracker />
       </body>
       <GoogleAnalytics gaId="G-329TX1QYVN" />
     </html>

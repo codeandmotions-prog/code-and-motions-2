@@ -4,9 +4,9 @@
  * Keep the two in step.
  *
  *  - Early Access is the only FINAL plan: free, with the limits in src/data/earlyAccessPlan.ts.
- *  - Starter, Pro and Team are PLACEHOLDERS. Their prices and limits below are dummy numbers so the layout can be built and judged.
- *    No payment exists yet, so nobody can buy them. Replace the numbers here (nothing else needs to change) when the real plans are decided.
- *    Until then the page says, under the cards, that paid prices are provisional and open at launch.
+ *  - Starter, Pro and Team have the prices the owner set on 30 December 2026: $18, $52 and $120 a month. The quarterly and yearly
+ *    prices are about 15% and 33% below paying monthly (whole dollars). No payment exists yet, so nobody can buy them, and the page
+ *    says, under the cards, that paid prices are provisional and open at launch. Change the numbers here and nothing else needs to change.
  */
 
 export type Cycle = "monthly" | "quarterly" | "yearly";
@@ -17,8 +17,8 @@ export const cycles: { id: Cycle; label: string; months: number; billed: string 
   { id: "yearly", label: "Yearly", months: 12, billed: "yearly" },
 ];
 
-/** The cycle shown first, like the reference page. */
-export const defaultCycle: Cycle = "yearly";
+/** The cycle shown first: the monthly prices are the headline prices (Starter $18, Pro $52, Team $120 a month). */
+export const defaultCycle: Cycle = "monthly";
 
 export type PlanId = "early" | "starter" | "pro" | "team";
 
@@ -36,7 +36,7 @@ export type PricingPlan = {
 };
 
 /** The checklist rows, in order. `features` on each plan lines up with these. */
-export const featureRows = ["A real human on WhatsApp", "A clear status on video tasks", "Fixes for audit findings", "Priority queue", "More brand profiles", "Team seats and shared brand profiles"];
+export const featureRows = ["A real human on WhatsApp", "A clear status on video tasks", "Fixes for audit findings", "Priority queue", "More brand profiles (3 on Pro, 10 on Team)", "5 team seats and shared brand profiles"];
 
 /** The six studio deliverables, the same on every plan: only the number per 10 days changes. */
 const tenDay = (): PricingPlan["groups"][number]["items"] => [
@@ -55,22 +55,22 @@ export const pricingPlans: PricingPlan[] = [
     tagline: "For founding users of the AI Workspace",
     perMonth: null,
     groups: [
-      { title: "15 AI text replies", unit: "/ every 24 hours", items: [{ text: "5 AI images a day", soon: true }] },
+      { title: "15 AI text replies", unit: "/ every 24 hours", items: [{ text: "5 AI images a day" }] },
       { title: "1 of each studio deliverable", unit: "/ every 10 days", items: tenDay() },
     ],
-    turnaround: "Video edits back within 2 hours",
+    turnaround: "Video edits back within 2 hours, with 1 revision",
     features: [true, true, false, false, false, false],
   },
   {
     id: "starter",
     name: "Starter",
     tagline: "For one business getting started",
-    perMonth: { monthly: 19, quarterly: 16, yearly: 13 },
+    perMonth: { monthly: 18, quarterly: 15, yearly: 12 },
     groups: [
-      { title: "60 AI text replies", unit: "/ every 24 hours", items: [{ text: "20 AI images a day", soon: true }] },
+      { title: "60 AI text replies", unit: "/ every 24 hours", items: [{ text: "20 AI images a day" }] },
       { title: "3 of each studio deliverable", unit: "/ every 10 days", items: tenDay() },
     ],
-    turnaround: "Video edits back within 2 hours",
+    turnaround: "Video edits back within 2 hours, with 2 revisions",
     features: [true, true, true, false, false, false],
   },
   {
@@ -78,12 +78,12 @@ export const pricingPlans: PricingPlan[] = [
     name: "Pro",
     tagline: "For growing businesses and freelancers",
     badge: "Most popular",
-    perMonth: { monthly: 49, quarterly: 41, yearly: 32 },
+    perMonth: { monthly: 52, quarterly: 44, yearly: 35 },
     groups: [
-      { title: "200 AI text replies", unit: "/ every 24 hours", items: [{ text: "60 AI images a day", soon: true }] },
+      { title: "200 AI text replies", unit: "/ every 24 hours", items: [{ text: "60 AI images a day" }] },
       { title: "10 of each studio deliverable", unit: "/ every 10 days", items: tenDay() },
     ],
-    turnaround: "Video edits back within 2 hours",
+    turnaround: "Video edits back within 2 hours, with 3 revisions",
     features: [true, true, true, true, true, false],
   },
   {
@@ -91,12 +91,12 @@ export const pricingPlans: PricingPlan[] = [
     name: "Team",
     tagline: "For agencies and teams",
     badge: "Best value",
-    perMonth: { monthly: 129, quarterly: 108, yearly: 84 },
+    perMonth: { monthly: 120, quarterly: 102, yearly: 80 },
     groups: [
-      { title: "600 AI text replies", unit: "/ every 24 hours", items: [{ text: "200 AI images a day", soon: true }] },
+      { title: "600 AI text replies", unit: "/ every 24 hours", items: [{ text: "200 AI images a day" }] },
       { title: "30 of each studio deliverable", unit: "/ every 10 days", items: tenDay() },
     ],
-    turnaround: "Video edits back within 2 hours",
+    turnaround: "Video edits back within 2 hours, with 5 revisions",
     features: [true, true, true, true, true, true],
   },
 ];

@@ -107,7 +107,7 @@ export default function FullStack() {
         <p className="mt-8 max-w-4xl text-[14px] leading-relaxed text-aw-muted">
           <strong className="font-semibold text-aw-ink-soft">How to read the tags.</strong> &ldquo;At early access&rdquo; means
           an AI studio in the workspace does that part. &ldquo;On request&rdquo; means our team does the work when you ask for
-          it. Prices, turnaround times and what each plan includes are announced at launch.
+          it. What each plan includes is on the plans above; the work our team does for bigger builds is quoted when you ask.
         </p>
       </div>
     </section>
