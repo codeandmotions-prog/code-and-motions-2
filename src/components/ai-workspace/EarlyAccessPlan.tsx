@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Check, X } from "lucide-react";
 import { whatsappHref } from "@/data/aiWorkspace";
 import { freeFeatures, freePlan, planNote } from "@/data/earlyAccessPlan";
+import { usageFootnote } from "@/data/pricing";
 import { WhatsAppIcon } from "./ui";
 
 /** Any button on the page can open the plan: it fires this event and the one dialog below listens. */
@@ -94,6 +95,7 @@ export function PlanCard({ headingId, onClose }: { headingId: string; onClose?: 
                 <Row key={f.text} {...f} />
               ))}
             </ul>
+            <p className="mt-4 text-[12.5px] leading-snug text-white/55">{usageFootnote}</p>
           </div>
         </div>
       </div>

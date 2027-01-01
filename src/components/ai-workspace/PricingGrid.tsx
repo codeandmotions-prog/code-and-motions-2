@@ -2,20 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Clock, Plus, UserRound, X } from "lucide-react";
-import { billedAmount, bestDiscount, cycles, defaultCycle, discountPercent, featureRows, monthlyPrice, pricingPlans, type Cycle, type PricingPlan } from "@/data/pricing";
+import { ArrowRight, Check, Plus, UserRound } from "lucide-react";
+import { billedAmount, bestDiscount, cycles, defaultCycle, discountPercent, monthlyPrice, pricingPlans, sixServices, usageFootnote, type Cycle, type PricingPlan } from "@/data/pricing";
 import { freeFeatures, freePlan } from "@/data/earlyAccessPlan";
 import { PlanButton } from "./EarlyAccessPlan";
 
 const gradient = "linear-gradient(135deg,#da55fc,#493df5 45%,#00cefd)";
 const darkFill = "radial-gradient(60% 40% at 0% 0%, rgba(218,85,252,0.30), transparent 62%), radial-gradient(55% 40% at 100% 100%, rgba(0,206,253,0.20), transparent 62%), linear-gradient(160deg,#151b3f,#0a0e1a)";
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
-/** "/ every 24 hours" -> "/ 24 hours": the cards are narrow, and "every" adds nothing next to a number. */
-const shortUnit = (unit: string) => unit.replace("every ", "");
 
 function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
   const dark = plan.id === "early";
-  /** The Free plan card shows its own checklist (src/data/earlyAccessPlan.ts) instead of the numbers the paid cards compare. */
+  /** The Free plan card shows its own checklist (src/data/earlyAccessPlan.ts); the paid cards show the owner's plan descriptions (src/data/pricing.ts). */
   const isFree = dark;
   const popular = plan.id === "pro";
   const price = monthlyPrice(plan, cycle);
@@ -25,12 +23,11 @@ function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
   const how = cycles.find((c) => c.id === cycle)?.billed ?? "monthly";
   const heading = `price-${plan.id}`;
   const badge = isFree ? undefined : plan.badge;
-  const [daily, studios] = plan.groups;
 
   const muted = dark ? "text-white/65" : "text-aw-muted";
   const line = dark ? "border-white/12" : "border-(--color-line)";
 
-  // The card has five rows (name, price, button, limits, checklist: row-span-5). The four cards share those rows (a subgrid), so every row lines up across them.
+  // The card has four rows (name, price, button, the plan's description: row-span-4). The four cards share those rows (a subgrid), so every row lines up across them.
   // A gradient border: the fill is clipped to the padding box and the gradient to the border box behind it.
   const style = dark ? { background: `${darkFill} padding-box, ${gradient} border-box` } : popular ? { background: `linear-gradient(#fff,#fff) padding-box, ${gradient} border-box` } : undefined;
 
@@ -39,7 +36,7 @@ function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
       aria-labelledby={heading}
       data-testid={`plan-${plan.id}`}
       style={style}
-      className={`relative mb-5 grid row-span-5 grid-rows-subgrid rounded-[24px] border ${dark ? "border-transparent text-white" : popular ? "border-transparent text-(--color-ink)" : "border-(--color-line) bg-white text-(--color-ink)"} ${popular || dark ? "shadow-[0_30px_60px_-36px_rgba(73,61,245,0.7)]" : "shadow-[0_20px_44px_-38px_rgba(10,14,26,0.4)]"}`}
+      className={`relative mb-5 grid row-span-4 grid-rows-subgrid rounded-[24px] border ${dark ? "border-transparent text-white" : popular ? "border-transparent text-(--color-ink)" : "border-(--color-line) bg-white text-(--color-ink)"} ${popular || dark ? "shadow-[0_30px_60px_-36px_rgba(73,61,245,0.7)]" : "shadow-[0_20px_44px_-38px_rgba(10,14,26,0.4)]"}`}
     >
       {badge && (
         <p
@@ -51,12 +48,12 @@ function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
         </p>
       )}
 
-      {/* 1. Name and one line about who it is for */}
+      {/* 1. Name (and the short line next to it on Free) */}
       <div className="px-4 pt-4">
         <h3 id={heading} className="font-display text-[23px] font-semibold leading-none tracking-[-0.02em]">
           {plan.name}
         </h3>
-        <p className={`mt-1.5 text-[13px] leading-snug ${muted}`}>{plan.tagline}</p>
+        {plan.tagline && <p className={`mt-1.5 text-[13px] leading-snug ${muted}`}>{plan.tagline}</p>}
       </div>
 
       {/* 2. Price */}
@@ -114,71 +111,46 @@ function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
         )}
       </div>
 
-      {/* 4. What you get: the numbers that change from plan to plan */}
-      <div className={`mx-4 mt-3.5 space-y-1.5 border-t pt-3 ${line}`}>
-        {isFree ? (
-          <p className="flex items-start gap-2 text-[13.5px] leading-snug text-white">
-            <span aria-hidden="true" className="mt-px flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full bg-white text-(--color-ink)">
-              <Plus size={11} strokeWidth={3.2} />
-            </span>
-            <span>
-              <span className="font-semibold">{freeFeatures[0].lead}</span> <span className={muted}>{freeFeatures[0].text}</span>
-            </span>
-          </p>
-        ) : (
-          [daily, studios].map((g) => (
-          <p key={g.title} className={`flex items-start gap-2 text-[13.5px] leading-snug ${dark ? "text-white" : "text-(--color-ink)"}`}>
-            <span aria-hidden="true" className={`mt-px flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full ${dark ? "bg-white text-(--color-ink)" : "bg-(--color-ink) text-white"}`}>
-              <Plus size={11} strokeWidth={3.2} />
-            </span>
-            <span>
-              <span className="font-semibold">{g.title}</span> <span className={`whitespace-nowrap ${muted}`}>{shortUnit(g.unit)}</span>
-              {g.items.length === 1 && (
-                <span className="mt-0.5 block">
-                  <span className={dark ? "text-white" : "text-aw-ink-soft"}>{g.items[0].text}</span>
-                  {g.items[0].soon && <span className={`ml-1.5 inline-block whitespace-nowrap rounded-full border px-1.5 py-px align-middle font-label text-[9.5px] font-medium uppercase tracking-[0.1em] ${dark ? "border-white/25 text-aw-cyan" : "border-aw-indigo/30 text-aw-indigo"}`}>Opens soon</span>}
-                </span>
-              )}
-            </span>
-          </p>
-        ))
-        )}
-      </div>
-
-      {/* 5. Turnaround and the checklist (the Free plan shows its own checklist instead) */}
-      <div className={`mx-4 mb-3.5 mt-3 border-t pt-3 ${line}`}>
+      {/* 4. The plan's description (the Free plan shows its own checklist; a paid plan shows "Everything in ..., plus:" and its list) */}
+      <div className={`mx-4 mb-3.5 mt-3.5 border-t pt-3 ${line}`}>
         {isFree ? (
           <ul className="space-y-[7px]">
-            {freeFeatures.slice(1).map((f) => (
+            {freeFeatures.map((f, i) => (
               <li key={f.text} className="flex items-start gap-2 text-[13px] leading-snug text-white">
-                <span aria-hidden="true" className="mt-px flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full bg-aw-cyan text-(--color-ink)">
-                  <Check size={10} strokeWidth={3.4} />
+                {i === 0 ? (
+                  <span aria-hidden="true" className="mt-px flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full bg-white text-(--color-ink)">
+                    <Plus size={11} strokeWidth={3.2} />
+                  </span>
+                ) : (
+                  <span aria-hidden="true" className="mt-px flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full bg-aw-cyan text-(--color-ink)">
+                    <Check size={10} strokeWidth={3.4} />
+                  </span>
+                )}
+                <span>
+                  {f.lead ? (
+                    <>
+                      <span className="font-semibold">{f.lead}</span> <span className={muted}>{f.text}</span>
+                    </>
+                  ) : (
+                    f.text
+                  )}
                 </span>
-                <span className="sr-only">Included: </span>
-                {f.text}
               </li>
             ))}
           </ul>
         ) : (
           <>
-        <p className={`flex items-center gap-2 text-[13px] font-semibold ${dark ? "text-white" : "text-(--color-ink)"}`}>
-          <Clock size={14} aria-hidden="true" />
-          {plan.turnaround}
-        </p>
-        <ul className="mt-2 space-y-[5px]">
-          {featureRows.map((label, i) => {
-            const on = plan.features[i];
-            return (
-              <li key={label} className={`flex items-start gap-2 text-[13px] leading-snug ${on ? (dark ? "text-white" : "text-(--color-ink)") : dark ? "text-white/40" : "text-aw-muted/70"}`}>
-                <span aria-hidden="true" className={`mt-px flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full ${on ? (dark ? "bg-aw-cyan text-(--color-ink)" : "bg-aw-indigo/12 text-aw-indigo") : ""}`}>
-                  {on ? <Check size={10} strokeWidth={3.4} /> : <X size={12} strokeWidth={2.2} />}
-                </span>
-                <span className="sr-only">{on ? "Included: " : "Not included: "}</span>
-                {label}
-              </li>
-            );
-          })}
-        </ul>
+            {plan.lead && <p className="text-[13px] font-semibold leading-snug text-(--color-ink)">{plan.lead}</p>}
+            <ul className="mt-2 space-y-[7px]">
+              {plan.bullets.map((text) => (
+                <li key={text} className="flex items-start gap-2 text-[13px] leading-snug text-(--color-ink)">
+                  <span aria-hidden="true" className="mt-px flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full bg-aw-indigo/12 text-aw-indigo">
+                    <Check size={10} strokeWidth={3.4} />
+                  </span>
+                  {text}
+                </li>
+              ))}
+            </ul>
           </>
         )}
       </div>
@@ -186,12 +158,12 @@ function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
   );
 }
 
-/** The six studios are the same on every plan, so they are listed once under the cards instead of four times inside them. */
+/** The six AI services are the same on every plan, so they are listed once under the cards instead of four times inside them. */
 function Studios() {
-  const items = pricingPlans[0].groups[1].items;
+  const items = sixServices;
   return (
     <div className="mt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 rounded-2xl border border-(--color-line) bg-white/70 px-4 py-3.5" data-testid="pricing-studios">
-      <p className="text-[13.5px] font-semibold text-(--color-ink)">The same six studios on every plan</p>
+      <p className="text-[13.5px] font-semibold text-(--color-ink)">All six AI services on every plan</p>
       <ul className="flex flex-wrap justify-center gap-1.5">
         {items.map((it) => (
           <li key={it.text} className="inline-flex items-center gap-1.5 rounded-full border border-(--color-line) bg-white px-2.5 py-1 text-[12.5px] text-aw-ink-soft">
@@ -240,6 +212,9 @@ export default function PricingGrid() {
           <Card key={p.id} plan={p} cycle={cycle} />
         ))}
       </ul>
+      <p className="mt-3 px-1 text-center text-[12.5px] leading-relaxed text-aw-muted" data-testid="pricing-footnote">
+        {usageFootnote}
+      </p>
       <Studios />
     </>
   );

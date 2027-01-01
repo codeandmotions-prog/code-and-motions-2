@@ -45,7 +45,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Is it cheaper than hiring freelancers on Fiverr or Upwork?",
-    a: "Paid plans start at $18 a month (Starter), then $52 (Pro) and $120 (Team), against often $500 or more when you hire a separate freelancer for each job. These prices are provisional until paid plans open, and nothing can be bought yet. The difference is how you pay: one monthly plan, and a Free plan at $0, rather than a new quote and a new freelancer for every job. Joining the waitlist is free.",
+    a: "Paid plans start at $18 a month (Starter), then $80 (Pro) and $180 (Team), against often $500 or more when you hire a separate freelancer for each job. These prices are provisional until paid plans open, and nothing can be bought yet. The difference is how you pay: one monthly plan, and a Free plan at $0, rather than a new quote and a new freelancer for every job. Joining the waitlist is free.",
   },
   {
     q: "How is it different from Claude?",
@@ -198,7 +198,7 @@ const faqs: { q: string; a: ReactNode }[] = [
       <>
         Joining the waitlist is free and needs no credit card. <Confirm id="waitlistFree" /> The Free plan is set (limited AI usage every 4 hours and every 10 days):{" "}
         <PlanButton className={linkClass}>see the plan</PlanButton>
-        . Paid plans are Starter at $18 a month, Pro at $52 and Team at $120. These prices are provisional until paid plans open, and nothing can be bought yet.
+        . Paid plans are Starter at $18 a month, Pro at $80 and Team at $180. These prices are provisional until paid plans open, and nothing can be bought yet.
         Paid plans include human help on WhatsApp.
       </>
     ),
@@ -209,7 +209,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: "How do the 4-hour and 10-day resets work?",
-    a: "There are two separate resets. Your AI usage works in 4-hour sessions: a session starts with your first reply and resets 4 hours later, and there is also a limit for each rolling 10 days. Your studio deliverables (video, website audit, ad creative, code, home page design and product research) reset every 10 days. All of them are rolling: the clock starts with your first use after the last reset, so it is not a calendar day and not midnight. Your Usage page shows each meter and when it comes back.",
+    a: "There are two separate resets. Your AI usage works in 4-hour sessions: a session starts with your first reply and resets 4 hours later, and there is also a limit for each rolling 10 days. Your C&M Team tasks (one shared number for video, website audit, ad creative, code, home page design and product research) reset every 10 days, and the Team plan has no 4-hour session limit. All of them are rolling: the clock starts with your first use after the last reset, so it is not a calendar day and not midnight. Your Usage page shows each meter and when it comes back.",
   },
   {
     q: "What happens when I reach my AI usage limit?",

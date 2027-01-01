@@ -3,10 +3,11 @@
  * The dashboard draws the same four cards on its Plans page, from its own copy of this list (src/lib/pricing.ts in the AI Workspace app).
  * Keep the two in step.
  *
- *  - The Free plan is the only FINAL plan: $0, with its wording in src/data/earlyAccessPlan.ts (the card shows that wording, not the groups below).
- *  - Starter, Pro and Team have the prices the owner set on 30 December 2026: $18, $52 and $120 a month. The quarterly and yearly
+ *  - The Free plan is the only FINAL plan: $0, with its wording in src/data/earlyAccessPlan.ts (the card shows that wording).
+ *  - Starter, Pro and Team have the prices the owner set on 1 January 2027: $18, $80 and $180 a month. The quarterly and yearly
  *    prices are about 15% and 33% below paying monthly (whole dollars). No payment exists yet, so nobody can buy them, and the page
  *    says, under the cards, that paid prices are provisional and open at launch. Change the numbers here and nothing else needs to change.
+ *  - The words on each paid card are the owner's exact plan descriptions: `lead` ("Everything in Free, plus:") and `bullets`.
  */
 
 export type Cycle = "monthly" | "quarterly" | "yearly";
@@ -17,7 +18,7 @@ export const cycles: { id: Cycle; label: string; months: number; billed: string 
   { id: "yearly", label: "Yearly", months: 12, billed: "yearly" },
 ];
 
-/** The cycle shown first: the monthly prices are the headline prices (Starter $18, Pro $52, Team $120 a month). */
+/** The cycle shown first: the monthly prices are the headline prices (Starter $18, Pro $80, Team $180 a month). */
 export const defaultCycle: Cycle = "monthly";
 
 export type PlanId = "early" | "starter" | "pro" | "team";
@@ -25,27 +26,28 @@ export type PlanId = "early" | "starter" | "pro" | "team";
 export type PricingPlan = {
   id: PlanId;
   name: string;
+  /** Next to the name: "Try C&M" on Free, empty on the paid plans. */
   tagline: string;
   badge?: string;
-  /** Price per month for each billing cycle, in US dollars. `null` = free. DUMMY numbers for Starter, Pro and Team. */
+  /** Price per month for each billing cycle, in US dollars. `null` = free. Starter, Pro and Team are provisional until payments open. */
   perMonth: Record<Cycle, number> | null;
-  groups: { title: string; unit: string; items: { text: string; soon?: boolean; human?: boolean }[] }[];
-  turnaround: string;
-  /** The same rows in the same order on every card, so a missing feature shows as a cross. */
-  features: boolean[];
+  /** The line above the list on a paid plan: "Everything in Free, plus:". */
+  lead: string | null;
+  /** The plan's description, one line each, in the owner's words (the Free plan's lines are in src/data/earlyAccessPlan.ts). */
+  bullets: string[];
 };
 
-/** The checklist rows, in order. `features` on each plan lines up with these. */
-export const featureRows = ["A real human on WhatsApp", "A clear status on video tasks", "Fixes for audit findings", "Priority queue", "More brand profiles (3 on Pro, 10 on Team)", "5 team seats and shared brand profiles"];
+/** The line under the cards that explains the * on the usage lines. */
+export const usageFootnote = "* Usage limits reset on a rolling basis: a 4-hour session starts with your first reply, and the 10 days start with your first use.";
 
-/** The six studio deliverables, the same on every plan: only the number per 10 days changes. */
-const tenDay = (): PricingPlan["groups"][number]["items"] => [
-  { text: "Raw video to Shorts & Reels", human: true },
-  { text: "Website audit" },
-  { text: "Ad creative" },
-  { text: "Code generation" },
-  { text: "Home page design" },
-  { text: "Product research" },
+/** The six AI services, the same on every plan. */
+export const sixServices: { text: string; human?: boolean }[] = [
+  { text: "Ads & Creative" },
+  { text: "SEO" },
+  { text: "Video & Animations", human: true },
+  { text: "Coding" },
+  { text: "Website & Shopify" },
+  { text: "Product Research" },
 ];
 
 export const pricingPlans: PricingPlan[] = [
@@ -54,50 +56,64 @@ export const pricingPlans: PricingPlan[] = [
     name: "Free",
     tagline: "Try C&M",
     perMonth: null,
-    groups: [
-      { title: "Limited AI usage", unit: "/ every 4 hours and every 10 days", items: [] },
-      { title: "1 of each studio deliverable", unit: "/ every 10 days", items: tenDay() },
-    ],
-    turnaround: "Video edits back within 2 hours, with 1 revision",
-    features: [true, true, false, false, false, false],
+    lead: null,
+    bullets: [],
   },
   {
     id: "starter",
     name: "Starter",
-    tagline: "For one business getting started",
+    tagline: "",
     perMonth: { monthly: 18, quarterly: 15, yearly: 12 },
-    groups: [
-      { title: "60 AI text replies", unit: "/ every 24 hours", items: [{ text: "20 AI images a day" }] },
-      { title: "3 of each studio deliverable", unit: "/ every 10 days", items: tenDay() },
+    lead: "Everything in Free, plus:",
+    bullets: [
+      "More AI usage with higher limits every 4 hours and every 10 days*",
+      "6 C&M Team tasks every 10 days",
+      "Access to all six specialized AI agents",
+      "Advanced SEO and competitor research",
+      "Website and Shopify assistance",
+      "Professional video editing and animation support",
+      "Ads and creative content generation",
+      "Coding and development assistance",
+      "Product and market research",
     ],
-    turnaround: "Video edits back within 2 hours, with 2 revisions",
-    features: [true, true, true, false, false, false],
   },
   {
     id: "pro",
     name: "Pro",
-    tagline: "For growing businesses and freelancers",
+    tagline: "",
     badge: "Most popular",
-    perMonth: { monthly: 52, quarterly: 44, yearly: 35 },
-    groups: [
-      { title: "200 AI text replies", unit: "/ every 24 hours", items: [{ text: "60 AI images a day" }] },
-      { title: "10 of each studio deliverable", unit: "/ every 10 days", items: tenDay() },
+    perMonth: { monthly: 80, quarterly: 68, yearly: 54 },
+    lead: "Everything in Starter, plus:",
+    bullets: [
+      "Significantly higher AI usage every 4 hours and every 10 days*",
+      "12 C&M Team tasks every 10 days",
+      "Advanced AI research across all six services",
+      "Priority handling for team tasks",
+      "More advanced video and creative production",
+      "Deeper SEO and competitor analysis",
+      "Advanced coding and website development",
+      "Enhanced product and market research",
+      "Access to premium AI capabilities",
     ],
-    turnaround: "Video edits back within 2 hours, with 3 revisions",
-    features: [true, true, true, true, true, false],
   },
   {
     id: "team",
     name: "Team",
-    tagline: "For agencies and teams",
+    tagline: "",
     badge: "Best value",
-    perMonth: { monthly: 120, quarterly: 102, yearly: 80 },
-    groups: [
-      { title: "600 AI text replies", unit: "/ every 24 hours", items: [{ text: "200 AI images a day" }] },
-      { title: "30 of each studio deliverable", unit: "/ every 10 days", items: tenDay() },
+    perMonth: { monthly: 180, quarterly: 153, yearly: 121 },
+    lead: "Everything in Pro, plus:",
+    bullets: [
+      "No 4-hour session limit",
+      "Highest AI usage allowance every 10 days*",
+      "30 C&M Team tasks every 10 days",
+      "Priority team task handling",
+      "Advanced access across all six AI services",
+      "Higher capacity for video editing and creative production",
+      "Advanced SEO, research and development support",
+      "Team collaboration and shared workspace",
+      "Dedicated support from the C&M team",
     ],
-    turnaround: "Video edits back within 2 hours, with 5 revisions",
-    features: [true, true, true, true, true, true],
   },
 ];
 
