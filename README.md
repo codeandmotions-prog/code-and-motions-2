@@ -2,6 +2,19 @@
 
 A from-scratch homepage for the Code & Motions digital agency, built with Next.js (App Router), TypeScript, Tailwind CSS v4 and Framer Motion.
 
+## Version 7.15 (plans show no features, limits or deliverables)
+
+**Prices are unchanged:** Free $0, Starter $18, Pro $80, Team $180 a month; quarterly 15% off and yearly 30% off. Paid prices stay provisional and nothing can be bought.
+
+- **Plan cards** (`PricingGrid.tsx`, data in `src/data/pricing.ts` and `src/data/earlyAccessPlan.ts`) show only the plan name, the price, the billing line and one "Try C&M" button. The Free card reads Free, $0, "No credit card needed.". The feature lists, "Everything in ... plus:", the Free checklist and summary, the usage footnote, the "All AI services on every plan" strip and the badges "Most popular" and "Best value" are gone.
+- **The Free plan pop-up is retired.** `EarlyAccessPlan.tsx` is now an empty file kept on purpose (an overlay deploy never deletes old files, and the old file would break the build). `/pricing` now redirects to `/ai-workspace#pricing`.
+- **Sign-up box:** one line, "Free to join. No credit card needed."
+- **Main page:** the FAQ lost the entries on the Free plan's contents, the 6-hour and 10-day resets, the usage limit, the 2-hour video delivery and the Free audit; "How much does it cost?" keeps the prices. The tags "At early access" and "On request" no longer print anywhere (`Status` in `ai-workspace/ui.tsx` prints only "Coming next"). Everything else on the main page is unchanged.
+- **Six pages:** Features (no status column, no usage, task or Free-plan rows, no roadmap rows), Pricing (prices and billing only, no "which plan fits"), Compare, How It Works (no usage-limits section), Why and FAQs (no limits or task questions; a "Pricing" group instead).
+- **Search text:** page descriptions, blurbs, the Free offer description in the structured data and `public/llms.txt` no longer mention limits or tasks.
+- **`src/data/aiWorkspace.ts`:** the internal plan list keeps only a name and a price.
+- No dashboard, database or setting change. Version 31 of the dashboard matches it.
+
 ## Version 7.14 (six AI Workspace section pages)
 
 The AI Workspace header menu now opens six pages of its own instead of scrolling the main page: **Why C&M** (`/ai-workspace/why-code-and-motions`), **Features** (`/ai-workspace/features`), **Compare** (`/ai-workspace/compare`), **How It Works** (`/ai-workspace/how-it-works`), **Pricing** (`/ai-workspace/pricing`) and **FAQs** (`/ai-workspace/faq`). The main `/ai-workspace` page and all of its sections are unchanged; only the shared header (`src/components/Header.tsx`, `src/data/aiWorkspaceNav.ts`) changed, so its six links go to the new pages (on the main page the "Join Early Access" button still scrolls to its sign-up section; on the six pages it opens `/ai-workspace/signup`).

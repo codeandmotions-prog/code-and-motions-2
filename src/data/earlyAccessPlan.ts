@@ -1,35 +1,22 @@
 /**
- * The Free plan: the one place with its wording on the website.
+ * The Free plan: the one place with its few words on the website.
  * (The dashboard keeps its own plan numbers in src/lib/plan.ts in the AI Workspace app. Its Free plan has the plan id "early" there.)
  *
  * The Free plan is final. Paid plan prices ($18, $80 and $180 a month) are set in src/data/pricing.ts and stay provisional until payments open;
- * nothing can be bought yet. The plan is shown inside the /ai-workspace page (a card that opens from the link
- * beside the breadcrumb and from the plans grid; the old /pricing address redirects to it). There is no separate pricing page.
+ * nothing can be bought yet. A plan shows only its name, price, billing information and one button: no features, tasks, limits or deliverables
+ * are listed for any plan. The old /pricing address redirects to /ai-workspace#pricing.
  * The file keeps its old name so that every import stays valid.
  */
 
-/** The heading block of the Free plan card. */
+/** The Free plan card: its name, price, billing line and button text. */
 export const freePlan = {
   name: "Free",
-  /** Shown under the name, and on the button. */
-  tagline: "Try C&M",
+  /** The text on the button of every plan card. */
+  cta: "Try C&M",
   price: "$0",
-  caption: "For everyone",
+  /** The billing information under the price. */
+  caption: "No credit card needed.",
 };
 
-/** The checklist on the Free plan card, in order. `lead` is the bold start of a line. */
-export const freeFeatures: { lead?: string; text: string }[] = [
-  { lead: "Limited AI usage", text: "every 6 hours and every 10 days*" },
-  { text: "Convert up to 3 minutes of raw footage into engaging shorts with professional-level editing" },
-  { text: "Search the web, create files, and write code" },
-  { text: "Upload and analyze PDFs, documents, spreadsheets, and images" },
-  { text: "Complete tasks with the C&M Team when AI usage is limited" },
-  { text: "Access all AI services: Ads & Creative, SEO, Video & Animations, Coding, Website & Shopify, and Product Research" },
-];
-
-/** A line under the price on the plan card. Only things that are true of the plan today. */
-export const planNote = "No credit card needed. Paid plans from $18 a month open at launch.";
-
-/** The same facts as one sentence, used in the FAQ and in the sign-up section. Keep in step with the list above. */
-export const freePlanSummary =
-  "Limited AI usage every 6 hours and every 10 days. It covers all AI services (Ads & Creative, SEO, Video & Animations, Coding, Website & Shopify, and Product Research), lets you search the web, create files, write code, and upload PDFs, documents, spreadsheets and images for the AI to analyze, and includes up to 3 minutes of raw footage converted into engaging shorts with professional-level editing. When AI usage is limited, you can complete tasks with the C&M Team.";
+/** A line of price information. Only things that are true today. */
+export const planNote = "Paid plans from $18 a month open at launch.";

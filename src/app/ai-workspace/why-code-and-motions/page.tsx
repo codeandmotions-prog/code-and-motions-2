@@ -75,7 +75,7 @@ const reasons: Reason[] = [
   {
     Icon: Wallet,
     title: "A plan that starts at $0",
-    text: "The Free plan costs $0 and needs no credit card. Paid plans (Starter $18, Pro $80 and Team $180 a month) are provisional until payments open, and paying quarterly or yearly costs less. Usage limits reset on rolling windows, so you always know when AI usage comes back.",
+    text: "The Free plan costs $0 and needs no credit card. Paid plans (Starter $18, Pro $80 and Team $180 a month) are provisional until payments open, and paying quarterly or yearly costs less.",
     proof: { label: "Compare the plans", href: "/ai-workspace/pricing" },
   },
 ];
@@ -101,7 +101,7 @@ const noPromises = [
   "An exact reply time. Five minutes is our first-reply target on WhatsApp, not a legal guarantee. At a very busy moment a reply can take longer.",
   "Models we built. The workspace uses several leading AI models and picks one for each task. We do not claim to have trained them.",
   "That everything is automated. Bigger builds are done by people, and some work still suits a specialist you choose yourself.",
-  "Features that do not exist yet. Anything planned is marked Coming next on the features page.",
+  "Features that do not exist yet.",
 ];
 
 const quick = [

@@ -323,7 +323,7 @@ export default function PromptDemo({ className = "", fit = false }: { className?
                 {paused ? "Play" : "Pause"}
               </button>
               <span className="truncate">
-                {scenario.who === "studio" ? "Sample result · AI studio, at early access" : "Sample brief · our team, on request"}
+                {scenario.who === "studio" ? "Sample result · AI studio" : "Sample brief · our team"}
               </span>
             </div>
           </div>

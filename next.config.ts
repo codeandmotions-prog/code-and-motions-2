@@ -43,9 +43,9 @@ const nextConfig: NextConfig = {
       },
       {
         // There is no separate pricing page: the Free plan lives on the AI Workspace page.
-        // Temporary (307) so a real pricing page can come back later. #plan opens the plan card.
+        // Temporary (307) so a real pricing page can come back later. #pricing is the Pricing section.
         source: "/pricing",
-        destination: "/ai-workspace#plan",
+        destination: "/ai-workspace#pricing",
         permanent: false,
       },
       {

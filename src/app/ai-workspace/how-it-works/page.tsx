@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BadgeCheck, Clock3, Hourglass, ListTodo, MessageCircle, RefreshCcw, UserRound } from "lucide-react";
+import { BadgeCheck, MessageCircle, UserRound } from "lucide-react";
 import PageShell from "@/components/ai-workspace/pages/PageShell";
-import { Callout, CheckList, CtaBand, ExploreMore, P, PageHero, QuickAnswers, Section, linkClass, plain } from "@/components/ai-workspace/pages/blocks";
+import { CheckList, CtaBand, ExploreMore, P, PageHero, QuickAnswers, Section, linkClass, plain } from "@/components/ai-workspace/pages/blocks";
 import { Open, cardClass } from "@/components/ai-workspace/ui";
 import { pageGraph, pageMetadata } from "@/lib/aiWorkspacePageSeo";
 
 export const metadata: Metadata = pageMetadata("how");
 
 const lead =
-  "You join early access, save your brand profile once, pick an AI studio or ask the Code & Motions team, fill in a short form and review an editable result. If the AI is stuck, you message a real person on WhatsApp. If your AI usage is used up, you can send the same task to the C&M Team.";
+  "You join early access, save your brand profile once, pick an AI studio or ask the Code & Motions team, fill in a short form and review an editable result. If the AI is stuck, you message a real person on WhatsApp.";
 
 const steps: { title: string; you: string; workspace: string; get: string }[] = [
   {
@@ -85,29 +85,6 @@ const routes = [
   },
 ];
 
-const windows = [
-  {
-    Icon: Clock3,
-    title: "The 6-hour session",
-    text: "A session starts with your first reply and resets 6 hours later. The Team plan has no 6-hour session limit.",
-  },
-  {
-    Icon: Hourglass,
-    title: "The rolling 10-day allowance",
-    text: "A second allowance runs over 10 days. The 10 days start with your first use after the last reset.",
-  },
-  {
-    Icon: ListTodo,
-    title: "C&M Team tasks",
-    text: "A separate count that resets every 10 days. Each task you send to the team uses one of them.",
-  },
-  {
-    Icon: RefreshCcw,
-    title: "Rolling, not calendar",
-    text: "Every window starts with your first use, so it is not a calendar day and it does not reset at midnight.",
-  },
-];
-
 const quick = [
   {
     q: "How long does setup take?",
@@ -119,7 +96,7 @@ const quick = [
   },
   {
     q: "Can I use the AI studios without contacting the team?",
-    a: "Yes. The studios work on their own. The team is there when you want a bigger build done, when the AI is stuck, or when your AI usage is used up.",
+    a: "Yes. The studios work on their own. The team is there when you want a bigger build done or when the AI is stuck.",
   },
   {
     q: "Where are my drafts and images kept?",
@@ -160,14 +137,12 @@ export default function HowItWorksPage() {
           { label: "Install", value: "Nothing. The workspace runs in your browser" },
           { label: "Sign in", value: "With Google or with your email address" },
           { label: "When stuck", value: "WhatsApp, with a first-reply target of 5 minutes" },
-          { label: "Usage windows", value: "A 6-hour session and a rolling 10-day allowance" },
         ]}
         toc={[
           { id: "steps", label: "The steps" },
           { id: "example", label: "A worked example" },
           { id: "routes", label: "Three ways to get it done" },
           { id: "stuck", label: "When the AI is stuck" },
-          { id: "limits", label: "Usage limits" },
           { id: "data", label: "Your data" },
           { id: "quick-answers", label: "Quick answers" },
         ]}
@@ -272,43 +247,9 @@ export default function HowItWorksPage() {
           ))}
         </div>
         <P>
-          Five minutes is a target for the first human reply, not a legal guarantee: at a very busy moment a reply can take longer. See{" "}
+          If the chat pauses, it tells you when it comes back, and you can send the task to the Code &amp; Motions team. Five minutes is a target for the first human reply, not a legal guarantee: at a very busy moment a reply can take longer. See{" "}
           <Link href="/ai-workspace/why-code-and-motions" className={linkClass}>why businesses choose a workspace with human help</Link>.
         </P>
-      </Section>
-
-      <Section
-        id="limits"
-        eyebrow="Usage limits"
-        title="How usage limits work"
-        lead="AI usage runs in two rolling windows: a 6-hour session and a 10-day allowance. When you reach a limit the chat pauses, tells you when it comes back, and lets you send the same task to the C&M Team or wait."
-      >
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {windows.map(({ Icon, title, text }) => (
-            <li key={title} className="rounded-2xl border border-(--color-line) bg-aw-wash p-6">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-aw-indigo shadow-sm">
-                <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
-              </span>
-              <h3 className="mt-4 font-display text-[18px] font-semibold tracking-[-0.01em] text-(--color-ink)">{title}</h3>
-              <p className="mt-2 text-[15.5px] leading-[1.65] text-aw-ink-soft">{text}</p>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-10 max-w-4xl">
-          <Callout title="When you reach a limit">
-            <CheckList
-              items={[
-                "The chat shows that it is paused and the time it comes back, in your local time.",
-                "A pop-up offers two choices: send the same task to the C&M Team from the point where the AI stopped, or wait until the time shown.",
-                "Your request is not lost. Sending the task to the team uses one of your C&M Team tasks for the current 10 days.",
-              ]}
-            />
-            <p className="mt-4">
-              How much usage each plan allows is on the <Link href="/ai-workspace/pricing" className={linkClass}>pricing page</Link>.
-            </p>
-          </Callout>
-        </div>
       </Section>
 
       <Section

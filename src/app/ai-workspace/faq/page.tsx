@@ -10,10 +10,9 @@ import { pageGraph, pageMetadata } from "@/lib/aiWorkspacePageSeo";
 export const metadata: Metadata = pageMetadata("faq");
 
 const lead =
-  "Short answers first. This page covers joining early access, the AI studios, plans and usage limits, C&M Team tasks, human help on WhatsApp, privacy, and how results and rankings work. If your question is not here, a real person can answer it on WhatsApp.";
+  "Short answers first. This page covers joining early access, the AI studios, pricing, human help on WhatsApp, privacy, and how results and rankings work. If your question is not here, a real person can answer it on WhatsApp.";
 
-const plan = (id: string) => pricingPlans.find((p) => p.id === id);
-const tasks = (id: string) => plan(id)?.bullets.map((b) => /^(\d+) C&M Team tasks/.exec(b)?.[1]).find(Boolean) ?? "";
+const starter = pricingPlans.find((p) => p.id === "starter");
 
 type Group = { id: string; label: string; title: string; lead: string; items: { q: string; a: string }[] };
 
@@ -66,47 +65,27 @@ const groups: Group[] = [
       },
       {
         q: "Can the AI Workspace make videos?",
-        a: "Our video team makes explainer videos, 3D and product animation, whiteboard animation, and promo and corporate videos on request. On the Free plan you can also upload up to 3 minutes of raw footage, and human editors turn it into a short-form video for Shorts or Reels, delivered within 2 hours. You get one every 10 days and can ask for one revision.",
+        a: "Our video team makes explainer videos, 3D and product animation, whiteboard animation, and promo and corporate videos on request.",
       },
       {
         q: "What is a Fix Pack?",
         a: "It is the second half of an SEO audit. After the ranked problem list, the Fix Pack gives you new titles and descriptions, ready-to-paste structured data, a rewritten opening paragraph and FAQ drafts, each marked with where to paste it. See the [SEO Audit & Fix Pack](/ai-workspace/features#seo-audit-fix-pack) details.",
       },
-      {
-        q: "What does the Free plan website audit include?",
-        a: "One audit every 10 days. It lists 3 real errors or improvements found on the page you give it, and it is analysis only, so the fixes are not part of the Free plan. Starter adds advanced SEO and competitor research.",
-      },
     ],
   },
   {
-    id: "plans-limits",
-    label: "Plans, limits and tasks",
-    title: "Plans, usage limits and C&M Team tasks",
-    lead: "What each window means, what happens at a limit, and what a task is.",
+    id: "pricing",
+    label: "Pricing",
+    title: "Pricing",
+    lead: "What the plans cost and when you can buy one.",
     items: [
-      {
-        q: "What does the Free plan include?",
-        a: "The Free plan costs $0 and covers all AI services with limited AI usage every 6 hours and every 10 days. You can search the web, create files, write code and upload PDFs, documents, spreadsheets and images for the AI to analyze. It also includes up to 3 minutes of raw footage turned into shorts, and tasks with the C&M Team when AI usage is limited.",
-      },
-      {
-        q: "What is the difference between the 6-hour session and the 10-day allowance?",
-        a: "The 6-hour session limits how much you can use in one stretch, and the 10-day allowance limits your total over a rolling 10 days. Both start with your first use after the last reset, so neither follows the calendar or resets at midnight. The Team plan has no 6-hour session limit.",
-      },
-      {
-        q: "What does “Chat paused until” mean?",
-        a: "It means you have reached an AI usage limit. The chat shows when usage comes back, in your local time, and offers two choices: send the same task to the C&M Team, or wait. Your request is not lost.",
-      },
-      {
-        q: "What is a C&M Team task?",
-        a: `One job that you send to the Code & Motions team instead of the AI, for example when your AI usage is used up. Each task you send uses one of your C&M Team tasks for the current 10 days: ${tasks("starter")} on Starter, ${tasks("pro")} on Pro and ${tasks("team")} on Team. They reset every 10 days.`,
-      },
       {
         q: "Can I buy a paid plan today?",
         a: `Not yet. Payments are not open, and Starter, Pro and Team prices are provisional until they are. Paying quarterly will cost ${discountOff.quarterly}% less and yearly ${discountOff.yearly}% less per month than paying monthly. See the [plans and prices](/ai-workspace/pricing).`,
       },
       {
-        q: "What does the Team plan add?",
-        a: `Everything in Pro, plus no 6-hour session limit, the highest AI usage allowance every 10 days, ${tasks("team")} C&M Team tasks, a shared workspace and dedicated support from the C&M team. It costs ${money(plan("team")?.perMonth?.monthly ?? 0)} a month (provisional).`,
+        q: "How is the quarterly and yearly discount worked out?",
+        a: `Each price is the monthly price less ${discountOff.quarterly}% for quarterly or ${discountOff.yearly}% for yearly, worked out to the cent. For Starter that is ${money(starter?.perMonth?.quarterly ?? 0)} a month paid quarterly and ${money(starter?.perMonth?.yearly ?? 0)} a month paid yearly.`,
       },
     ],
   },
@@ -204,7 +183,7 @@ export default function FaqPage() {
         eyebrow="FAQs"
         title={
           <>
-            <span className="bg-linear-to-r from-[#CF4BF7] via-aw-violet to-aw-blue bg-clip-text text-transparent">AI Workspace FAQs</span>: answers about plans, limits,
+            <span className="bg-linear-to-r from-[#CF4BF7] via-aw-violet to-aw-blue bg-clip-text text-transparent">AI Workspace FAQs</span>: answers about pricing,
             human help and privacy
           </>
         }

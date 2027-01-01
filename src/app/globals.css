@@ -135,5 +135,5 @@ body {
   .aw-pop, .aw-rise { animation: none; }
 }
 
-/* The Free plan dialog: no page scrolling behind it. */
+/* Any open dialog: no page scrolling behind it. */
 body:has(dialog[open]) { overflow: hidden; }

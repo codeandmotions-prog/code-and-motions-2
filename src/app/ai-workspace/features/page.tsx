@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Cpu, Gauge, History, ImagePlus, MessageCircle, Palette, Paperclip, PenLine, ScanSearch, type LucideIcon } from "lucide-react";
+import { ArrowRight, Cpu, History, ImagePlus, MessageCircle, Palette, Paperclip, PenLine, ScanSearch, type LucideIcon } from "lucide-react";
 import PageShell from "@/components/ai-workspace/pages/PageShell";
 import { CtaBand, DataTable, ExploreMore, P, PageHero, QuickAnswers, Rich, Section, SourceLink, linkClass, plain } from "@/components/ai-workspace/pages/blocks";
-import { Status, cardClass } from "@/components/ai-workspace/ui";
+import { cardClass } from "@/components/ai-workspace/ui";
 import { pageGraph, pageMetadata } from "@/lib/aiWorkspacePageSeo";
 
 export const metadata: Metadata = pageMetadata("features");
@@ -11,27 +11,18 @@ export const metadata: Metadata = pageMetadata("features");
 const lead =
   "The Code & Motions AI Workspace has AI studios for content writing, SEO audits and ad creative, plus a shared brand profile, a searchable history, model choice and a WhatsApp button for human help. Work outside the studios, such as coding, store building, product research and video, goes to the Code & Motions team on request.";
 
-type Kind = "now" | "next" | "request";
-
-const features: { name: string; what: string; status: Kind }[] = [
-  { name: "Content Studio", what: "Drafts blog posts, landing-page copy, product descriptions, social posts, emails and ad copy from a short brief.", status: "now" },
-  { name: "SEO Audit & Fix Pack", what: "Reads a page you enter and returns a ranked problem list with ready-to-paste fixes.", status: "now" },
-  { name: "Image & Ad Creative", what: "Makes ad images, social visuals and product scenes, with matching headline and copy variants.", status: "now" },
-  { name: "Brand profile", what: "Saves what you sell, who for, your tone, banned words, colors and logo for every studio to use.", status: "now" },
-  { name: "Model choice", what: "Leave it on Auto, or pick a model for the job.", status: "now" },
-  { name: "History and files", what: "Keeps every draft, audit and image in one searchable place.", status: "now" },
-  { name: "Web search, files and code", what: "Search the web, create files and write code inside the workspace.", status: "now" },
-  { name: "File upload and analysis", what: "Upload PDFs, documents, spreadsheets and images for the AI to analyze.", status: "now" },
-  { name: "Raw footage into shorts", what: "Up to 3 minutes of raw footage edited into a short-form video by human editors.", status: "now" },
-  { name: "Send a task to the C&M Team", what: "When your AI usage is used up, send the same task to the team instead of waiting.", status: "now" },
-  { name: "Human help on WhatsApp", what: "A button on every screen. A real person from Code & Motions joins the chat.", status: "now" },
-  { name: "Usage windows", what: "A 6-hour session and a rolling 10-day allowance, with a clear pause message and a time when usage returns.", status: "now" },
-  { name: "Work by our team", what: "Coding, website and Shopify building, product research, video and more, asked for inside the workspace or on WhatsApp.", status: "request" },
-  { name: "Custom workflows", what: "Workflows built for your company by our team, through Code & Motions AI services.", status: "request" },
-  { name: "Content calendar and repurposing", what: "A calendar for your posts, and one post turned into several formats.", status: "next" },
-  { name: "Keyword volume data", what: "Search volume in the SEO audit, only if a data source is connected.", status: "next" },
-  { name: "Background removal and bulk variations", what: "Remove image backgrounds and make many ad variations at once.", status: "next" },
-  { name: "Team seats and shared brand profiles", what: "Several people and several client brands in one account, for agencies and teams.", status: "next" },
+const features: { name: string; what: string }[] = [
+  { name: "Content Studio", what: "Drafts blog posts, landing-page copy, product descriptions, social posts, emails and ad copy from a short brief." },
+  { name: "SEO Audit & Fix Pack", what: "Reads a page you enter and returns a ranked problem list with ready-to-paste fixes." },
+  { name: "Image & Ad Creative", what: "Makes ad images, social visuals and product scenes, with matching headline and copy variants." },
+  { name: "Brand profile", what: "Saves what you sell, who for, your tone, banned words, colors and logo for every studio to use." },
+  { name: "Model choice", what: "Leave it on Auto, or pick a model for the job." },
+  { name: "History and files", what: "Keeps every draft, audit and image in one searchable place." },
+  { name: "Web search, files and code", what: "Search the web, create files and write code inside the workspace." },
+  { name: "File upload and analysis", what: "Upload PDFs, documents, spreadsheets and images for the AI to analyze." },
+  { name: "Human help on WhatsApp", what: "A button on every screen. A real person from Code & Motions joins the chat." },
+  { name: "Work by our team", what: "Coding, website and Shopify building, product research, video and more, asked for inside the workspace or on WhatsApp." },
+  { name: "Custom workflows", what: "Workflows built for your company by our team, through Code & Motions AI services." },
 ];
 
 type Studio = {
@@ -40,7 +31,7 @@ type Studio = {
   Icon: LucideIcon;
   gradient: string;
   intro: string;
-  rows: { label: string; text: string; status?: Kind }[];
+  rows: { label: string; text: string }[];
 };
 
 const studios: Studio[] = [
@@ -56,7 +47,6 @@ const studios: Studio[] = [
       { label: "You get back", text: "An editable draft, a suggested title and meta description for web content, and an export as a document." },
       { label: "Example jobs", text: "Four weeks of social posts for a local bakery in a friendly tone. Product descriptions for an online store in one consistent voice." },
       { label: "Keep in mind", text: "AI can state wrong facts or miss your tone. Read every draft, add what only you know, and edit before you publish." },
-      { label: "Planned", text: "A content calendar, and repurposing one post into several formats.", status: "next" },
     ],
   },
   {
@@ -69,9 +59,7 @@ const studios: Studio[] = [
       { label: "You give it", text: "The address of one page." },
       { label: "What it checks", text: "Titles, descriptions, headings, canonical tags, indexability, structured data, internal links, image text and how clearly the page answers a question." },
       { label: "You get back", text: "A ranked list of problems (high, medium, low) and a Fix Pack: new titles and descriptions, ready-to-paste structured data, a rewritten opening paragraph and FAQ drafts, each marked with where to paste it." },
-      { label: "On the Free plan", text: "One audit every 10 days that shows 3 real errors or improvements found on your page. It is analysis only: the Free plan does not include the fixes." },
       { label: "Keep in mind", text: "It reads your page. It has no private ranking data and cannot promise rankings." },
-      { label: "Planned", text: "Keyword volume data, only if a data source is connected.", status: "next" },
     ],
   },
   {
@@ -85,7 +73,6 @@ const studios: Studio[] = [
       { label: "You get back", text: "A set of image options with matching headline and ad copy variants, resized for square, story and banner formats, ready to download." },
       { label: "Example job", text: "Five ad images and matching headlines for a new product, in three sizes." },
       { label: "Keep in mind", text: "Look at every image before you publish it, the same way you would check a designer's work." },
-      { label: "Planned", text: "Background removal and bulk variations.", status: "next" },
     ],
   },
 ];
@@ -110,11 +97,6 @@ const shared: { Icon: LucideIcon; title: string; text: string }[] = [
     Icon: Paperclip,
     title: "Files, search and code",
     text: "Upload PDFs, documents, spreadsheets and images for the AI to analyze, search the web, create files and write code, without leaving the workspace.",
-  },
-  {
-    Icon: Gauge,
-    title: "Usage you can see coming",
-    text: "Usage runs in a 6-hour session and a rolling 10-day allowance. When you reach a limit the chat says when it returns, and you can send the same task to the team. The [how it works page](/ai-workspace/how-it-works#limits) explains the windows.",
   },
   {
     Icon: MessageCircle,
@@ -170,10 +152,6 @@ const teamWork: { area: string; what: string; who: string; href: string; label: 
 
 const quick = [
   {
-    q: "Which features can I use at early access?",
-    a: "The AI studios, the brand profile, model choice, history and files, file upload and analysis, web search, and the WhatsApp button are part of early access. Anything marked Coming next is planned but not built yet. The [table above](#all-features) lists each feature with its status.",
-  },
-  {
     q: "Can I choose which AI model writes my content?",
     a: "Yes. Leave the model on Auto and the workspace picks one for the task, or choose a model yourself for the job. The workspace runs on several leading AI models, so you never manage separate provider accounts.",
   },
@@ -222,16 +200,6 @@ export default function FeaturesPage() {
           { label: "Shared tools", value: "Brand profile, history and files, model choice, file upload and analysis" },
           { label: "Done by our team", value: "Coding, Shopify and websites, product research, off-page and local SEO, video, brand graphics" },
           { label: "Human help", value: "A WhatsApp button on every screen" },
-          {
-            label: "Status tags",
-            value: (
-              <span className="flex flex-wrap gap-2">
-                <Status kind="now" />
-                <Status kind="next" />
-                <Status kind="request" />
-              </span>
-            ),
-          },
         ]}
         toc={[
           { id: "all-features", label: "Every feature" },
@@ -245,14 +213,14 @@ export default function FeaturesPage() {
       <Section
         id="all-features"
         eyebrow="Every feature"
-        title="Every feature of the AI Workspace and its status"
-        lead="Each feature is tagged: At early access means it is part of the first release, Coming next means it is planned, and On request means our team does it for you."
+        title="Every feature of the AI Workspace"
+        lead="Every feature of the workspace, and what each studio takes in and gives back."
       >
         <DataTable
-          caption="Features of the Code & Motions AI Workspace, with what each does and its status"
+          caption="Features of the Code & Motions AI Workspace, with what each does"
           corner="Feature"
-          columns={[{ label: "What it does" }, { label: "Status" }]}
-          rows={features.map((f) => ({ label: f.name, cells: [f.what, <Status key="s" kind={f.status} />] }))}
+          columns={[{ label: "What it does" }]}
+          rows={features.map((f) => ({ label: f.name, cells: [f.what] }))}
         />
       </Section>
 
@@ -276,7 +244,6 @@ export default function FeaturesPage() {
                   <div key={r.label}>
                     <dt className="flex flex-wrap items-center gap-2">
                       <span className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-aw-muted">{r.label}</span>
-                      {r.status && <Status kind={r.status} />}
                     </dt>
                     <dd className="mt-1 text-[15.5px] leading-[1.65] text-aw-ink-soft">{r.text}</dd>
                   </div>

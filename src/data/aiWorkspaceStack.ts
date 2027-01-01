@@ -4,8 +4,8 @@ import { Code2, Megaphone, PackageSearch, SearchCheck, Store, Clapperboard } fro
 /**
  * The six service areas shown on /ai-workspace (the "full service stack").
  *
- * Every "now" tag means an AI studio in the workspace does that part at early access (see components/ai-workspace/Inside.tsx).
- * Every "request" tag means the Code & Motions team does that work for the customer, asked for inside the workspace or on WhatsApp.
+ * Each line says what the workspace or the Code & Motions team does for the customer, asked for inside the workspace or on WhatsApp.
+ * The "status" value is kept for the data, but no tag is printed for it (see components/ai-workspace/ui.tsx).
  * Nothing here promises a price, a turnaround time or a result. Those are announced at launch (see launchChecks.fullStackDeliveryConfirmed).
  */
 

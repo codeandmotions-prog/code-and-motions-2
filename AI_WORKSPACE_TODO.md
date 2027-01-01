@@ -100,3 +100,10 @@ from the start. They do **not** follow the rule above: their own switch is `aiWo
 main page changes (plan numbers, support hours, launch date), check the matching line on these pages too; the plan prices, the
 discounts and the C&M Team task counts are read from `src/data/pricing.ts` and the support hours, launch date and Pakistan payment
 methods from `src/data/aiWorkspace.ts`, so they change by themselves.
+
+## Plans show no features (added in version 7.15)
+- A plan card shows only the plan name, the price, the billing line and one button. No plan, and not Free, lists features, tasks, limits or deliverables anywhere on the website. Do not add them back to `src/data/pricing.ts`, `src/data/earlyAccessPlan.ts` or `src/data/aiWorkspace.ts`.
+- Prices stay Starter $18, Pro $80, Team $180 a month (provisional until payments open).
+- The Free plan pop-up and its links are retired; `/pricing` redirects to `/ai-workspace#pricing`.
+- The tags "At early access" and "On request" are not printed. Earlier notes in this file that describe them, the pop-up, the plan checklists or the strip of six studios under the cards are history.
+

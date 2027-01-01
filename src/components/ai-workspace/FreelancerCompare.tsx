@@ -3,7 +3,7 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { aiWorkspace } from "@/data/aiWorkspace";
 import { stackServices } from "@/data/aiWorkspaceStack";
-import { SectionHead, Status, primaryButton } from "./ui";
+import { SectionHead, primaryButton } from "./ui";
 
 type Row = { label: string; theirs: ReactNode; ours: ReactNode };
 
@@ -162,7 +162,7 @@ export default function FreelancerCompare() {
                     <span className="block space-y-2">
                       {s.workspace.map((line) => (
                         <span key={line.text} className="block">
-                          <Status kind={line.status} /> <span className="ml-1">{line.text}</span>
+                          {line.text}
                         </span>
                       ))}
                     </span>

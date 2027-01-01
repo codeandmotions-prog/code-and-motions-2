@@ -42,20 +42,22 @@ export function Confirm({ id }: { id: ConfirmationKey }) {
 }
 
 const statusStyles = {
-  now: "bg-aw-indigo/10 text-aw-indigo",
+  now: "",
   next: "bg-slate-100 text-aw-muted",
-  request: "border border-aw-violet/30 text-aw-violet",
+  request: "",
 } as const;
 
-const statusText = { now: "At early access", next: "Coming next", request: "On request" } as const;
-
-/** Small label that says whether a feature is part of early access or planned. */
+/**
+ * Small label for a feature that is planned but not built yet ("Coming next"). It is the only tag that prints: no "At early access" or
+ * "On request" tag is shown anywhere, because no plan, and not Early Access, has a predefined list of what it includes.
+ */
 export function Status({ kind }: { kind: keyof typeof statusStyles }) {
+  if (kind !== "next") return null;
   return (
     <span
-      className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 align-middle font-label text-[11px] font-medium uppercase tracking-[0.1em] ${statusStyles[kind]}`}
+      className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 align-middle font-label text-[11px] font-medium uppercase tracking-[0.1em] ${statusStyles.next}`}
     >
-      {statusText[kind]}
+      Coming next
     </span>
   );
 }

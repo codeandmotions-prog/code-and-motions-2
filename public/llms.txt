@@ -7,11 +7,11 @@ The AI Workspace is in early access. Joining the early-access list is free and n
 ## AI Workspace
 
 - [Why choose the AI Workspace](https://codeandmotions.com/ai-workspace/why-code-and-motions): the reasons businesses choose it, who it suits, who it does not suit, and what it does not promise.
-- [AI Workspace features](https://codeandmotions.com/ai-workspace/features): every feature and its status, what each AI studio takes in and gives back, and the work the team does on request.
+- [AI Workspace features](https://codeandmotions.com/ai-workspace/features): every feature, what each AI studio takes in and gives back, and the work the team does on request.
 - [AI Workspace compared with ChatGPT, Claude, Fiverr and Upwork](https://codeandmotions.com/ai-workspace/compare): which option fits which job, and how each is paid for.
-- [How the AI Workspace works](https://codeandmotions.com/ai-workspace/how-it-works): the steps from joining to a finished result, the hand-off to a person on WhatsApp, and how the 6-hour session and rolling 10-day usage windows work.
-- [AI Workspace pricing and plans](https://codeandmotions.com/ai-workspace/pricing): the Free, Starter, Pro and Team plans side by side, and what paying quarterly (15% off) or yearly (30% off) saves.
-- [AI Workspace FAQs](https://codeandmotions.com/ai-workspace/faq): short answers on joining, plans, usage limits, C&M Team tasks, human help, privacy and SEO results.
+- [How the AI Workspace works](https://codeandmotions.com/ai-workspace/how-it-works): the steps from joining to a finished result, and the hand-off to a person on WhatsApp.
+- [AI Workspace pricing and plans](https://codeandmotions.com/ai-workspace/pricing): the Free, Starter, Pro and Team plans and their prices, and what paying quarterly (15% off) or yearly (30% off) saves.
+- [AI Workspace FAQs](https://codeandmotions.com/ai-workspace/faq): short answers on joining, pricing, human help, privacy and SEO results.
 
 ## Services
 

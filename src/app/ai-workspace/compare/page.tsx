@@ -250,7 +250,7 @@ export default function ComparePage() {
               cells: [
                 "One subscription covers many uses, but writing the requests and checking the results is your work.",
                 "Often $500 to $3,000+ in total when you hire a separate freelancer for video, SEO, Shopify and coding. Prices vary widely by freelancer and scope.",
-                "One plan for the jobs the studios cover. C&M Team tasks are included: 6 on Starter, 12 on Pro and 30 on Team every 10 days.",
+                "One plan for the jobs the studios cover.",
               ],
             },
             {
@@ -258,7 +258,7 @@ export default function ComparePage() {
               cells: [
                 "Usage limits depend on the provider's plan.",
                 "Vetting, briefing and revisions for every new freelancer.",
-                "Usage windows: a 6-hour session and a rolling 10-day allowance.",
+                "Paid plans are not on sale yet.",
               ],
             },
           ]}

@@ -64,22 +64,19 @@ export const factLabels: Record<FactKey, string> = {
 };
 
 /**
- * Pricing plans. Monthly prices set by the owner on 1 January 2027 (Starter $18, Pro $80, Team $180), provisional until payments open.
- * The cards themselves are drawn from src/data/pricing.ts; this list only feeds the launch checklist.
+ * Pricing plans, for the launch checklist only. A plan is listed by its name and its price: no features, tasks, limits or deliverables are
+ * recorded for any plan. Monthly prices were set by the owner on 1 January 2027 (Starter $18, Pro $80, Team $180), provisional until payments open.
+ * The cards themselves are drawn from src/data/pricing.ts.
  */
-const LIMITS_TEXT = "more AI usage every 6 hours and every 10 days, with C&M Team tasks every 10 days: see the plan cards";
-
 export const plans: {
   id: string;
   name: string;
-  forWho: string;
-  includes: string | null;
   price: string | null;
 }[] = [
-  { id: "early", name: "Free plan", forWho: "Everyone", includes: "Limited AI usage every 6 hours and every 10 days, all services, up to 3 minutes of raw footage converted into shorts with professional-level editing, web search, file creation and code, upload and analysis of PDFs, documents, spreadsheets and images, and tasks completed with the C&M Team when AI usage is limited", price: "$0" },
-  { id: "starter", name: "Starter", forWho: "One business", includes: LIMITS_TEXT, price: "$18 a month (provisional)" },
-  { id: "pro", name: "Pro", forWho: "Growing businesses and freelancers", includes: LIMITS_TEXT, price: "$80 a month (provisional)" },
-  { id: "team", name: "Team", forWho: "Agencies and teams", includes: LIMITS_TEXT, price: "$180 a month (provisional)" },
+  { id: "early", name: "Free plan", price: "$0" },
+  { id: "starter", name: "Starter", price: "$18 a month (provisional)" },
+  { id: "pro", name: "Pro", price: "$80 a month (provisional)" },
+  { id: "team", name: "Team", price: "$180 a month (provisional)" },
 ];
 
 /** Statements on the page that are written but not yet confirmed as true. `true` once confirmed. */
@@ -98,7 +95,7 @@ export type ConfirmationKey = keyof typeof confirmations;
 /** Decisions that do not appear as a marker on the page but must be made before it goes live. */
 export const launchChecks = {
   productNameConfirmed: false, // "Code & Motions AI Workspace" is a working name
-  featuresBuilt: false, // every "At early access" line exists in the product
+  featuresBuilt: false, // every feature the page describes as part of the workspace exists in the product
   fiveMinuteReplyStaffedAndTested: false, // a rota covers 24 hours a day, 7 days a week, and someone answers within 5 minutes (tested)
   humanHelpCapPerPlanDecided: false, // monthly cap on human help per plan, and who pays for the agent time
   whatsappNumberDecided: false, // keep +61 494 113 866 or use a dedicated support line
@@ -140,10 +137,7 @@ export const blockedCountries: string[] = [];
 export function openItems(): string[] {
   return [
     ...(Object.keys(facts) as FactKey[]).filter((k) => facts[k] === null).map((k) => `Fact: ${factLabels[k]}`),
-    ...plans.flatMap((p) => [
-      ...(p.price === null ? [`Price: ${p.name}`] : []),
-      ...(p.includes === null ? [`Limits and inclusions: ${p.name}`] : []),
-    ]),
+    ...plans.flatMap((p) => (p.price === null ? [`Price: ${p.name}`] : [])),
     ...(Object.keys(confirmations) as ConfirmationKey[]).filter((k) => !confirmations[k]).map((k) => `Confirm: ${k}`),
     ...(Object.keys(launchChecks) as (keyof typeof launchChecks)[]).filter((k) => !launchChecks[k]).map((k) => `Launch check: ${k}`),
   ];

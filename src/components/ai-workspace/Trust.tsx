@@ -29,8 +29,7 @@ export default function Trust() {
                 Early access, said plainly
               </h3>
               <p className="mt-2 text-[16px] leading-[1.7] text-aw-ink-soft">
-                The workspace is in early access. The three studios above are the first release. We add features in the order
-                early users ask for them, and we tell you what works and what does not.
+                The workspace is in early access. We add features in the order early users ask for them.
               </p>
             </div>
           </div>

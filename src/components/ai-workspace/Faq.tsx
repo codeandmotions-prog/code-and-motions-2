@@ -1,8 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { whatsappHref } from "@/data/aiWorkspace";
-import { freePlanSummary } from "@/data/earlyAccessPlan";
-import { PlanButton } from "./EarlyAccessPlan";
 import { Confirm, Open, SectionHead, WhatsAppIcon } from "./ui";
 
 const linkClass =
@@ -19,8 +17,8 @@ const faqs: { q: string; a: ReactNode }[] = [
       <>
         The service areas are: coding and software development; website and Shopify store building; winning product
         research; a complete SEO suite (technical, on-page, off-page and local); video and animation; and digital
-        marketing and visuals. At early access, AI studios handle content, SEO audits and ad creative. Our team does the
-        rest on request, and a real person is on WhatsApp throughout.
+        marketing and visuals. AI studios handle content, SEO audits and ad creative. Our team does the
+        rest when you ask, and a real person is on WhatsApp throughout.
       </>
     ),
   },
@@ -142,8 +140,7 @@ const faqs: { q: string; a: ReactNode }[] = [
         <Link href="/services/video-animation" className={linkClass}>
           video team
         </Link>{" "}
-        makes explainer videos, 3D and product animation, whiteboard animation, and promo and corporate videos. At early
-        access this is a request to our team, not a one-click studio.
+        makes explainer videos, 3D and product animation, whiteboard animation, and promo and corporate videos. This is a request to our team, not a one-click studio.
       </>
     ),
   },
@@ -196,32 +193,10 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "How much does it cost?",
     a: (
       <>
-        Joining the waitlist is free and needs no credit card. <Confirm id="waitlistFree" /> The Free plan is set (limited AI usage every 6 hours and every 10 days):{" "}
-        <PlanButton className={linkClass}>see the plan</PlanButton>
-        . Paid plans are Starter at $18 a month, Pro at $80 and Team at $180. These prices are provisional until paid plans open, and nothing can be bought yet.
-        Paid plans include human help on WhatsApp.
+        Joining the waitlist is free and needs no credit card. <Confirm id="waitlistFree" /> The Free plan is $0 and needs no credit card.
+        Paid plans are Starter at $18 a month, Pro at $80 and Team at $180. These prices are provisional until paid plans open, and nothing can be bought yet.
       </>
     ),
-  },
-  {
-    q: "What does the Free plan include?",
-    a: freePlanSummary,
-  },
-  {
-    q: "How do the 6-hour and 10-day resets work?",
-    a: "There are two separate resets. Your AI usage works in 6-hour sessions: a session starts with your first reply and resets 6 hours later, and there is also a limit for each rolling 10 days. Your C&M Team tasks (one shared number for video, website audit, ad creative, code, home page design and product research) reset every 10 days, and the Team plan has no 6-hour session limit. All of them are rolling: the clock starts with your first use after the last reset, so it is not a calendar day and not midnight. Your Usage page shows each meter and when it comes back.",
-  },
-  {
-    q: "What happens when I reach my AI usage limit?",
-    a: "The workspace tells you plainly that your AI usage is used up and when it comes back, and your unsent request stays in the box. If you need help sooner, you can complete the task with the C&M Team, or message a real human expert on WhatsApp.",
-  },
-  {
-    q: "How does the 2-hour human video delivery work?",
-    a: "Raw video to short-form is done by real human experts, not by AI. You upload up to 3 minutes of raw footage and our team edits it into a short-form video for Shorts or Reels and delivers it within 2 hours. The workspace shows a status on the task, for example \u201CIn progress: delivered within 2 hours by our team\u201D. You get one video every 10 days on the Free plan, and you can ask for one revision of it if you want a change.",
-  },
-  {
-    q: "Is the Free plan website audit a full audit?",
-    a: "No. It is one audit every 10 days that shows 3 real errors or improvements found on your page. It is analysis only: the Free plan does not include the fixes. The audit works from the page content you give it.",
   },
   {
     q: "Is there a free trial?",

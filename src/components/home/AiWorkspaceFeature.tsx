@@ -5,17 +5,15 @@ import { whatsappHref } from "@/data/aiWorkspace";
 import { WhatsAppIcon } from "@/components/ai-workspace/ui";
 import PromptDemo from "@/components/ai-workspace/PromptDemo";
 
-/** The six service areas. "early" = an AI studio does it at early access; "request" = our team does it on request. */
+/** The six service areas. */
 const services = [
-  { name: "Coding & software", text: "Web apps, automations and internal tools.", Icon: Code2, gradient: "linear-gradient(135deg,#0B1C4D,#1547E0)", tags: ["request"] },
-  { name: "Website & Shopify", text: "Store setup, layouts and product pages.", Icon: Store, gradient: "linear-gradient(135deg,#1547E0,#00CEFD)", tags: ["request"] },
-  { name: "Product research", text: "Market angles and store-ready offers.", Icon: PackageSearch, gradient: "linear-gradient(135deg,#8731FA,#DA55FC)", tags: ["request"] },
-  { name: "Full SEO suite", text: "Technical, on-page, off-page and local SEO.", Icon: SearchCheck, gradient: "linear-gradient(135deg,#493DF5,#256FFD)", tags: ["early", "request"] },
-  { name: "Video & animation", text: "Explainer, 3D, whiteboard and promo video.", Icon: Clapperboard, gradient: "linear-gradient(135deg,#256FFD,#00CEFD)", tags: ["request"] },
-  { name: "Marketing & visuals", text: "Content, ad creatives, social assets and brand graphics.", Icon: Megaphone, gradient: "linear-gradient(135deg,#DA55FC,#493DF5)", tags: ["early", "request"] },
+  { name: "Coding & software", text: "Web apps, automations and internal tools.", Icon: Code2, gradient: "linear-gradient(135deg,#0B1C4D,#1547E0)" },
+  { name: "Website & Shopify", text: "Store setup, layouts and product pages.", Icon: Store, gradient: "linear-gradient(135deg,#1547E0,#00CEFD)" },
+  { name: "Product research", text: "Market angles and store-ready offers.", Icon: PackageSearch, gradient: "linear-gradient(135deg,#8731FA,#DA55FC)" },
+  { name: "Full SEO suite", text: "Technical, on-page, off-page and local SEO.", Icon: SearchCheck, gradient: "linear-gradient(135deg,#493DF5,#256FFD)" },
+  { name: "Video & animation", text: "Explainer, 3D, whiteboard and promo video.", Icon: Clapperboard, gradient: "linear-gradient(135deg,#256FFD,#00CEFD)" },
+  { name: "Marketing & visuals", text: "Content, ad creatives, social assets and brand graphics.", Icon: Megaphone, gradient: "linear-gradient(135deg,#DA55FC,#493DF5)" },
 ] as const;
-
-const tagText = { early: "Early access", request: "On request" } as const;
 
 /**
  * Homepage feature band for the AI Workspace. Dark section so it reads as a product, not another service card.
@@ -77,7 +75,7 @@ export default function AiWorkspaceFeature() {
           </RevealItem>
 
           <RevealItem as="ul" className="mt-8 grid gap-x-6 gap-y-5 sm:grid-cols-2">
-            {services.map(({ name, text, Icon, gradient, tags }) => (
+            {services.map(({ name, text, Icon, gradient }) => (
               <li key={name} className="flex items-start gap-3.5">
                 <span
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_10px_24px_-10px_rgba(0,0,0,0.7)]"
@@ -87,18 +85,6 @@ export default function AiWorkspaceFeature() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[15.5px] font-bold leading-tight">{name}</p>
-                  <p className="mt-1.5 flex flex-wrap gap-1.5">
-                    {tags.map((t) => (
-                      <span
-                        key={t}
-                        className={`rounded-full px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.08em] ${
-                          t === "early" ? "bg-[#00CEFD]/15 text-[#7fe6ff]" : "border border-white/25 text-white/70"
-                        }`}
-                      >
-                        {tagText[t]}
-                      </span>
-                    ))}
-                  </p>
                   <p className="mt-1.5 text-[13.5px] leading-snug text-white/65">{text}</p>
                 </div>
               </li>
