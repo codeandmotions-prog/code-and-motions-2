@@ -2,6 +2,17 @@
 
 A from-scratch homepage for the Code & Motions digital agency, built with Next.js (App Router), TypeScript, Tailwind CSS v4 and Framer Motion.
 
+## Version 7.16 (C&M Experts page, Shopify & Website Development)
+
+**Prices are unchanged.** No plan text was touched.
+
+- **New page: `/ai-workspace/experts`** ("C&M Experts: AI Plus Human Specialists"), the seventh AI Workspace page. One section for each AI assistant: the full name with animated motion lines beside it, the main service title, grouped sub-services (linked to the existing service pages where one exists), what the AI expert does and what the human experts do, plus a short FAQ, links to the other AI Workspace pages and the sign-up and WhatsApp buttons. Page file: `src/app/ai-workspace/experts/page.tsx`. Its structured data lists the services (no Person data: the experts are AI assistants).
+- **Content file:** `src/data/aiWorkspaceExperts.ts`. The dashboard has the same content in `src/data/expertsCatalog.ts`: keep the names, the order, the main service titles and the sub-services in step. The number of experts is never written in the text, so one can be added without editing sentences.
+- **Motion lines:** `.ex-lines` at the end of `src/app/globals.css` (switched off for people who ask for less motion).
+- **Page list:** the page is in `src/data/aiWorkspacePages.ts` (key `experts`), so the header menu, the sitemap and the "Explore more" block pick it up by themselves. `public/llms.txt` lists it too.
+- **Renamed: "Shopify & Website Development"** (was "Website & Shopify") in the FAQ service areas, the home page AI Workspace block, the features page (team-work table and facts), the stack data, the demo data and the sign-up screen text.
+- **Checked by `tsc` only.** No test, screenshot or dev server was run. The page's text, meta title (38 characters) and meta description (156 characters) are written to the page-list limits.
+
 ## Version 7.15 (plans show no features, limits or deliverables)
 
 **Prices are unchanged:** Free $0, Starter $18, Pro $80, Team $180 a month; quarterly 15% off and yearly 30% off. Paid prices stay provisional and nothing can be bought.

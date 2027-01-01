@@ -13,7 +13,7 @@ import { WhatsAppIcon } from "../ui";
  */
 const serviceText: Record<string, string> = {
   coding: "Web apps, automations and internal tools, built by our software team.",
-  shopify: "Store setup, layouts and product pages, built by our Shopify and web team.",
+  shopify: "Shopify stores, custom websites, WordPress, WooCommerce and Elementor, built by our Shopify and web team.",
   "product-research": "Market angles and store-ready offers from our team.",
   seo: "Technical and on-page audits with a ranked fix list and a Fix Pack.",
   video: "Explainers, 3D, whiteboard, promo and corporate video from our video team.",

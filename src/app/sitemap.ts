@@ -108,7 +108,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ? [{ url: `${siteUrl}/ai-workspace`, changeFrequency: "weekly", priority: 0.9 }]
     : [];
 
-  // The six AI Workspace section pages (Why C&M, Features, Compare, How It Works, Pricing, FAQs). They follow their own switch,
+  // The AI Workspace section pages (Why C&M, Features, Experts, Compare, How It Works, Pricing, FAQs). They follow their own switch,
   // aiWorkspaceSubpagesIndexable in src/data/aiWorkspacePages.ts, not the readiness rule of the main page above.
   const aiWorkspacePageRoutes: MetadataRoute.Sitemap = aiWorkspaceSubpagesIndexable
     ? aiWorkspacePages.map((p) => ({ url: p.url, changeFrequency: p.changeFrequency, priority: p.priority }))

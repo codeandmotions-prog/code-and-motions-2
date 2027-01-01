@@ -21,7 +21,7 @@ const features: { name: string; what: string }[] = [
   { name: "Web search, files and code", what: "Search the web, create files and write code inside the workspace." },
   { name: "File upload and analysis", what: "Upload PDFs, documents, spreadsheets and images for the AI to analyze." },
   { name: "Human help on WhatsApp", what: "A button on every screen. A real person from Code & Motions joins the chat." },
-  { name: "Work by our team", what: "Coding, website and Shopify building, product research, video and more, asked for inside the workspace or on WhatsApp." },
+  { name: "Work by our team", what: "Coding, Shopify and website development, product research, video and more, asked for inside the workspace or on WhatsApp." },
   { name: "Custom workflows", what: "Workflows built for your company by our team, through Code & Motions AI services." },
 ];
 
@@ -114,8 +114,8 @@ const teamWork: { area: string; what: string; who: string; href: string; label: 
     label: "Software development",
   },
   {
-    area: "Website and Shopify store building",
-    what: "Store setup and theme customization, layouts, landing pages, product pages and WooCommerce to Shopify migration.",
+    area: "Shopify and website development",
+    what: "Shopify store setup and theme customization, dropshipping stores, custom, WordPress, WooCommerce and Elementor websites, layouts, product pages and WooCommerce to Shopify migration.",
     who: "Our Shopify and web team",
     href: "/services/shopify-development",
     label: "Shopify development",
@@ -198,7 +198,7 @@ export default function FeaturesPage() {
         facts={[
           { label: "AI studios", value: "Content Studio, SEO Audit & Fix Pack, Image & Ad Creative" },
           { label: "Shared tools", value: "Brand profile, history and files, model choice, file upload and analysis" },
-          { label: "Done by our team", value: "Coding, Shopify and websites, product research, off-page and local SEO, video, brand graphics" },
+          { label: "Done by our team", value: "Coding, Shopify and website development, product research, off-page and local SEO, video, brand graphics" },
           { label: "Human help", value: "A WhatsApp button on every screen" },
         ]}
         toc={[
@@ -306,7 +306,8 @@ export default function FeaturesPage() {
         />
         <P>
           Prices and turnaround times for team work are announced at launch, and nothing on this page promises a result. To ask a question first,{" "}
-          <Link href="/contact" className={linkClass}>contact Code &amp; Motions</Link> or message a person on WhatsApp.
+          <Link href="/contact" className={linkClass}>contact Code &amp; Motions</Link> or message a person on WhatsApp. To see which expert handles which
+          service, meet the <Link href="/ai-workspace/experts" className={linkClass}>C&amp;M Experts</Link>.
         </P>
       </Section>
 

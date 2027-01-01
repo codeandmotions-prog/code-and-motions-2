@@ -61,6 +61,11 @@ Decisions and checks with no marker (`launchChecks`):
   The website and the app are on different addresses, so no password or login cookie ever passes through the website.
 - Flags: flag-icons (MIT), 4:3 SVGs in `public/images/flags`. Country names and dialling codes: `src/data/countries.ts`.
 
+## C&M Experts page (version 7.16)
+- `/ai-workspace/experts` lists the six AI assistants with their sub-services. Content: `src/data/aiWorkspaceExperts.ts`; the dashboard copy is `src/data/expertsCatalog.ts` in the dashboard project. Keep names, order, main service titles and sub-services in step in both.
+- The sub-service lists were supplied by the owner. Ads, social media marketing, campaign management, Shopify ads, automated Shopify stores, product research, 3D modelling and rendering have no service page of their own yet, so those items are text only (no link).
+- The page is in the sitemap and the header menu through `src/data/aiWorkspacePages.ts` like the other AI Workspace pages.
+
 ## Where the AI Workspace is linked
 - Top menu (desktop and phone) with a "New" tag; homepage hero chip and a feature section under the AI services; footer band and the AI Services column; AI Services page banner
 - To hide the links everywhere at once, set `showAiWorkspaceLinks` to `false` in `src/data/aiWorkspace.ts`

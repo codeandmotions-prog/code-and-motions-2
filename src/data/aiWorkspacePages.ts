@@ -3,6 +3,7 @@
  *
  *   /ai-workspace/why-code-and-motions   Why C&M
  *   /ai-workspace/features               Features
+ *   /ai-workspace/experts                C&M Experts (added in version 7.16)
  *   /ai-workspace/compare                Compare
  *   /ai-workspace/how-it-works           How It Works
  *   /ai-workspace/pricing                Pricing
@@ -16,6 +17,7 @@
  *   /ai-workspace                        the product itself: "all-in-one AI workspace", the main hub (kept as it is)
  *   /ai-workspace/why-code-and-motions   the reasons to choose it: "AI workspace with human support", who it is for
  *   /ai-workspace/features               what each studio takes in and gives back: "AI workspace features"
+ *   /ai-workspace/experts                who does what: the AI experts and the human experts behind them, by service area
  *   /ai-workspace/compare                "vs" searches: ChatGPT, Claude, Fiverr and Upwork, job by job
  *   /ai-workspace/how-it-works           the steps, the hand-off to a person and the usage windows
  *   /ai-workspace/pricing                plans, prices, billing cycles and what paying ahead saves
@@ -34,7 +36,7 @@ export const SITE_URL = "https://codeandmotions.com";
  */
 export const aiWorkspaceSubpagesIndexable = true;
 
-export type AwPageKey = "why" | "features" | "compare" | "how" | "pricing" | "faq";
+export type AwPageKey = "why" | "features" | "experts" | "compare" | "how" | "pricing" | "faq";
 
 export type AwPage = {
   key: AwPageKey;
@@ -93,6 +95,20 @@ export const aiWorkspacePages: AwPage[] = [
     changeFrequency: "monthly",
     priority: 0.85,
     updated: "2027-01-01",
+  }),
+  page({
+    key: "experts",
+    slug: "experts",
+    navLabel: "Experts",
+    title: "C&M Experts: AI Plus Human Specialists",
+    description:
+      "Meet the Code & Motions experts: AI specialists for ads, SEO, video, coding, Shopify and websites, and product research, each backed by human professionals.",
+    socialTitle: "Meet the Code & Motions experts: AI plus human specialists",
+    socialDescription: "Each expert pairs an AI specialist with human professionals, so the work is planned fast and finished by people.",
+    blurb: "Which expert handles what, and where a person takes over.",
+    changeFrequency: "monthly",
+    priority: 0.85,
+    updated: "2027-01-02",
   }),
   page({
     key: "compare",

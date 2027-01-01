@@ -7,6 +7,7 @@ The AI Workspace is in early access. Joining the early-access list is free and n
 ## AI Workspace
 
 - [Why choose the AI Workspace](https://codeandmotions.com/ai-workspace/why-code-and-motions): the reasons businesses choose it, who it suits, who it does not suit, and what it does not promise.
+- [C&M Experts](https://codeandmotions.com/ai-workspace/experts): the AI experts and the human professionals behind them, by service area: ads and creative, SEO, video and animation, coding, Shopify and website development, and product research.
 - [AI Workspace features](https://codeandmotions.com/ai-workspace/features): every feature, what each AI studio takes in and gives back, and the work the team does on request.
 - [AI Workspace compared with ChatGPT, Claude, Fiverr and Upwork](https://codeandmotions.com/ai-workspace/compare): which option fits which job, and how each is paid for.
 - [How the AI Workspace works](https://codeandmotions.com/ai-workspace/how-it-works): the steps from joining to a finished result, and the hand-off to a person on WhatsApp.

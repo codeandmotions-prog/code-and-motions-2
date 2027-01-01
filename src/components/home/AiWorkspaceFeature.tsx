@@ -8,7 +8,7 @@ import PromptDemo from "@/components/ai-workspace/PromptDemo";
 /** The six service areas. */
 const services = [
   { name: "Coding & software", text: "Web apps, automations and internal tools.", Icon: Code2, gradient: "linear-gradient(135deg,#0B1C4D,#1547E0)" },
-  { name: "Website & Shopify", text: "Store setup, layouts and product pages.", Icon: Store, gradient: "linear-gradient(135deg,#1547E0,#00CEFD)" },
+  { name: "Shopify & Website Development", text: "Shopify stores, custom websites, WordPress, WooCommerce and Elementor.", Icon: Store, gradient: "linear-gradient(135deg,#1547E0,#00CEFD)" },
   { name: "Product research", text: "Market angles and store-ready offers.", Icon: PackageSearch, gradient: "linear-gradient(135deg,#8731FA,#DA55FC)" },
   { name: "Full SEO suite", text: "Technical, on-page, off-page and local SEO.", Icon: SearchCheck, gradient: "linear-gradient(135deg,#493DF5,#256FFD)" },
   { name: "Video & animation", text: "Explainer, 3D, whiteboard and promo video.", Icon: Clapperboard, gradient: "linear-gradient(135deg,#256FFD,#00CEFD)" },

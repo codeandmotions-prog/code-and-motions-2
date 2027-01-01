@@ -46,7 +46,7 @@ export const demoScenarios: DemoScenario[] = [
   },
   {
     id: "shopify",
-    label: "Website & Shopify",
+    label: "Shopify & Website Development",
     Icon: Store,
     gradient: "linear-gradient(135deg,#1547E0,#00CEFD)",
     who: "team",
