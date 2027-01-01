@@ -82,8 +82,8 @@ Decisions and checks with no marker (`launchChecks`):
 
 ## Pricing section redesign (website v7.5)
 The Pricing section on /ai-workspace now follows the layout of the reference page the owner chose: a short line, a Monthly / Quarterly / Yearly toggle ("Save up to X%" is calculated from the prices), four plan cards side by side (badge, struck-through price, button, allowances, turnaround, checklist with crosses), then "Not sure which plan fits?" and "Need more?".
-- **Early Access is the only final plan** (Free). **Starter, Pro and Team now show the owner's real monthly prices** (v7.11: $18, $80, $180) in `src/data/pricing.ts`; the quarterly/yearly discounts and the revision counts (2/3/5) are assumptions, and nothing can be bought. The page says so under the cards. Replace the numbers in that one file when the plans are decided; the dashboard keeps a copy in `src/lib/pricing.ts` of the AI Workspace app, keep the two in step.
-- The paid cards' buttons say "Join the waitlist" and go to the sign-up form (no payment exists).
+- **Early Access is the only final plan** (Free). **Starter, Pro and Team now show the owner's real monthly prices** (v7.11: $18, $80, $180) in `src/data/pricing.ts`; the quarterly (15%) and yearly (30%) discounts and the revision counts (2/3/5) are assumptions, and nothing can be bought. The page says so under the cards. Replace the numbers in that one file when the plans are decided; the dashboard keeps a copy in `src/lib/pricing.ts` of the AI Workspace app, keep the two in step.
+- The paid cards' buttons say "Try C&M" and go to the sign-up page (no payment exists).
 - v7.9: Compare.tsx, FreelancerCompare.tsx, FullStack.tsx, the FAQ and the plan card now quote the real prices as provisional. Remove "provisional" wording when payments open.
 
 ## Pricing cards made compact (website v7.6)

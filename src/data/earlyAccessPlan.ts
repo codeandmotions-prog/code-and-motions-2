@@ -19,7 +19,7 @@ export const freePlan = {
 
 /** The checklist on the Free plan card, in order. `lead` is the bold start of a line. */
 export const freeFeatures: { lead?: string; text: string }[] = [
-  { lead: "Limited AI usage", text: "every 4 hours and every 10 days*" },
+  { lead: "Limited AI usage", text: "every 6 hours and every 10 days*" },
   { text: "Convert up to 3 minutes of raw footage into engaging shorts with professional-level editing" },
   { text: "Search the web, create files, and write code" },
   { text: "Upload and analyze PDFs, documents, spreadsheets, and images" },
@@ -32,4 +32,4 @@ export const planNote = "No credit card needed. Paid plans from $18 a month open
 
 /** The same facts as one sentence, used in the FAQ and in the sign-up section. Keep in step with the list above. */
 export const freePlanSummary =
-  "Limited AI usage every 4 hours and every 10 days. It covers all six AI services (Ads & Creative, SEO, Video & Animations, Coding, Website & Shopify, and Product Research), lets you search the web, create files, write code, and upload PDFs, documents, spreadsheets and images for the AI to analyze, and includes up to 3 minutes of raw footage converted into engaging shorts with professional-level editing. When AI usage is limited, you can complete tasks with the C&M Team.";
+  "Limited AI usage every 6 hours and every 10 days. It covers all six AI services (Ads & Creative, SEO, Video & Animations, Coding, Website & Shopify, and Product Research), lets you search the web, create files, write code, and upload PDFs, documents, spreadsheets and images for the AI to analyze, and includes up to 3 minutes of raw footage converted into engaging shorts with professional-level editing. When AI usage is limited, you can complete tasks with the C&M Team.";

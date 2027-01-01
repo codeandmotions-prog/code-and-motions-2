@@ -67,7 +67,7 @@ export const factLabels: Record<FactKey, string> = {
  * Pricing plans. Monthly prices set by the owner on 1 January 2027 (Starter $18, Pro $80, Team $180), provisional until payments open.
  * The cards themselves are drawn from src/data/pricing.ts; this list only feeds the launch checklist.
  */
-const LIMITS_TEXT = "more AI usage every 4 hours and every 10 days, with C&M Team tasks every 10 days: see the plan cards";
+const LIMITS_TEXT = "more AI usage every 6 hours and every 10 days, with C&M Team tasks every 10 days: see the plan cards";
 
 export const plans: {
   id: string;
@@ -76,7 +76,7 @@ export const plans: {
   includes: string | null;
   price: string | null;
 }[] = [
-  { id: "early", name: "Free plan", forWho: "Everyone", includes: "Limited AI usage every 4 hours and every 10 days, all six services, up to 3 minutes of raw footage converted into shorts with professional-level editing, web search, file creation and code, upload and analysis of PDFs, documents, spreadsheets and images, and tasks completed with the C&M Team when AI usage is limited", price: "$0" },
+  { id: "early", name: "Free plan", forWho: "Everyone", includes: "Limited AI usage every 6 hours and every 10 days, all six services, up to 3 minutes of raw footage converted into shorts with professional-level editing, web search, file creation and code, upload and analysis of PDFs, documents, spreadsheets and images, and tasks completed with the C&M Team when AI usage is limited", price: "$0" },
   { id: "starter", name: "Starter", forWho: "One business", includes: LIMITS_TEXT, price: "$18 a month (provisional)" },
   { id: "pro", name: "Pro", forWho: "Growing businesses and freelancers", includes: LIMITS_TEXT, price: "$80 a month (provisional)" },
   { id: "team", name: "Team", forWho: "Agencies and teams", includes: LIMITS_TEXT, price: "$180 a month (provisional)" },

@@ -23,26 +23,31 @@ export function PlanButton({ className, children }: { className?: string; childr
 /** One line of the Free plan checklist. `lead` is the bold start of the line. */
 function Row({ lead, text }: { lead?: string; text: string }) {
   return (
-    <li className="flex gap-2.5">
-      <Check size={16} strokeWidth={2.6} aria-hidden="true" className="mt-[3px] shrink-0 text-aw-cyan" />
-      <p className="min-w-0 text-[14.5px] leading-snug text-white">
+    <li className="flex gap-3.5">
+      <span aria-hidden="true" className="mt-[2px] flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-aw-cyan/15 text-aw-cyan">
+        <Check size={13} strokeWidth={2.8} />
+      </span>
+      <p className="min-w-0 text-[15.5px] leading-[1.45] text-white">
         <span className="sr-only">Included: </span>
         {lead && <span className="font-semibold">{lead} </span>}
-        <span className={lead ? "text-white/85" : undefined}>{text}</span>
+        <span className={lead ? "text-white/85" : "text-white/95"}>{text}</span>
       </p>
     </li>
   );
 }
 
-/** The Free plan card: its name, price and checklist (src/data/earlyAccessPlan.ts). Sized to sit inside one screen on a laptop. */
+/**
+ * The Free plan card: its name, price and checklist (src/data/earlyAccessPlan.ts). Two clean columns: the plan and one big "Try C&M" button on
+ * the left, what is included on the right. The WhatsApp link is a quiet second choice under the button. Sized to sit inside one screen on a laptop.
+ */
 export function PlanCard({ headingId, onClose }: { headingId: string; onClose?: () => void }) {
   return (
     <div className="rounded-[28px] bg-[linear-gradient(135deg,#da55fc,#493df5_45%,#00cefd)] p-px shadow-[0_40px_90px_-30px_rgba(73,61,245,0.65)]">
       <div
-        className="relative overflow-hidden rounded-[27px] p-6 text-white sm:p-8"
+        className="relative overflow-hidden rounded-[27px] text-white"
         style={{
           background:
-            "radial-gradient(60% 75% at 0% 0%, rgba(218,85,252,0.30), transparent 62%), radial-gradient(55% 70% at 100% 100%, rgba(0,206,253,0.22), transparent 62%), linear-gradient(160deg,#151b3f,#0a0e1a)",
+            "radial-gradient(60% 75% at 0% 0%, rgba(218,85,252,0.26), transparent 62%), radial-gradient(55% 70% at 100% 100%, rgba(0,206,253,0.18), transparent 62%), linear-gradient(160deg,#141a3b,#0a0e1a)",
         }}
       >
         {onClose && (
@@ -50,52 +55,52 @@ export function PlanCard({ headingId, onClose }: { headingId: string; onClose?: 
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <X size={18} aria-hidden="true" />
           </button>
         )}
 
-        <div className="grid gap-6 md:grid-cols-[0.82fr_1.3fr] md:gap-8">
-          <div className="flex flex-col">
-            <h2 id={headingId} className="font-display text-[clamp(1.75rem,3vw,2.35rem)] font-semibold leading-[1.05] tracking-[-0.02em]">
+        <div className="grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.25fr)]">
+          <div className="flex flex-col p-7 sm:p-10">
+            <h2 id={headingId} className="font-display text-[clamp(2rem,3.4vw,2.75rem)] font-semibold leading-none tracking-[-0.025em]">
               {freePlan.name}
             </h2>
-            <p className="mt-2 text-[16px] leading-snug text-white/80">{freePlan.tagline}</p>
-            <p className="mt-5 font-display text-[38px] font-bold leading-none tracking-[-0.03em] sm:text-[42px]">
+            <p className="mt-2.5 text-[17px] leading-snug text-white/70">{freePlan.tagline}</p>
+            <p className="mt-8 font-display text-[clamp(3rem,5vw,4rem)] font-bold leading-none tracking-[-0.04em]">
               <span className="bg-linear-to-r from-white via-[#e6c7ff] to-aw-cyan bg-clip-text text-transparent">{freePlan.price}</span>
             </p>
-            <p className="mt-2 text-[13.5px] leading-snug text-white/65">{freePlan.caption}</p>
-            <p className="mt-4 text-[13px] leading-snug text-white/55">{planNote}</p>
+            <p className="mt-2.5 text-[15px] leading-snug text-white/60">{freePlan.caption}</p>
 
-            <div className="mt-6 flex flex-col gap-2.5 md:mt-auto md:pt-6">
+            <div className="mt-9 md:mt-auto md:pt-10">
               <Link
                 href="/ai-workspace/signup"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-display text-[15px] font-semibold text-(--color-ink) transition-colors hover:bg-[#efe9ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="group flex w-full items-center justify-center gap-2.5 rounded-full bg-white px-8 py-4 font-display text-[18px] font-semibold text-(--color-ink) shadow-[0_18px_40px_-18px_rgba(255,255,255,0.55)] transition-colors hover:bg-[#efe9ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 {freePlan.tagline}
-                <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRight size={19} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <a
                 href={whatsappHref("Hi, I have a question about the Free plan of the Code & Motions AI Workspace.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-aw-green px-6 py-3 font-display text-[14.5px] font-semibold text-white transition-colors hover:bg-[#096a35] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-aw-green-bright"
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 text-[14px] font-medium text-white/65 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
-                <WhatsAppIcon className="h-4.5 w-4.5" />
+                <WhatsAppIcon className="h-4 w-4" />
                 Ask a human on WhatsApp
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
+              <p className="mt-5 text-center text-[12.5px] leading-snug text-white/45">{planNote}</p>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur-sm sm:p-6">
-            <ul className="space-y-3.5">
+          <div className="flex flex-col border-t border-white/10 p-7 sm:p-10 md:border-l md:border-t-0">
+            <ul className="space-y-5">
               {freeFeatures.map((f) => (
                 <Row key={f.text} {...f} />
               ))}
             </ul>
-            <p className="mt-4 text-[12.5px] leading-snug text-white/55">{usageFootnote}</p>
+            <p className="mt-7 border-t border-white/10 pt-5 text-[12.5px] leading-snug text-white/50 md:mt-auto">{usageFootnote}</p>
           </div>
         </div>
       </div>

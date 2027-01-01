@@ -3,13 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Plus, UserRound } from "lucide-react";
-import { billedAmount, bestDiscount, cycles, defaultCycle, discountPercent, monthlyPrice, pricingPlans, sixServices, usageFootnote, type Cycle, type PricingPlan } from "@/data/pricing";
+import { billedAmount, bestDiscount, cycles, defaultCycle, discountPercent, money, monthlyPrice, pricingPlans, sixServices, usageFootnote, type Cycle, type PricingPlan } from "@/data/pricing";
 import { freeFeatures, freePlan } from "@/data/earlyAccessPlan";
 import { PlanButton } from "./EarlyAccessPlan";
 
 const gradient = "linear-gradient(135deg,#da55fc,#493df5 45%,#00cefd)";
 const darkFill = "radial-gradient(60% 40% at 0% 0%, rgba(218,85,252,0.30), transparent 62%), radial-gradient(55% 40% at 100% 100%, rgba(0,206,253,0.20), transparent 62%), linear-gradient(160deg,#151b3f,#0a0e1a)";
-const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
   const dark = plan.id === "early";
@@ -99,15 +98,15 @@ function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
             <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         ) : (
-          <a
-            href="#early-access"
+          <Link
+            href="/ai-workspace/signup"
             className={`group flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 font-display text-[14.5px] font-semibold transition-[filter,background-color] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-aw-indigo ${
               popular ? "bg-linear-to-r from-[#8731FA] via-[#493DF5] to-[#256FFD] text-white shadow-[0_14px_30px_-14px_rgba(73,61,245,0.7)] hover:brightness-110" : "bg-(--color-ink) text-white hover:bg-[#1c2238]"
             }`}
           >
-            Join the waitlist
+            {freePlan.tagline}
             <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
-          </a>
+          </Link>
         )}
       </div>
 

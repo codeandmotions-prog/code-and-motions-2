@@ -196,7 +196,7 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "How much does it cost?",
     a: (
       <>
-        Joining the waitlist is free and needs no credit card. <Confirm id="waitlistFree" /> The Free plan is set (limited AI usage every 4 hours and every 10 days):{" "}
+        Joining the waitlist is free and needs no credit card. <Confirm id="waitlistFree" /> The Free plan is set (limited AI usage every 6 hours and every 10 days):{" "}
         <PlanButton className={linkClass}>see the plan</PlanButton>
         . Paid plans are Starter at $18 a month, Pro at $80 and Team at $180. These prices are provisional until paid plans open, and nothing can be bought yet.
         Paid plans include human help on WhatsApp.
@@ -208,8 +208,8 @@ const faqs: { q: string; a: ReactNode }[] = [
     a: freePlanSummary,
   },
   {
-    q: "How do the 4-hour and 10-day resets work?",
-    a: "There are two separate resets. Your AI usage works in 4-hour sessions: a session starts with your first reply and resets 4 hours later, and there is also a limit for each rolling 10 days. Your C&M Team tasks (one shared number for video, website audit, ad creative, code, home page design and product research) reset every 10 days, and the Team plan has no 4-hour session limit. All of them are rolling: the clock starts with your first use after the last reset, so it is not a calendar day and not midnight. Your Usage page shows each meter and when it comes back.",
+    q: "How do the 6-hour and 10-day resets work?",
+    a: "There are two separate resets. Your AI usage works in 6-hour sessions: a session starts with your first reply and resets 6 hours later, and there is also a limit for each rolling 10 days. Your C&M Team tasks (one shared number for video, website audit, ad creative, code, home page design and product research) reset every 10 days, and the Team plan has no 6-hour session limit. All of them are rolling: the clock starts with your first use after the last reset, so it is not a calendar day and not midnight. Your Usage page shows each meter and when it comes back.",
   },
   {
     q: "What happens when I reach my AI usage limit?",
