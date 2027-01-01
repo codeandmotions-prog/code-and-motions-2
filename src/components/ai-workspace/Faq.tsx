@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { whatsappHref } from "@/data/aiWorkspace";
-import { earlyAccessSummary } from "@/data/earlyAccessPlan";
+import { freePlanSummary } from "@/data/earlyAccessPlan";
 import { PlanButton } from "./EarlyAccessPlan";
 import { Confirm, Open, SectionHead, WhatsAppIcon } from "./ui";
 
@@ -45,7 +45,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Is it cheaper than hiring freelancers on Fiverr or Upwork?",
-    a: "Paid plans start at $18 a month (Starter), then $52 (Pro) and $120 (Team), against often $500 or more when you hire a separate freelancer for each job. These prices are provisional until paid plans open, and nothing can be bought yet. The difference is how you pay: one monthly plan, and a free Early Access plan for early users, rather than a new quote and a new freelancer for every job. Joining the waitlist is free.",
+    a: "Paid plans start at $18 a month (Starter), then $52 (Pro) and $120 (Team), against often $500 or more when you hire a separate freelancer for each job. These prices are provisional until paid plans open, and nothing can be bought yet. The difference is how you pay: one monthly plan, and a Free plan at $0, rather than a new quote and a new freelancer for every job. Joining the waitlist is free.",
   },
   {
     q: "How is it different from Claude?",
@@ -196,7 +196,7 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "How much does it cost?",
     a: (
       <>
-        Joining the waitlist is free and needs no credit card. <Confirm id="waitlistFree" /> The Early Access plan is set (15 AI replies a day and one of each studio deliverable every 10 days):{" "}
+        Joining the waitlist is free and needs no credit card. <Confirm id="waitlistFree" /> The Free plan is set (limited AI usage every 4 hours and every 10 days):{" "}
         <PlanButton className={linkClass}>see the plan</PlanButton>
         . Paid plans are Starter at $18 a month, Pro at $52 and Team at $120. These prices are provisional until paid plans open, and nothing can be bought yet.
         Paid plans include human help on WhatsApp.
@@ -204,24 +204,24 @@ const faqs: { q: string; a: ReactNode }[] = [
     ),
   },
   {
-    q: "What does the Early Access plan include?",
-    a: `${earlyAccessSummary} It also includes a direct option to connect with a real human expert. It also includes 5 AI images a day and one revision on your edited video.`,
+    q: "What does the Free plan include?",
+    a: freePlanSummary,
   },
   {
-    q: "How do the daily and 10-day resets work?",
-    a: "There are two separate resets. Your 15 AI text replies reset every 24 hours. Your studio deliverables (video, website audit, ad creative, code, home page design and product research) reset every 10 days. Both are rolling: the clock starts with your first use after the last reset, so it is not a calendar day and not midnight. Your Usage page shows each meter and when it comes back.",
+    q: "How do the 4-hour and 10-day resets work?",
+    a: "There are two separate resets. Your AI usage works in 4-hour sessions: a session starts with your first reply and resets 4 hours later, and there is also a limit for each rolling 10 days. Your studio deliverables (video, website audit, ad creative, code, home page design and product research) reset every 10 days. All of them are rolling: the clock starts with your first use after the last reset, so it is not a calendar day and not midnight. Your Usage page shows each meter and when it comes back.",
   },
   {
-    q: "What happens when I use all 15 AI replies?",
-    a: "The workspace tells you plainly that today\u2019s replies are used and when they come back, and your unsent request stays in the box. If you need help sooner, you can message a real human expert on WhatsApp.",
+    q: "What happens when I reach my AI usage limit?",
+    a: "The workspace tells you plainly that your AI usage is used up and when it comes back, and your unsent request stays in the box. If you need help sooner, you can complete the task with the C&M Team, or message a real human expert on WhatsApp.",
   },
   {
     q: "How does the 2-hour human video delivery work?",
-    a: "Raw video to short-form is done by real human experts, not by AI. You upload up to 3 minutes of raw footage and our team edits it into a short-form video for Shorts or Reels and delivers it within 2 hours. The workspace shows a status on the task, for example \u201CIn progress: delivered within 2 hours by our team\u201D. You get one video every 10 days on the Early Access plan, and you can ask for one revision of it if you want a change.",
+    a: "Raw video to short-form is done by real human experts, not by AI. You upload up to 3 minutes of raw footage and our team edits it into a short-form video for Shorts or Reels and delivers it within 2 hours. The workspace shows a status on the task, for example \u201CIn progress: delivered within 2 hours by our team\u201D. You get one video every 10 days on the Free plan, and you can ask for one revision of it if you want a change.",
   },
   {
-    q: "Is the Early Access website audit a full audit?",
-    a: "No. It is one audit every 10 days that shows 3 real errors or improvements found on your page. It is analysis only: the Early Access plan does not include the fixes. The audit works from the page content you give it.",
+    q: "Is the Free plan website audit a full audit?",
+    a: "No. It is one audit every 10 days that shows 3 real errors or improvements found on your page. It is analysis only: the Free plan does not include the fixes. The audit works from the page content you give it.",
   },
   {
     q: "Is there a free trial?",

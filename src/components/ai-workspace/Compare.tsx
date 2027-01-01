@@ -36,7 +36,7 @@ const rows: { label: string; claude: ReactNode; ours: ReactNode }[] = [
   {
     label: "Price",
     claude: "Set by Anthropic\u2019s plans",
-    ours: "From $18 a month at launch (provisional). Early Access is free.",
+    ours: "From $18 a month at launch (provisional). The Free plan is $0.",
   },
 ];
 

@@ -18,7 +18,7 @@ export const aiWorkspace = {
   path: "/ai-workspace",
   url: "https://codeandmotions.com/ai-workspace",
   /** Date the page copy was last changed. Update when the copy changes. */
-  lastUpdated: { iso: "2026-12-24", display: "24 December 2026" },
+  lastUpdated: { iso: "2027-01-01", display: "1 January 2027" },
   /** Date Claude's public plan and feature pages were last checked for the comparison table. */
   comparisonCheckedOn: "23 December 2026",
   /** Date the Fiverr and Upwork comparison and its price guides were last checked. */
@@ -76,7 +76,7 @@ export const plans: {
   includes: string | null;
   price: string | null;
 }[] = [
-  { id: "early", name: "Early Access plan", forWho: "Founding users", includes: "15 AI text replies every 24 hours, plus a human-edited video (with one revision), website audit, ad creative, code, home page design and product research every 10 days, and 5 AI images a day", price: "Free to join" },
+  { id: "early", name: "Free plan", forWho: "Everyone", includes: "Limited AI usage every 4 hours and every 10 days, all six services, up to 3 minutes of raw footage converted into shorts with professional-level editing, web search, file creation and code, upload and analysis of PDFs, documents, spreadsheets and images, and tasks completed with the C&M Team when AI usage is limited", price: "$0" },
   { id: "starter", name: "Starter", forWho: "One business", includes: LIMITS_TEXT, price: "$18 a month (provisional)" },
   { id: "pro", name: "Pro", forWho: "Growing businesses and freelancers", includes: LIMITS_TEXT, price: "$52 a month (provisional)" },
   { id: "team", name: "Team", forWho: "Agencies and teams", includes: LIMITS_TEXT, price: "$120 a month (provisional)" },

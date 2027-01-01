@@ -13,7 +13,7 @@ const factors: Row[] = [
     label: "Cost",
     theirs:
       "Often $500\u2013$3,000+ in total when you hire a separate freelancer for video, SEO, Shopify and coding. Prices vary widely by freelancer and scope.",
-    ours: "Monthly plans from $18 (provisional until launch), plus a free Early Access plan. One plan instead of a new quote for every job.",
+    ours: "Monthly plans from $18 (provisional until launch), plus a Free plan at $0. One plan instead of a new quote for every job.",
   },
   {
     label: "Speed",

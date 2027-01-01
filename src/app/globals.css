@@ -135,5 +135,5 @@ body {
   .aw-pop, .aw-rise { animation: none; }
 }
 
-/* The Early Access plan dialog: no page scrolling behind it. */
+/* The Free plan dialog: no page scrolling behind it. */
 body:has(dialog[open]) { overflow: hidden; }

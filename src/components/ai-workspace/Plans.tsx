@@ -9,7 +9,7 @@ const link = "font-semibold text-aw-indigo underline decoration-aw-indigo/30 und
 /**
  * The Pricing section, laid out like the reference page the owner chose: a short line, the billing toggle, four plan cards side by side
  * (badges, struck-through price, button, allowances, turnaround, checklist), then "Not sure which plan fits?" and "Need more?".
- * Early Access is the only final plan. The other three use PLACEHOLDER prices from src/data/pricing.ts and say so under the cards.
+ * The Free plan is the only final plan. The other three use PLACEHOLDER prices from src/data/pricing.ts and say so under the cards.
  */
 export default function Plans() {
   return (
@@ -30,7 +30,7 @@ export default function Plans() {
               Start free. Grow when you are ready.
             </h2>
             <p className="mt-2.5 text-[16px] leading-[1.6] text-aw-ink-soft">
-              Early Access is free while we open the workspace, with{" "}
+              The Free plan costs $0 while we open the workspace, with{" "}
               <span className="bg-linear-to-r from-[#CF4BF7] via-aw-violet to-aw-blue bg-clip-text font-semibold text-transparent">a real human on WhatsApp</span>{" "}
               whenever the AI is not enough.
             </p>
@@ -71,7 +71,7 @@ export default function Plans() {
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
             <p className="max-w-2xl text-center text-[13.5px] leading-relaxed text-aw-muted" data-testid="pricing-note">
-              Early Access is free to join and needs no credit card. The prices for Starter, Pro and Team are provisional and can change: paid plans open at launch, and nothing can be bought yet.
+              The Free plan costs $0 and needs no credit card. The prices for Starter, Pro and Team are provisional and can change: paid plans open at launch, and nothing can be bought yet.
             </p>
           </div>
         </div>

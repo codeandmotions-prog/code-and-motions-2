@@ -2,15 +2,15 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Clock, Hourglass, Sparkles, UserRound, X } from "lucide-react";
+import { ArrowRight, Check, X } from "lucide-react";
 import { whatsappHref } from "@/data/aiWorkspace";
-import { planDaily, planIncluded, planTenDay } from "@/data/earlyAccessPlan";
+import { freeFeatures, freePlan, planNote } from "@/data/earlyAccessPlan";
 import { WhatsAppIcon } from "./ui";
 
 /** Any button on the page can open the plan: it fires this event and the one dialog below listens. */
 const OPEN_PLAN_EVENT = "aw-open-plan";
 
-/** A button that opens the Early Access plan card. Used by the plans grid, the sign-up section and the FAQ. */
+/** A button that opens the Free plan card. Used by the plans grid, the sign-up section and the FAQ. */
 export function PlanButton({ className, children }: { className?: string; children: ReactNode }) {
   return (
     <button type="button" className={className} aria-haspopup="dialog" onClick={() => window.dispatchEvent(new Event(OPEN_PLAN_EVENT))}>
@@ -19,36 +19,21 @@ export function PlanButton({ className, children }: { className?: string; childr
   );
 }
 
-function SoonTag() {
-  return (
-    <span className="ml-2 inline-flex items-center rounded-full border border-white/25 px-2 py-px align-middle font-label text-[10px] font-medium uppercase tracking-[0.1em] text-aw-cyan">
-      Opens soon
-    </span>
-  );
-}
-
-function Row({ title, blurb, soon, human }: { title: string; blurb: string; soon?: boolean; human?: boolean }) {
+/** One line of the Free plan checklist. `lead` is the bold start of the line. */
+function Row({ lead, text }: { lead?: string; text: string }) {
   return (
     <li className="flex gap-2.5">
       <Check size={16} strokeWidth={2.6} aria-hidden="true" className="mt-[3px] shrink-0 text-aw-cyan" />
-      <div className="min-w-0">
-        <p className="text-[14.5px] font-semibold leading-snug text-white">
-          {title}
-          {human && (
-            <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-aw-green-bright/15 px-2 py-px align-middle font-label text-[10px] font-medium uppercase tracking-[0.08em] text-aw-green-bright">
-              <UserRound size={10} aria-hidden="true" />
-              Real humans
-            </span>
-          )}
-          {soon && <SoonTag />}
-        </p>
-        <p className="text-[12.5px] leading-snug text-white/60">{blurb}</p>
-      </div>
+      <p className="min-w-0 text-[14.5px] leading-snug text-white">
+        <span className="sr-only">Included: </span>
+        {lead && <span className="font-semibold">{lead} </span>}
+        <span className={lead ? "text-white/85" : undefined}>{text}</span>
+      </p>
     </li>
   );
 }
 
-/** The premium Early Access plan card. Sized to sit inside one screen on a laptop. */
+/** The Free plan card: its name, price and checklist (src/data/earlyAccessPlan.ts). Sized to sit inside one screen on a laptop. */
 export function PlanCard({ headingId, onClose }: { headingId: string; onClose?: () => void }) {
   return (
     <div className="rounded-[28px] bg-[linear-gradient(135deg,#da55fc,#493df5_45%,#00cefd)] p-px shadow-[0_40px_90px_-30px_rgba(73,61,245,0.65)]">
@@ -72,37 +57,26 @@ export function PlanCard({ headingId, onClose }: { headingId: string; onClose?: 
 
         <div className="grid gap-6 md:grid-cols-[0.82fr_1.3fr] md:gap-8">
           <div className="flex flex-col">
-            <p className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-label text-[11px] font-medium uppercase tracking-[0.12em] text-aw-cyan">
-              <Sparkles size={12} aria-hidden="true" />
-              Founding users
-            </p>
-            <h2 id={headingId} className="mt-4 font-display text-[clamp(1.75rem,3vw,2.35rem)] font-semibold leading-[1.05] tracking-[-0.02em]">
-              Early Access plan
+            <h2 id={headingId} className="font-display text-[clamp(1.75rem,3vw,2.35rem)] font-semibold leading-[1.05] tracking-[-0.02em]">
+              {freePlan.name}
             </h2>
-            <p className="mt-4 font-display text-[38px] font-bold leading-none tracking-[-0.03em] sm:text-[42px]">
-              <span className="bg-linear-to-r from-white via-[#e6c7ff] to-aw-cyan bg-clip-text text-transparent">Free to join</span>
+            <p className="mt-2 text-[16px] leading-snug text-white/80">{freePlan.tagline}</p>
+            <p className="mt-5 font-display text-[38px] font-bold leading-none tracking-[-0.03em] sm:text-[42px]">
+              <span className="bg-linear-to-r from-white via-[#e6c7ff] to-aw-cyan bg-clip-text text-transparent">{freePlan.price}</span>
             </p>
-            <p className="mt-2 text-[13.5px] leading-snug text-white/65">No credit card needed. Paid plans from $18 a month open at launch.</p>
-
-            <ul className="mt-4 space-y-2">
-              {planIncluded.map((t) => (
-                <li key={t} className="flex items-center gap-2 text-[13.5px] text-white/85">
-                  <UserRound size={14} aria-hidden="true" className="shrink-0 text-aw-green-bright" />
-                  {t}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-2 text-[13.5px] leading-snug text-white/65">{freePlan.caption}</p>
+            <p className="mt-4 text-[13px] leading-snug text-white/55">{planNote}</p>
 
             <div className="mt-6 flex flex-col gap-2.5 md:mt-auto md:pt-6">
               <Link
                 href="/ai-workspace/signup"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-display text-[15px] font-semibold text-(--color-ink) transition-colors hover:bg-[#efe9ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
-                Join Early Access
+                {freePlan.tagline}
                 <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <a
-                href={whatsappHref("Hi, I have a question about the Early Access plan of the Code & Motions AI Workspace.")}
+                href={whatsappHref("Hi, I have a question about the Free plan of the Code & Motions AI Workspace.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-aw-green px-6 py-3 font-display text-[14.5px] font-semibold text-white transition-colors hover:bg-[#096a35] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-aw-green-bright"
@@ -115,26 +89,9 @@ export function PlanCard({ headingId, onClose }: { headingId: string; onClose?: 
           </div>
 
           <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur-sm sm:p-6">
-            <h3 className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-[-0.005em]">
-              <Clock size={15} aria-hidden="true" className="text-aw-cyan" />
-              Every 24 hours
-            </h3>
-            <ul className="mt-3 space-y-3">
-              {planDaily.map((d) => (
-                <Row key={d.id} {...d} />
-              ))}
-            </ul>
-
-            <div className="my-4 h-px bg-white/10" />
-
-            <h3 className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-[-0.005em]">
-              <Hourglass size={15} aria-hidden="true" className="text-aw-cyan" />
-              Every 10 days
-              <span className="font-sans text-[12px] font-normal text-white/55">rolling reset</span>
-            </h3>
-            <ul className="mt-3 space-y-3">
-              {planTenDay.map((d) => (
-                <Row key={d.id} {...d} />
+            <ul className="space-y-3.5">
+              {freeFeatures.map((f) => (
+                <Row key={f.text} {...f} />
               ))}
             </ul>
           </div>

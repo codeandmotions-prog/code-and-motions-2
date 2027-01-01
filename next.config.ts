@@ -42,7 +42,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        // There is no separate pricing page: the Early Access plan lives on the AI Workspace page.
+        // There is no separate pricing page: the Free plan lives on the AI Workspace page.
         // Temporary (307) so a real pricing page can come back later. #plan opens the plan card.
         source: "/pricing",
         destination: "/ai-workspace#plan",

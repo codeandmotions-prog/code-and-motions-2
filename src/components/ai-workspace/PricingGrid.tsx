@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Clock, Plus, UserRound, X } from "lucide-react";
 import { billedAmount, bestDiscount, cycles, defaultCycle, discountPercent, featureRows, monthlyPrice, pricingPlans, type Cycle, type PricingPlan } from "@/data/pricing";
+import { freeFeatures, freePlan } from "@/data/earlyAccessPlan";
 import { PlanButton } from "./EarlyAccessPlan";
 
 const gradient = "linear-gradient(135deg,#da55fc,#493df5 45%,#00cefd)";
@@ -14,6 +15,8 @@ const shortUnit = (unit: string) => unit.replace("every ", "");
 
 function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
   const dark = plan.id === "early";
+  /** The Free plan card shows its own checklist (src/data/earlyAccessPlan.ts) instead of the numbers the paid cards compare. */
+  const isFree = dark;
   const popular = plan.id === "pro";
   const price = monthlyPrice(plan, cycle);
   const was = plan.perMonth?.monthly ?? null;
@@ -21,7 +24,7 @@ function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
   const billed = billedAmount(plan, cycle);
   const how = cycles.find((c) => c.id === cycle)?.billed ?? "monthly";
   const heading = `price-${plan.id}`;
-  const badge = dark ? "Founding users" : plan.badge;
+  const badge = isFree ? undefined : plan.badge;
   const [daily, studios] = plan.groups;
 
   const muted = dark ? "text-white/65" : "text-aw-muted";
@@ -60,7 +63,7 @@ function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
       <div className="px-4 pt-3">
         {price === null ? (
           <p className="font-display text-[38px] font-bold leading-none tracking-[-0.035em]">
-            <span className="bg-linear-to-r from-white via-[#e6c7ff] to-aw-cyan bg-clip-text text-transparent">Free</span>
+            <span className="bg-linear-to-r from-white via-[#e6c7ff] to-aw-cyan bg-clip-text text-transparent">{freePlan.price}</span>
           </p>
         ) : (
           <p className="flex items-baseline gap-1.5 font-display">
@@ -78,7 +81,7 @@ function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
         )}
         <p className={`mt-1.5 text-[12.5px] leading-snug ${muted}`}>
           {price === null ? (
-            "No credit card needed. Opens soon."
+            freePlan.caption
           ) : (
             <>
               Billed {billed !== null ? money(billed) : ""} {how}.
@@ -95,7 +98,7 @@ function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
             href="/ai-workspace/signup"
             className="group flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-4 py-2.5 font-display text-[14.5px] font-semibold text-(--color-ink) transition-colors hover:bg-[#efe9ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
-            Join Early Access
+            {freePlan.tagline}
             <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         ) : (
@@ -113,7 +116,17 @@ function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
 
       {/* 4. What you get: the numbers that change from plan to plan */}
       <div className={`mx-4 mt-3.5 space-y-1.5 border-t pt-3 ${line}`}>
-        {[daily, studios].map((g) => (
+        {isFree ? (
+          <p className="flex items-start gap-2 text-[13.5px] leading-snug text-white">
+            <span aria-hidden="true" className="mt-px flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full bg-white text-(--color-ink)">
+              <Plus size={11} strokeWidth={3.2} />
+            </span>
+            <span>
+              <span className="font-semibold">{freeFeatures[0].lead}</span> <span className={muted}>{freeFeatures[0].text}</span>
+            </span>
+          </p>
+        ) : (
+          [daily, studios].map((g) => (
           <p key={g.title} className={`flex items-start gap-2 text-[13.5px] leading-snug ${dark ? "text-white" : "text-(--color-ink)"}`}>
             <span aria-hidden="true" className={`mt-px flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full ${dark ? "bg-white text-(--color-ink)" : "bg-(--color-ink) text-white"}`}>
               <Plus size={11} strokeWidth={3.2} />
@@ -128,11 +141,26 @@ function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
               )}
             </span>
           </p>
-        ))}
+        ))
+        )}
       </div>
 
-      {/* 5. Turnaround and the checklist */}
+      {/* 5. Turnaround and the checklist (the Free plan shows its own checklist instead) */}
       <div className={`mx-4 mb-3.5 mt-3 border-t pt-3 ${line}`}>
+        {isFree ? (
+          <ul className="space-y-[7px]">
+            {freeFeatures.slice(1).map((f) => (
+              <li key={f.text} className="flex items-start gap-2 text-[13px] leading-snug text-white">
+                <span aria-hidden="true" className="mt-px flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full bg-aw-cyan text-(--color-ink)">
+                  <Check size={10} strokeWidth={3.4} />
+                </span>
+                <span className="sr-only">Included: </span>
+                {f.text}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <>
         <p className={`flex items-center gap-2 text-[13px] font-semibold ${dark ? "text-white" : "text-(--color-ink)"}`}>
           <Clock size={14} aria-hidden="true" />
           {plan.turnaround}
@@ -151,6 +179,8 @@ function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
             );
           })}
         </ul>
+          </>
+        )}
       </div>
     </li>
   );
@@ -175,7 +205,7 @@ function Studios() {
           </li>
         ))}
       </ul>
-      <PlanButton className="text-[13px] font-semibold text-aw-indigo underline decoration-aw-indigo/40 underline-offset-4 hover:decoration-aw-indigo">See every Early Access limit</PlanButton>
+      <PlanButton className="text-[13px] font-semibold text-aw-indigo underline decoration-aw-indigo/40 underline-offset-4 hover:decoration-aw-indigo">See everything in the Free plan</PlanButton>
     </div>
   );
 }

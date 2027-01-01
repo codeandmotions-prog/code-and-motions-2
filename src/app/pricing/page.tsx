@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
 /**
- * There is no pricing page: the Early Access plan lives on the AI Workspace page.
+ * There is no pricing page: the Free plan lives on the AI Workspace page.
  *
  * This file is kept on purpose, and only redirects. Website ZIPs are usually extracted over the existing files, and
  * extracting never deletes a file that a newer version removed. An old pricing page left behind would import things

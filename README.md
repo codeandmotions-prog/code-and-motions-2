@@ -2,6 +2,10 @@
 
 A from-scratch homepage for the Code & Motions digital agency, built with Next.js (App Router), TypeScript, Tailwind CSS v4 and Framer Motion.
 
+## Version 7.10 (the Free plan)
+
+The plan that was called "Early Access" is now the **Free plan** everywhere on the website: the plan card that opens from `/pricing` (which redirects to `/ai-workspace#plan`), the Free card in the four-card Pricing grid, the Pricing section text, the FAQ, the comparison tables and the sign-up section. The card reads **Free, Try C&M, $0, For everyone** and shows the six-line checklist (limited AI usage every 4 hours and every 10 days; up to 3 minutes of raw footage into shorts; web search, files and code; upload and analysis of PDFs, documents, spreadsheets and images; tasks with the C&M Team when AI usage is limited; all six services). The wording lives in one place, `src/data/earlyAccessPlan.ts` (the file keeps its old name so every import stays valid). The old "15 AI replies every 24 hours" and "5 AI images a day" lines are gone. "Early access" as the name of the launch stage (the waitlist buttons and badges) is unchanged, and so are the Starter, Pro and Team cards. No setting or database change.
+
 ## Version 7.9 (AI Workspace plan prices and copy)
 
 The four plan cards on `/ai-workspace` now show the prices set on 30 December 2026: Early Access free, Starter $18, Pro $52 and Team $120 a month (the page opens on monthly billing; quarterly about 15% off and yearly about 33% off are assumptions in `src/data/pricing.ts`: change them there). Early Access gains one video revision (Starter 2, Pro 3, Team 5), and "AI images a day" is no longer marked "Opens soon" (the dashboard draws pictures since its version 19). The FAQ, the comparison tables and `src/data/earlyAccessPlan.ts` were updated to match. Prices are still described as provisional: nothing can be bought until payments open. `src/data/pricing.ts` is a copy of the dashboard's `src/lib/pricing.ts`: keep the two in step.

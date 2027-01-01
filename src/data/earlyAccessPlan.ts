@@ -1,48 +1,35 @@
 /**
- * The Early Access plan: the one place with its numbers on the website.
- * (The dashboard keeps the same numbers in its own file, src/lib/plan.ts in the AI Workspace app. Keep the two in step.)
+ * The Free plan: the one place with its wording on the website.
+ * (The dashboard keeps its own plan numbers in src/lib/plan.ts in the AI Workspace app. Its Free plan is the plan called "Early Access" there.)
  *
- * Early Access is final. Paid plan prices ($18, $52 and $120 a month) are set in src/data/pricing.ts and stay provisional until payments open;
+ * The Free plan is final. Paid plan prices ($18, $52 and $120 a month) are set in src/data/pricing.ts and stay provisional until payments open;
  * nothing can be bought yet. The plan is shown inside the /ai-workspace page (a card that opens from the link
- * beside the breadcrumb and from the plans grid). There is no separate pricing page.
+ * beside the breadcrumb and from the plans grid; the old /pricing address redirects to it). There is no separate pricing page.
+ * The file keeps its old name so that every import stays valid.
  */
 
-type Item = {
-  id: string;
-  /** Short title and one-line text for the card. */
-  title: string;
-  blurb: string;
-  /** Switches on later (shown with an "Opens soon" tag). */
-  soon?: boolean;
-  /** Done by real people, not by AI. */
-  human?: boolean;
+/** The heading block of the Free plan card. */
+export const freePlan = {
+  name: "Free",
+  /** Shown under the name, and on the button. */
+  tagline: "Try C&M",
+  price: "$0",
+  caption: "For everyone",
 };
 
-/** Resets every 24 hours. */
-export const planDaily: Item[] = [
-  { id: "replies", title: "15 AI text replies", blurb: "Every 24 hours, from any service" },
-  { id: "images", title: "5 AI images a day", blurb: "Describe a picture and the AI draws it, from any service" },
+/** The checklist on the Free plan card, in order. `lead` is the bold start of a line. */
+export const freeFeatures: { lead?: string; text: string }[] = [
+  { lead: "Limited AI usage", text: "every 4 hours and every 10 days" },
+  { text: "Convert up to 3 minutes of raw footage into engaging shorts with professional-level editing" },
+  { text: "Search the web, create files, and write code" },
+  { text: "Upload and analyze PDFs, documents, spreadsheets, and images" },
+  { text: "Complete tasks with the C&M Team when AI usage is limited" },
+  { text: "Access all six services: Ads & Creative, SEO, Video & Animations, Coding, Website & Shopify, and Product Research" },
 ];
 
-/** Resets every 10 days. */
-export const planTenDay: Item[] = [
-  { id: "video", title: "Raw video to Shorts & Reels", blurb: "Up to 3 min of footage, edited by real humans within 2 hours, plus 1 revision", human: true },
-  { id: "audit", title: "Website audit", blurb: "3 real errors or improvements. Analysis only" },
-  { id: "ad", title: "Ad creative", blurb: "1 for Facebook, Instagram, LinkedIn or Google Ads" },
-  { id: "code", title: "Code generation", blurb: "1 to 2 pages for any website, app or software" },
-  { id: "homepage", title: "Home page design", blurb: "1 home page for any type of website" },
-  { id: "research", title: "Product research", blurb: "3 products researched" },
-];
+/** A line under the price on the plan card. Only things that are true of the plan today. */
+export const planNote = "No credit card needed. Paid plans from $18 a month open at launch.";
 
-/** Included with the plan on top of the limits. */
-export const planIncluded: string[] = ["A direct line to a real human expert", "A clear status on video tasks"];
-
-/** Shown with a cross on the plan card, so it is clear what the plan does not do. Only things that are true of the plan today. */
-export const planNotIncluded: string[] = ["Fixes for the audit findings (Early Access is analysis only)", "Higher limits (paid plans from $18 a month, open at launch)"];
-
-/** The line above the checklist on the plan card. */
-export const planTurnaround = "Video edits back within 2 hours, with 1 revision";
-
-/** The same facts as one sentence, used in the FAQ. Keep in step with the lists above. */
-export const earlyAccessSummary =
-  "15 AI text replies and 5 AI images every 24 hours and, every 10 days, one website audit showing 3 real errors or improvements, one ad creative, 1 to 2 pages of code, one home page design, 3 products researched and one raw video edited into a short-form video by real human experts within 2 hours, with one revision if you want a change.";
+/** The same facts as one sentence, used in the FAQ and in the sign-up section. Keep in step with the list above. */
+export const freePlanSummary =
+  "Limited AI usage every 4 hours and every 10 days. It covers all six services (Ads & Creative, SEO, Video & Animations, Coding, Website & Shopify, and Product Research), lets you search the web, create files, write code, and upload PDFs, documents, spreadsheets and images for the AI to analyze, and includes up to 3 minutes of raw footage converted into engaging shorts with professional-level editing. When AI usage is limited, you can complete tasks with the C&M Team.";

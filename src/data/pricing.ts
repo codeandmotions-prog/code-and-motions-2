@@ -3,7 +3,7 @@
  * The dashboard draws the same four cards on its Plans page, from its own copy of this list (src/lib/pricing.ts in the AI Workspace app).
  * Keep the two in step.
  *
- *  - Early Access is the only FINAL plan: free, with the limits in src/data/earlyAccessPlan.ts.
+ *  - The Free plan is the only FINAL plan: $0, with its wording in src/data/earlyAccessPlan.ts (the card shows that wording, not the groups below).
  *  - Starter, Pro and Team have the prices the owner set on 30 December 2026: $18, $52 and $120 a month. The quarterly and yearly
  *    prices are about 15% and 33% below paying monthly (whole dollars). No payment exists yet, so nobody can buy them, and the page
  *    says, under the cards, that paid prices are provisional and open at launch. Change the numbers here and nothing else needs to change.
@@ -51,11 +51,11 @@ const tenDay = (): PricingPlan["groups"][number]["items"] => [
 export const pricingPlans: PricingPlan[] = [
   {
     id: "early",
-    name: "Early Access",
-    tagline: "For founding users of the AI Workspace",
+    name: "Free",
+    tagline: "Try C&M",
     perMonth: null,
     groups: [
-      { title: "15 AI text replies", unit: "/ every 24 hours", items: [{ text: "5 AI images a day" }] },
+      { title: "Limited AI usage", unit: "/ every 4 hours and every 10 days", items: [] },
       { title: "1 of each studio deliverable", unit: "/ every 10 days", items: tenDay() },
     ],
     turnaround: "Video edits back within 2 hours, with 1 revision",

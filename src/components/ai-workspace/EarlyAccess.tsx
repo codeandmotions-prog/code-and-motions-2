@@ -128,9 +128,9 @@ export default function EarlyAccess() {
                 </a>
               </div>
               <div className="mt-8 rounded-3xl border border-aw-indigo/20 bg-white/80 p-5" data-testid="plan-summary">
-                <p className="font-label text-[12px] font-medium uppercase tracking-[0.12em] text-aw-indigo">The Early Access plan</p>
+                <p className="font-label text-[12px] font-medium uppercase tracking-[0.12em] text-aw-indigo">The Free plan</p>
                 <p className="mt-2 text-[15.5px] leading-relaxed text-aw-ink-soft">
-                  15 AI text replies every 24 hours, plus a human-edited video, website audit, ad creative, code, home page design and product research every 10 days.
+                  Limited AI usage every 4 hours and every 10 days, across all six services, with up to 3 minutes of raw footage converted into engaging shorts with professional-level editing.
                 </p>
                 <PlanButton className="mt-3 inline-flex items-center gap-1.5 text-[15px] font-semibold text-aw-indigo underline decoration-aw-indigo/30 underline-offset-4 hover:decoration-aw-indigo">
                   See the full plan

@@ -65,7 +65,8 @@ Decisions and checks with no marker (`launchChecks`):
 - Top menu (desktop and phone) with a "New" tag; homepage hero chip and a feature section under the AI services; footer band and the AI Services column; AI Services page banner
 - To hide the links everywhere at once, set `showAiWorkspaceLinks` to `false` in `src/data/aiWorkspace.ts`
 
-## Early Access plan (website v7.1)
+## Free plan (was the Early Access plan; renamed in website v7.10)
+- v7.10: the plan is called **Free** on the website. Card text: Free, Try C&M, $0, For everyone, plus six checklist lines, all in `src/data/earlyAccessPlan.ts`. The notes below describe the earlier versions.
 - There is no separate pricing page. The Early Access plan is a card inside `/ai-workspace`: it opens from the "View the plan" button in the plans grid, from the sign-up section and from the FAQ (`src/components/ai-workspace/EarlyAccessPlan.tsx`). The address `/pricing` redirects (307) to `/ai-workspace#plan`, which opens the card. `src/app/pricing/page.tsx` is kept as a tiny redirect on purpose: a ZIP extracted over old files never deletes the old pricing page, and that stale page would break the build.
 - Plan numbers live in `src/data/earlyAccessPlan.ts`; keep them in step with the dashboard (`src/lib/plan.ts` in the AI Workspace app).
 - (Superseded in v7.9: the owner set real prices, see the pricing section below.)
