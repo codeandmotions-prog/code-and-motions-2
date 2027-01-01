@@ -501,7 +501,7 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     subServicesHeading: "Shopify Development Services We Offer",
     subServicesSubheading:
-      "Six focused services, each with its own page. Choose the one that matches your store, or tell us what you need and we will point you to the right one.",
+      "Focused services, each with its own page. Choose the one that matches your store, or tell us what you need and we will point you to the right one.",
     extraGroups: [
       {
         id: "hire-shopify-developers",

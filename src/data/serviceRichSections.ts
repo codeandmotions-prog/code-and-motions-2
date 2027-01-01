@@ -117,7 +117,7 @@ export const softwareDevelopmentRichSections: ServiceRichSections = {
     serviceCards: true,
     heading: "Custom Software Development Services We Offer",
     intro:
-      "Six areas of work, from building a first product to connecting and automating the systems you already run.",
+      "Areas of work, from building a first product to connecting and automating the systems you already run.",
     items: [
       {
         title: "Custom Software Development",

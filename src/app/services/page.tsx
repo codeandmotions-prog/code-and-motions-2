@@ -99,7 +99,7 @@ export default function ServicesPage() {
                 What We Offer
               </span>
               <h2 className="mt-4 text-[28px] font-extrabold tracking-[-0.01em] text-(--color-ink) sm:text-[34px]">
-                Six Services, One Team
+                Our Services, One Team
               </h2>
               <p className="mt-3 text-[15.5px] leading-relaxed text-(--color-ink-soft)">
                 From first line of code to final launch, explore the digital

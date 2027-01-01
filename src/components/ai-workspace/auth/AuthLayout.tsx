@@ -100,13 +100,13 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
               on WhatsApp
             </h1>
             <p className="mt-5 text-[17px] leading-[1.7] text-white/75">
-              Six services in one private workspace: AI studios for SEO, content and ad images, and our team for coding, Shopify,
+              Every service in one private workspace: AI studios for SEO, content and ad images, and our team for coding, Shopify,
               product research and video. When the AI isn&rsquo;t helping, a real person from Code&nbsp;&amp;&nbsp;Motions joins
               you on WhatsApp.
             </p>
 
             {/* Phones and tablets: all six services as compact tags */}
-            <ul aria-label="The six services" className="mt-7 flex flex-wrap gap-2 lg:hidden">
+            <ul aria-label="The services" className="mt-7 flex flex-wrap gap-2 lg:hidden">
               {services.map(({ id, name, Icon, gradient }) => (
                 <li key={id} className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] py-1.5 pl-1.5 pr-3.5 text-[13.5px] font-medium text-white/90">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white" style={{ background: gradient }}>
@@ -118,7 +118,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
             </ul>
 
             {/* Desktop: all six services with one line each */}
-            <ul aria-label="The six services" className="mt-8 hidden grid-cols-1 gap-x-6 gap-y-4 lg:grid">
+            <ul aria-label="The services" className="mt-8 hidden grid-cols-1 gap-x-6 gap-y-4 lg:grid">
               {services.map(({ id, name, text, who, Icon, gradient }) => (
                 <li key={id} className="flex items-start gap-4">
                   <span

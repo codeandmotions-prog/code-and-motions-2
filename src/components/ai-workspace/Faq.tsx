@@ -17,7 +17,7 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "Which services does the AI Workspace cover?",
     a: (
       <>
-        Six service areas: coding and software development; website and Shopify store building; winning product
+        The service areas are: coding and software development; website and Shopify store building; winning product
         research; a complete SEO suite (technical, on-page, off-page and local); video and animation; and digital
         marketing and visuals. At early access, AI studios handle content, SEO audits and ad creative. Our team does the
         rest on request, and a real person is on WhatsApp throughout.

@@ -24,7 +24,7 @@ export const freeFeatures: { lead?: string; text: string }[] = [
   { text: "Search the web, create files, and write code" },
   { text: "Upload and analyze PDFs, documents, spreadsheets, and images" },
   { text: "Complete tasks with the C&M Team when AI usage is limited" },
-  { text: "Access all six AI services: Ads & Creative, SEO, Video & Animations, Coding, Website & Shopify, and Product Research" },
+  { text: "Access all AI services: Ads & Creative, SEO, Video & Animations, Coding, Website & Shopify, and Product Research" },
 ];
 
 /** A line under the price on the plan card. Only things that are true of the plan today. */
@@ -32,4 +32,4 @@ export const planNote = "No credit card needed. Paid plans from $18 a month open
 
 /** The same facts as one sentence, used in the FAQ and in the sign-up section. Keep in step with the list above. */
 export const freePlanSummary =
-  "Limited AI usage every 6 hours and every 10 days. It covers all six AI services (Ads & Creative, SEO, Video & Animations, Coding, Website & Shopify, and Product Research), lets you search the web, create files, write code, and upload PDFs, documents, spreadsheets and images for the AI to analyze, and includes up to 3 minutes of raw footage converted into engaging shorts with professional-level editing. When AI usage is limited, you can complete tasks with the C&M Team.";
+  "Limited AI usage every 6 hours and every 10 days. It covers all AI services (Ads & Creative, SEO, Video & Animations, Coding, Website & Shopify, and Product Research), lets you search the web, create files, write code, and upload PDFs, documents, spreadsheets and images for the AI to analyze, and includes up to 3 minutes of raw footage converted into engaging shorts with professional-level editing. When AI usage is limited, you can complete tasks with the C&M Team.";

@@ -19,7 +19,7 @@ export default function FullStack() {
           id="full-stack-heading"
           eyebrow="The full service stack"
           title="One AI workspace for coding, Shopify, SEO, video and marketing"
-          lead="Most businesses end up with a different freelancer for every job: a developer, a Shopify expert, an SEO specialist, a video animator and a designer. The Code & Motions AI Workspace puts all six service areas behind one private login. AI studios handle content, SEO audits and ad creative, and our real agency team takes on the coding, store building, product research and video work, with a human on WhatsApp whenever you want one."
+          lead="Most businesses end up with a different freelancer for every job: a developer, a Shopify expert, an SEO specialist, a video animator and a designer. The Code & Motions AI Workspace puts all of these service areas behind one private login. AI studios handle content, SEO audits and ad creative, and our real agency team takes on the coding, store building, product research and video work, with a human on WhatsApp whenever you want one."
         />
 
         <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">

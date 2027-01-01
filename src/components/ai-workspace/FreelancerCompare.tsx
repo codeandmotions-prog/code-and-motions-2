@@ -146,12 +146,12 @@ export default function FreelancerCompare() {
           Service by service: who does what
         </h3>
         <p className="mt-3 max-w-3xl text-[16.5px] leading-[1.7] text-aw-ink-soft">
-          The same six service areas, hired on a marketplace and handled in the workspace. The tags show which parts an AI
+          The same service areas, hired on a marketplace and handled in the workspace. The tags show which parts an AI
           studio does at early access and which parts our team does on request.
         </p>
         <div className={tableWrap}>
           <table className={tableClass}>
-            <caption className="sr-only">The six service areas: hiring on Fiverr or Upwork compared with the Code &amp; Motions AI Workspace</caption>
+            <caption className="sr-only">The service areas: hiring on Fiverr or Upwork compared with the Code &amp; Motions AI Workspace</caption>
             <TableHead first="Service" a="Hiring on Fiverr / Upwork" b="In the Code & Motions AI Workspace" />
             <tbody className="block md:table-row-group">
               {stackServices.map((s) => (

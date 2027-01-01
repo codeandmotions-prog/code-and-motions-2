@@ -2,6 +2,10 @@
 
 A from-scratch homepage for the Code & Motions digital agency, built with Next.js (App Router), TypeScript, Tailwind CSS v4 and Framer Motion.
 
+## Version 7.13 (no service count in customer-facing text)
+
+The number of services is no longer written in the text customers read, so a new service can be added without editing sentences. "All six AI services" is now "All AI services" (plan cards, Free popup, Pricing grid, FAQ, sign-up text, comparison and sign-in pages), and "Six Services, One Team" on `/services` is "Our Services, One Team". The service names and titles themselves are unchanged. Code comments and this file's older sections still mention six: they are notes, not customer text. Nothing else changed.
+
 ## Version 7.12 (6-hour session, discounts, Free popup, Try C&M buttons)
 
 The AI usage session is now **6 hours** everywhere on the site (plan cards, Free popup, FAQ, sign-up text, launch checklist); the rolling 10-day allowance is unchanged. **Discounts:** quarterly is **15% off** and yearly is **30% off** paying monthly (`discountOff` in `src/data/pricing.ts`; the prices are worked out from it to the cent, so Starter shows $15.30 a month quarterly and $12.60 yearly, and "Save up to 15%" and "Save up to 30%" show on the toggle). **Free plan popup** redesigned: two clean columns, one large "Try C&M" button (to sign-up) with the WhatsApp link as a quiet second choice. **Paid plan cards** now say "Try C&M" and go to the sign-up page (they used to say "Join the waitlist"); paid prices are still provisional and nothing can be bought yet. The dashboard keeps the same cards in `src/lib/pricing.ts` (AI Workspace app, version 28).

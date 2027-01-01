@@ -162,7 +162,7 @@ function Studios() {
   const items = sixServices;
   return (
     <div className="mt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 rounded-2xl border border-(--color-line) bg-white/70 px-4 py-3.5" data-testid="pricing-studios">
-      <p className="text-[13.5px] font-semibold text-(--color-ink)">All six AI services on every plan</p>
+      <p className="text-[13.5px] font-semibold text-(--color-ink)">All AI services on every plan</p>
       <ul className="flex flex-wrap justify-center gap-1.5">
         {items.map((it) => (
           <li key={it.text} className="inline-flex items-center gap-1.5 rounded-full border border-(--color-line) bg-white px-2.5 py-1 text-[12.5px] text-aw-ink-soft">

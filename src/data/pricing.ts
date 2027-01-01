@@ -79,7 +79,7 @@ export const pricingPlans: PricingPlan[] = [
     bullets: [
       "More AI usage with higher limits every 6 hours and every 10 days*",
       "6 C&M Team tasks every 10 days",
-      "Access to all six specialized AI agents",
+      "Access to all specialized AI agents",
       "Advanced SEO and competitor research",
       "Website and Shopify assistance",
       "Professional video editing and animation support",
@@ -98,7 +98,7 @@ export const pricingPlans: PricingPlan[] = [
     bullets: [
       "Significantly higher AI usage every 6 hours and every 10 days*",
       "12 C&M Team tasks every 10 days",
-      "Advanced AI research across all six services",
+      "Advanced AI research across all services",
       "Priority handling for team tasks",
       "More advanced video and creative production",
       "Deeper SEO and competitor analysis",
@@ -119,7 +119,7 @@ export const pricingPlans: PricingPlan[] = [
       "Highest AI usage allowance every 10 days*",
       "30 C&M Team tasks every 10 days",
       "Priority team task handling",
-      "Advanced access across all six AI services",
+      "Advanced access across all AI services",
       "Higher capacity for video editing and creative production",
       "Advanced SEO, research and development support",
       "Team collaboration and shared workspace",
