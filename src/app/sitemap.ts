@@ -6,6 +6,7 @@ import { aiServices, aiServiceHref } from "@/data/aiServices";
 import { getAllSubServiceParams, getAiTemplateSubServices } from "@/data/subServices";
 import { calculators } from "@/data/calculators/registry";
 import { isAiWorkspaceReady } from "@/data/aiWorkspace";
+import { aiWorkspacePages, aiWorkspaceSubpagesIndexable } from "@/data/aiWorkspacePages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = "https://codeandmotions.com";
@@ -22,6 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     [`${siteUrl}/services/video-animation`]: new Date("2026-12-23"),
     [`${siteUrl}/software`]: new Date("2026-12-19"),
     [`${siteUrl}/ai-workspace`]: new Date("2026-12-24"),
+    // The six AI Workspace section pages (src/data/aiWorkspacePages.ts): the date each one's content last changed.
+    ...Object.fromEntries(aiWorkspacePages.map((p) => [p.url, new Date(p.updated)])),
   };
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -105,6 +108,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ? [{ url: `${siteUrl}/ai-workspace`, changeFrequency: "weekly", priority: 0.9 }]
     : [];
 
+  // The six AI Workspace section pages (Why C&M, Features, Compare, How It Works, Pricing, FAQs). They follow their own switch,
+  // aiWorkspaceSubpagesIndexable in src/data/aiWorkspacePages.ts, not the readiness rule of the main page above.
+  const aiWorkspacePageRoutes: MetadataRoute.Sitemap = aiWorkspaceSubpagesIndexable
+    ? aiWorkspacePages.map((p) => ({ url: p.url, changeFrequency: p.changeFrequency, priority: p.priority }))
+    : [];
+
   const calculatorRoutes: MetadataRoute.Sitemap = calculators.map((calc) => ({
     url: `${siteUrl}/tools/${calc.slug}`,
     changeFrequency: "monthly",
@@ -151,6 +160,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes,
     ...aiWorkspaceRoutes,
+    ...aiWorkspacePageRoutes,
     ...calculatorRoutes,
     ...serviceRoutes,
     ...aiSubServiceRoutes,

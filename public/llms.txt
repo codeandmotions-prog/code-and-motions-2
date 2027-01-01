@@ -1,0 +1,35 @@
+# Code & Motions
+
+> Code & Motions is an AI agency with a team in Sydney and Sargodha. It builds AI agents, automation, chatbots, voice agents, websites and software for businesses in the USA, UK, Europe and Australia. It also runs the Code & Motions AI Workspace, a browser-based, all-in-one AI workspace for businesses: AI studios for content writing, SEO audits with a fix list, and image and ad creation, plus the Code & Motions team for coding, Shopify stores, product research and video, and a real person on WhatsApp when the AI is not enough.
+
+The AI Workspace is in early access. Joining the early-access list is free and needs no credit card. The Free plan costs $0. Starter ($18), Pro ($80) and Team ($180) a month are provisional until payments open, and nothing can be bought yet.
+
+## AI Workspace
+
+- [Why choose the AI Workspace](https://codeandmotions.com/ai-workspace/why-code-and-motions): the reasons businesses choose it, who it suits, who it does not suit, and what it does not promise.
+- [AI Workspace features](https://codeandmotions.com/ai-workspace/features): every feature and its status, what each AI studio takes in and gives back, and the work the team does on request.
+- [AI Workspace compared with ChatGPT, Claude, Fiverr and Upwork](https://codeandmotions.com/ai-workspace/compare): which option fits which job, and how each is paid for.
+- [How the AI Workspace works](https://codeandmotions.com/ai-workspace/how-it-works): the steps from joining to a finished result, the hand-off to a person on WhatsApp, and how the 6-hour session and rolling 10-day usage windows work.
+- [AI Workspace pricing and plans](https://codeandmotions.com/ai-workspace/pricing): the Free, Starter, Pro and Team plans side by side, and what paying quarterly (15% off) or yearly (30% off) saves.
+- [AI Workspace FAQs](https://codeandmotions.com/ai-workspace/faq): short answers on joining, plans, usage limits, C&M Team tasks, human help, privacy and SEO results.
+
+## Services
+
+- [AI services](https://codeandmotions.com/services/ai-development): custom AI agents, chatbots, voice agents, automation and AI software.
+- [Software development](https://codeandmotions.com/services/software-development): web apps, automations and internal tools.
+- [Shopify development](https://codeandmotions.com/services/shopify-development): Shopify store setup, themes, product pages and migration.
+- [Website development](https://codeandmotions.com/services/website-development): business websites.
+- [SEO services](https://codeandmotions.com/services/seo): technical, on-page, off-page and local SEO.
+- [Video and animation](https://codeandmotions.com/services/video-animation): explainer videos, 3D and product animation, whiteboard animation, promo and corporate video.
+- [Graphic design](https://codeandmotions.com/services/graphic-design): brand graphics and identity.
+
+## Company
+
+- [About Code & Motions](https://codeandmotions.com/about)
+- [Contact](https://codeandmotions.com/contact)
+
+## Optional
+
+- [Privacy policy](https://codeandmotions.com/privacy-policy)
+- [Terms and conditions](https://codeandmotions.com/terms-and-conditions)
+- [Refund and cancellation](https://codeandmotions.com/refund-cancellation)

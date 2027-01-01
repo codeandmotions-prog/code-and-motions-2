@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { ArrowLeft, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { showAiWorkspaceLinks } from "@/data/aiWorkspace";
-import { AW_PATH, awCta, awNav, awSpyExtras } from "@/data/aiWorkspaceNav";
+import { AW_PATH, awCta, awNav, isAwPath } from "@/data/aiWorkspaceNav";
 
 type NavLink = { label: string; href: string; badge?: string };
 
@@ -31,9 +31,7 @@ function Badge({ children }: { children: string }) {
   );
 }
 
-/** A section is "being read" once its top has passed this line (just under the sticky header). */
-const SPY_LINE = 140;
-
+/** On the main AI Workspace page the header button scrolls to the sign-up section. */
 function scrollToSection(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -47,7 +45,10 @@ function scrollToSection(id: string) {
 }
 
 const awLinkClass =
-  "relative inline-flex items-center whitespace-nowrap py-2 text-[14.5px] font-medium text-(--color-ink-soft) transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-aw-indigo after:transition-transform after:duration-300 hover:text-(--color-ink) aria-[current=location]:text-(--color-ink) aria-[current=location]:after:scale-x-100 xl:text-[15px]";
+  "relative inline-flex items-center whitespace-nowrap py-2 text-[14.5px] font-medium text-(--color-ink-soft) transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-aw-indigo after:transition-transform after:duration-300 hover:text-(--color-ink) aria-[current=page]:text-(--color-ink) aria-[current=page]:after:scale-x-100 xl:text-[15px]";
+
+const awBadgeClass =
+  "inline-flex shrink-0 items-center rounded-full bg-aw-indigo/10 px-3 py-1 font-label text-[11.5px] font-medium uppercase tracking-[0.1em] text-aw-indigo transition-colors hover:bg-aw-indigo/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aw-indigo";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -56,9 +57,10 @@ export default function Header() {
   // On the homepage the button jumps to the enquiry form at the end of the page;
   // everywhere else it opens the Contact page, which has its own form.
   const startHref = pathname === "/" ? "#start-a-project" : "/contact";
-  // On the AI Workspace page the middle links jump to that page's sections, and the link of the section being read is lit.
-  const isAi = pathname === AW_PATH;
-  const [activeKey, setActiveKey] = useState<string | null>(null);
+  // On the AI Workspace pages (the main page and the six section pages) the middle links are the six section pages, and the current one is lit.
+  const isAi = isAwPath(pathname);
+  // The main page keeps its own behavior: the badge scrolls to the top and the button scrolls to its sign-up section.
+  const isHub = pathname === AW_PATH;
 
   const onSectionClick = (id: string, closeMenu = false) => (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -78,39 +80,6 @@ export default function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    if (!isAi) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      let best = -Infinity;
-      let key: string | null = null;
-      for (const item of [...awNav, ...awSpyExtras]) {
-        for (const id of item.ids) {
-          const el = document.getElementById(id);
-          if (!el) continue;
-          const top = el.getBoundingClientRect().top;
-          if (top <= SPY_LINE && top > best) {
-            best = top;
-            key = item.key;
-          }
-        }
-      }
-      setActiveKey(key);
-    };
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, [isAi]);
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
@@ -142,30 +111,29 @@ export default function Header() {
               className="h-9 w-auto lg:h-11"
             />
           </Link>
-          {isAi && (
-            <button
-              type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
-              aria-label="AI Workspace: back to the top of the page"
-              className="inline-flex shrink-0 items-center rounded-full bg-aw-indigo/10 px-3 py-1 font-label text-[11.5px] font-medium uppercase tracking-[0.1em] text-aw-indigo transition-colors hover:bg-aw-indigo/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aw-indigo"
-            >
-              AI Workspace
-            </button>
-          )}
+          {isAi &&
+            (isHub ? (
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
+                aria-label="AI Workspace: back to the top of the page"
+                className={awBadgeClass}
+              >
+                AI Workspace
+              </button>
+            ) : (
+              <Link href={AW_PATH} aria-label="AI Workspace overview" className={awBadgeClass}>
+                AI Workspace
+              </Link>
+            ))}
           </div>
 
           {isAi ? (
             <nav className="hidden lg:flex lg:items-center lg:gap-5 xl:gap-8" aria-label="AI Workspace sections">
               {awNav.map((item) => (
-                <a
-                  key={item.key}
-                  href={`${AW_PATH}#${item.ids[0]}`}
-                  onClick={onSectionClick(item.ids[0])}
-                  aria-current={activeKey === item.key ? "location" : undefined}
-                  className={awLinkClass}
-                >
+                <Link key={item.key} href={item.href} aria-current={pathname === item.href ? "page" : undefined} className={awLinkClass}>
                   {item.label}
-                </a>
+                </Link>
               ))}
             </nav>
           ) : (
@@ -186,13 +154,22 @@ export default function Header() {
 
           <div className="hidden lg:block">
             {isAi ? (
-              <a
-                href={`${AW_PATH}#${awCta.id}`}
-                onClick={onSectionClick(awCta.id)}
-                className="inline-flex items-center rounded-full bg-(--color-ink) px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-aw-indigo"
-              >
-                {awCta.label}
-              </a>
+              isHub ? (
+                <a
+                  href={`${AW_PATH}#${awCta.id}`}
+                  onClick={onSectionClick(awCta.id)}
+                  className="inline-flex items-center rounded-full bg-(--color-ink) px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-aw-indigo"
+                >
+                  {awCta.label}
+                </a>
+              ) : (
+                <Link
+                  href={awCta.href}
+                  className="inline-flex items-center rounded-full bg-(--color-ink) px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-aw-indigo"
+                >
+                  {awCta.label}
+                </Link>
+              )
             ) : (
               <Link
                 href={startHref}
@@ -230,23 +207,33 @@ export default function Header() {
               {isAi ? (
                 <>
                   {awNav.map((item) => (
-                    <a
+                    <Link
                       key={item.key}
-                      href={`${AW_PATH}#${item.ids[0]}`}
-                      onClick={onSectionClick(item.ids[0], true)}
-                      aria-current={activeKey === item.key ? "location" : undefined}
-                      className="flex items-center rounded-xl px-3 py-3 text-[17px] font-medium text-(--color-ink-soft) transition-colors hover:bg-(--color-surface) hover:text-(--color-ink) aria-[current=location]:bg-aw-indigo/10 aria-[current=location]:text-aw-indigo"
+                      href={item.href}
+                      onClick={() => setIsMenuOpen(false)}
+                      aria-current={pathname === item.href ? "page" : undefined}
+                      className="flex items-center rounded-xl px-3 py-3 text-[17px] font-medium text-(--color-ink-soft) transition-colors hover:bg-(--color-surface) hover:text-(--color-ink) aria-[current=page]:bg-aw-indigo/10 aria-[current=page]:text-aw-indigo"
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   ))}
-                  <a
-                    href={`${AW_PATH}#${awCta.id}`}
-                    onClick={onSectionClick(awCta.id, true)}
-                    className="mt-2 inline-flex items-center justify-center rounded-full bg-(--color-ink) px-6 py-3.5 text-[16px] font-semibold text-white"
-                  >
-                    {awCta.label}
-                  </a>
+                  {isHub ? (
+                    <a
+                      href={`${AW_PATH}#${awCta.id}`}
+                      onClick={onSectionClick(awCta.id, true)}
+                      className="mt-2 inline-flex items-center justify-center rounded-full bg-(--color-ink) px-6 py-3.5 text-[16px] font-semibold text-white"
+                    >
+                      {awCta.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={awCta.href}
+                      onClick={() => setIsMenuOpen(false)}
+                      className="mt-2 inline-flex items-center justify-center rounded-full bg-(--color-ink) px-6 py-3.5 text-[16px] font-semibold text-white"
+                    >
+                      {awCta.label}
+                    </Link>
+                  )}
                   <Link
                     href="/"
                     onClick={() => setIsMenuOpen(false)}

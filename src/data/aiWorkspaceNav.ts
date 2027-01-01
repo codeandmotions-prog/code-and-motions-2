@@ -1,30 +1,24 @@
 /**
- * The header links shown on the /ai-workspace page (the header swaps its normal links for these there).
- * Each link jumps to a section of that page. `ids` are the section anchors that belong to the link: while any of them is
- * the section being read, the link is highlighted. Keep the list in the same order as the sections on the page, so the
- * highlight moves left to right as people scroll down.
+ * The header links shown on the AI Workspace pages (the header swaps its normal links for these there).
+ * Each link opens its own page (the list comes from src/data/aiWorkspacePages.ts, in the same order).
  */
-export type AwNavItem = { key: string; label: string; ids: string[] };
+import { aiWorkspacePages } from "./aiWorkspacePages";
 
-export const awNav: AwNavItem[] = [
-  { key: "why", label: "Why", ids: ["why"] },
-  { key: "features", label: "Features", ids: ["inside", "full-stack"] },
-  { key: "compare", label: "Compare", ids: ["vs-fiverr-upwork", "compare"] },
-  { key: "how", label: "How it works", ids: ["how-it-works", "markets"] },
-  { key: "pricing", label: "Pricing", ids: ["pricing"] },
-  { key: "faq", label: "FAQ", ids: ["faq"] },
-];
+export type AwNavItem = { key: string; label: string; href: string };
 
-/** The button at the right of the header on this page. */
-export const awCta = { label: "Join Early Access", id: "early-access" };
+export const awNav: AwNavItem[] = aiWorkspacePages.map((p) => ({ key: p.key, label: p.navLabel, href: p.path }));
 
 /**
- * Sections that are not links but end the highlight of the one above them
- * (so "How it works" is not lit while the reader is in the "Who is behind it" part, and nothing is lit on the sign-up form).
+ * The button at the right of the header. On the main /ai-workspace page it scrolls to the sign-up section (`id`);
+ * on the six section pages it opens the sign-up page (`href`).
  */
-export const awSpyExtras: AwNavItem[] = [
-  { key: "trust", label: "", ids: ["trust"] },
-  { key: "early-access", label: "", ids: [awCta.id] },
-];
+export const awCta = { label: "Join Early Access", id: "early-access", href: "/ai-workspace/signup" };
 
 export const AW_PATH = "/ai-workspace";
+
+/** True on the main AI Workspace page and on the six section pages (where the header shows the AI Workspace menu). */
+export function isAwPath(pathname: string | null): boolean {
+  if (!pathname) return false;
+  const clean = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  return clean === AW_PATH || awNav.some((item) => item.href === clean);
+}

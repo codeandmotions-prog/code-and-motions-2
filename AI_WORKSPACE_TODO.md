@@ -92,3 +92,11 @@ Layout only; no prices, limits or wording of the plans changed.
 - The cards share their rows (a CSS subgrid), so name, price, button, limits and checklist line up across all four. The "popular" card is no longer raised, to keep the row even.
 - The six studios (Raw video to Shorts & Reels, Website audit, Ad creative, Code generation, Home page design, Product research) are the same on every plan, so they are listed once in a strip under the cards instead of four times inside them. The "See every Early Access limit" link moved into that strip. The number of each studio per 10 days stays on each card.
 - Files: `src/components/ai-workspace/PricingGrid.tsx`, spacing in `Plans.tsx`.
+
+## The six section pages (added in version 7.14)
+`/ai-workspace/why-code-and-motions`, `/features`, `/compare`, `/how-it-works`, `/pricing` and `/faq` are indexable and in the sitemap
+from the start. They do **not** follow the rule above: their own switch is `aiWorkspaceSubpagesIndexable` in
+`src/data/aiWorkspacePages.ts`. Their text uses only statements that are already confirmed (no yellow markers). If a statement on the
+main page changes (plan numbers, support hours, launch date), check the matching line on these pages too; the plan prices, the
+discounts and the C&M Team task counts are read from `src/data/pricing.ts` and the support hours, launch date and Pakistan payment
+methods from `src/data/aiWorkspace.ts`, so they change by themselves.
