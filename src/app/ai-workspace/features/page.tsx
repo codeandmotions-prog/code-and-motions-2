@@ -12,9 +12,9 @@ const lead =
   "The Code & Motions AI Workspace has AI studios for content writing, SEO audits and ad creative, plus a shared brand profile, a searchable history, model choice and a WhatsApp button for human help. Work outside the studios, such as coding, store building, product research and video, goes to the Code & Motions team on request.";
 
 const features: { name: string; what: string }[] = [
-  { name: "Content Studio", what: "Drafts blog posts, landing-page copy, product descriptions, social posts, emails and ad copy from a short brief." },
-  { name: "SEO Audit & Fix Pack", what: "Reads a page you enter and returns a ranked problem list with ready-to-paste fixes." },
-  { name: "Image & Ad Creative", what: "Makes ad images, social visuals and product scenes, with matching headline and copy variants." },
+  { name: "Content Studio", what: "Turns a short brief into a finished, editable draft in your brand voice: blog posts, landing-page copy, product descriptions, social posts, emails and ad copy, with a suggested title and meta description for web content." },
+  { name: "SEO Audit & Fix Pack", what: "Audits one page you enter (titles, descriptions, headings, canonical tags, indexability, structured data, internal links and image text) and returns a ranked problem list with a Fix Pack of ready-to-paste titles, descriptions, structured data and FAQ drafts." },
+  { name: "Image & Ad Creative", what: "Creates ad images, social visuals and product scenes from a short description, in your brand colors, with matching headline and ad copy variants resized for square, story and banner formats." },
   { name: "Brand profile", what: "Saves what you sell, who for, your tone, banned words, colors and logo for every studio to use." },
   { name: "Model choice", what: "Leave it on Auto, or pick a model for the job." },
   { name: "History and files", what: "Keeps every draft, audit and image in one searchable place." },
@@ -196,7 +196,7 @@ export default function FeaturesPage() {
         }
         lead={lead}
         facts={[
-          { label: "AI studios", value: "Content Studio, SEO Audit & Fix Pack, Image & Ad Creative" },
+          { label: "AI studios", value: "Content Studio for drafts in your voice, SEO Audit & Fix Pack for ranked page fixes, Image & Ad Creative for ad visuals with matching copy" },
           { label: "Shared tools", value: "Brand profile, history and files, model choice, file upload and analysis" },
           { label: "Done by our team", value: "Coding, Shopify and website development, product research, off-page and local SEO, video, brand graphics" },
           { label: "Human help", value: "A WhatsApp button on every screen" },

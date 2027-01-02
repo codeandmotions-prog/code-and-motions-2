@@ -45,7 +45,7 @@ const reasons: Reason[] = [
   {
     Icon: Building2,
     title: "An agency stands behind the AI",
-    text: "The workspace is built by Code & Motions, an AI agency with a team in Sydney and Sargodha. The same team designs and builds AI agents, automation, chatbots, voice agents, websites and software for businesses in the USA, UK, Europe and Australia. When a job is bigger than an AI studio can do, the people who do that work for clients pick it up.",
+    text: "The workspace is built by Code & Motions, an AI agency with a team in Australia (Sydney), USA, and Pakistan (Sargodha). The same team designs and builds AI agents, automation, chatbots, voice agents, websites and software for businesses in the USA, UK, Europe and Australia. When a job is bigger than an AI studio can do, the people who do that work for clients pick it up.",
     proof: { label: "About the Code & Motions team", href: "/about" },
   },
   {
@@ -107,7 +107,7 @@ const noPromises = [
 const quick = [
   {
     q: "Who is behind the Code & Motions AI Workspace?",
-    a: "Code & Motions, an AI agency with a team in Sydney and Sargodha. The same team builds AI agents, automation, chatbots, voice agents, websites and software for clients, and members of that team answer the WhatsApp chat. [About Code & Motions](/about) has more.",
+    a: "Code & Motions, an AI agency with a team in Australia (Sydney), USA, and Pakistan (Sargodha). The same team builds AI agents, automation, chatbots, voice agents, websites and software for clients, and members of that team answer the WhatsApp chat. [About Code & Motions](/about) has more.",
   },
   {
     q: "Is the AI Workspace only AI, or are real people involved?",
@@ -139,7 +139,7 @@ export default function WhyPage() {
         lead={lead}
         facts={[
           { label: "What it is", value: "A browser-based, all-in-one AI workspace for businesses" },
-          { label: "Built by", value: "Code & Motions, an AI agency with a team in Sydney and Sargodha" },
+          { label: "Built by", value: "Code & Motions, an AI agency with a team in Australia (Sydney), USA, and Pakistan (Sargodha)" },
           { label: "Human help", value: <>WhatsApp, first-reply target 5 minutes, <Open fact="supportHours" /></> },
           { label: "Stage", value: "Early access. Joining the list is free, with no credit card" },
           { label: "Cost", value: "Free plan at $0. Paid plans from $18 a month (provisional)" },

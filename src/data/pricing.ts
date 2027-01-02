@@ -3,8 +3,9 @@
  * The dashboard draws the same four cards on its Plans page, from its own copy of this list (src/lib/pricing.ts in the AI Workspace app).
  * Keep the two in step.
  *
- *  - A plan card shows only the plan name, the price, the billing information and one button. It lists no features, tasks, limits or
- *    deliverables: people use C&M the way they use Claude or ChatGPT. The Free plan's few words are in src/data/earlyAccessPlan.ts.
+ *  - A plan card shows the plan name, the price, the billing information, one button and the plan's description. The words on each paid
+ *    card are the owner's exact plan descriptions: `lead` ("Everything in Free, plus:") and `bullets`. The Free plan's checklist is in
+ *    src/data/earlyAccessPlan.ts. (Version 7.17 brought the descriptions back; the prices and discounts are unchanged.)
  *  - Starter, Pro and Team have the prices the owner set on 1 January 2027: $18, $80 and $180 a month. Paying ahead is cheaper:
  *    quarterly is 15% and yearly is 30% below paying monthly (`discountOff` below; the prices are worked out from it, to the cent). No payment exists yet, so nobody can buy them, and the page
  *    says, under the cards, that paid prices are provisional and open at launch. Change the numbers here and nothing else needs to change.
@@ -39,13 +40,78 @@ export type PricingPlan = {
   name: string;
   /** Price per month for each billing cycle, in US dollars. `null` = free. Starter, Pro and Team are provisional until payments open. */
   perMonth: Record<Cycle, number> | null;
+  /** The line above the list on a paid plan: "Everything in Free, plus:". */
+  lead: string | null;
+  /** The plan's description, one line each, in the owner's words (the Free plan's lines are in src/data/earlyAccessPlan.ts). */
+  bullets: string[];
 };
 
+/** The line under the cards that explains the * on the usage lines. */
+export const usageFootnote = "* Usage limits reset on a rolling basis: a 6-hour session starts with your first reply, and the 10 days start with your first use.";
+
+/** The AI services, the same on every plan. */
+export const planServices: { text: string; human?: boolean }[] = [
+  { text: "Ads & Creative" },
+  { text: "SEO" },
+  { text: "Video & Animations", human: true },
+  { text: "Coding" },
+  { text: "Shopify & Website Development" },
+  { text: "Product Research" },
+];
+
 export const pricingPlans: PricingPlan[] = [
-  { id: "early", name: "Free", perMonth: null },
-  { id: "starter", name: "Starter", perMonth: prices(18) },
-  { id: "pro", name: "Pro", perMonth: prices(80) },
-  { id: "team", name: "Team", perMonth: prices(180) },
+  { id: "early", name: "Free", perMonth: null, lead: null, bullets: [] },
+  {
+    id: "starter",
+    name: "Starter",
+    perMonth: prices(18),
+    lead: "Everything in Free, plus:",
+    bullets: [
+      "More AI usage with higher limits every 6 hours and every 10 days*",
+      "6 C&M Team tasks every 10 days",
+      "Access to all specialized AI agents",
+      "Advanced SEO and competitor research",
+      "Shopify and website development assistance",
+      "Professional video editing and animation support",
+      "Ads and creative content generation",
+      "Coding and development assistance",
+      "Product and market research",
+    ],
+  },
+  {
+    id: "pro",
+    name: "Pro",
+    perMonth: prices(80),
+    lead: "Everything in Starter, plus:",
+    bullets: [
+      "Significantly higher AI usage every 6 hours and every 10 days*",
+      "12 C&M Team tasks every 10 days",
+      "Advanced AI research across all services",
+      "Priority handling for team tasks",
+      "More advanced video and creative production",
+      "Deeper SEO and competitor analysis",
+      "Advanced coding and website development",
+      "Enhanced product and market research",
+      "Access to premium AI capabilities",
+    ],
+  },
+  {
+    id: "team",
+    name: "Team",
+    perMonth: prices(180),
+    lead: "Everything in Pro, plus:",
+    bullets: [
+      "No 6-hour session limit",
+      "Highest AI usage allowance every 10 days*",
+      "30 C&M Team tasks every 10 days",
+      "Priority team task handling",
+      "Advanced access across all AI services",
+      "Higher capacity for video editing and creative production",
+      "Advanced SEO, research and development support",
+      "Team collaboration and shared workspace",
+      "Dedicated support from the C&M team",
+    ],
+  },
 ];
 
 /** What one month costs on this cycle, or null when the plan is free. */

@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { billedAmount, bestDiscount, cycles, defaultCycle, discountPercent, money, monthlyPrice, pricingPlans, type Cycle, type PricingPlan } from "@/data/pricing";
-import { freePlan } from "@/data/earlyAccessPlan";
+import { ArrowRight, Check, Plus, UserRound } from "lucide-react";
+import { billedAmount, bestDiscount, cycles, defaultCycle, discountPercent, money, monthlyPrice, planServices, pricingPlans, usageFootnote, type Cycle, type PricingPlan } from "@/data/pricing";
+import { freeFeatures, freePlan } from "@/data/earlyAccessPlan";
 
 const gradient = "linear-gradient(135deg,#da55fc,#493df5 45%,#00cefd)";
 const darkFill = "radial-gradient(60% 40% at 0% 0%, rgba(218,85,252,0.30), transparent 62%), radial-gradient(55% 40% at 100% 100%, rgba(0,206,253,0.20), transparent 62%), linear-gradient(160deg,#151b3f,#0a0e1a)";
@@ -19,8 +19,9 @@ function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
   const heading = `price-${plan.id}`;
 
   const muted = dark ? "text-white/65" : "text-aw-muted";
+  const line = dark ? "border-white/12" : "border-(--color-line)";
 
-  // The card has three rows (name, price with its billing line, button: row-span-3). The four cards share those rows (a subgrid), so every row lines up across them.
+  // The card has four rows (name, price with its billing line, button, the plan's description: row-span-4). The four cards share those rows (a subgrid), so every row lines up across them.
   // A gradient border: the fill is clipped to the padding box and the gradient to the border box behind it.
   const style = dark ? { background: `${darkFill} padding-box, ${gradient} border-box` } : undefined;
 
@@ -29,7 +30,7 @@ function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
       aria-labelledby={heading}
       data-testid={`plan-${plan.id}`}
       style={style}
-      className={`relative mb-5 grid row-span-3 grid-rows-subgrid rounded-[24px] border ${dark ? "border-transparent text-white" : "border-(--color-line) bg-white text-(--color-ink)"} ${dark ? "shadow-[0_30px_60px_-36px_rgba(73,61,245,0.7)]" : "shadow-[0_20px_44px_-38px_rgba(10,14,26,0.4)]"}`}
+      className={`relative mb-5 grid row-span-4 grid-rows-subgrid rounded-[24px] border ${dark ? "border-transparent text-white" : "border-(--color-line) bg-white text-(--color-ink)"} ${dark ? "shadow-[0_30px_60px_-36px_rgba(73,61,245,0.7)]" : "shadow-[0_20px_44px_-38px_rgba(10,14,26,0.4)]"}`}
     >
       {/* 1. Name */}
       <div className="px-4 pt-4">
@@ -71,7 +72,7 @@ function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
       </div>
 
       {/* 3. Button */}
-      <div className="px-4 pb-4 pt-3">
+      <div className="px-4 pt-3">
         {dark ? (
           <Link
             href="/ai-workspace/signup"
@@ -91,7 +92,73 @@ function Card({ plan, cycle }: { plan: PricingPlan; cycle: Cycle }) {
         )}
       </div>
 
+
+      {/* 4. The plan's description (the Free plan shows its checklist; a paid plan shows "Everything in ..., plus:" and its list) */}
+      <div className={`mx-4 mb-3.5 mt-3.5 border-t pt-3 ${line}`}>
+        {dark ? (
+          <ul className="space-y-[7px]">
+            {freeFeatures.map((f, i) => (
+              <li key={f.text} className="flex items-start gap-2 text-[13px] leading-snug text-white">
+                {i === 0 ? (
+                  <span aria-hidden="true" className="mt-px flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full bg-white text-(--color-ink)">
+                    <Plus size={11} strokeWidth={3.2} />
+                  </span>
+                ) : (
+                  <span aria-hidden="true" className="mt-px flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full bg-aw-cyan text-(--color-ink)">
+                    <Check size={10} strokeWidth={3.4} />
+                  </span>
+                )}
+                <span>
+                  {f.lead ? (
+                    <>
+                      <span className="font-semibold">{f.lead}</span> <span className={muted}>{f.text}</span>
+                    </>
+                  ) : (
+                    f.text
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <>
+            {plan.lead && <p className="text-[13px] font-semibold leading-snug text-(--color-ink)">{plan.lead}</p>}
+            <ul className="mt-2 space-y-[7px]">
+              {plan.bullets.map((text) => (
+                <li key={text} className="flex items-start gap-2 text-[13px] leading-snug text-(--color-ink)">
+                  <span aria-hidden="true" className="mt-px flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full bg-aw-indigo/12 text-aw-indigo">
+                    <Check size={10} strokeWidth={3.4} />
+                  </span>
+                  {text}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
     </li>
+  );
+}
+
+/** The AI services are the same on every plan, so they are listed once under the cards instead of four times inside them. */
+function Studios() {
+  return (
+    <div className="mt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 rounded-2xl border border-(--color-line) bg-white/70 px-4 py-3.5" data-testid="pricing-studios">
+      <p className="text-[13.5px] font-semibold text-(--color-ink)">All AI services on every plan</p>
+      <ul className="flex flex-wrap justify-center gap-1.5">
+        {planServices.map((it) => (
+          <li key={it.text} className="inline-flex items-center gap-1.5 rounded-full border border-(--color-line) bg-white px-2.5 py-1 text-[12.5px] text-aw-ink-soft">
+            {it.text}
+            {it.human && (
+              <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-aw-green-bright/15 px-1.5 py-px font-label text-[9.5px] font-medium uppercase tracking-[0.08em] text-aw-green">
+                <UserRound size={9} aria-hidden="true" />
+                Real humans
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -125,6 +192,10 @@ export default function PricingGrid() {
           <Card key={p.id} plan={p} cycle={cycle} />
         ))}
       </ul>
+      <p className="mt-3 px-1 text-center text-[12.5px] leading-relaxed text-aw-muted" data-testid="pricing-footnote">
+        {usageFootnote}
+      </p>
+      <Studios />
     </>
   );
 }

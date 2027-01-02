@@ -2,6 +2,17 @@
 
 A from-scratch homepage for the Code & Motions digital agency, built with Next.js (App Router), TypeScript, Tailwind CSS v4 and Framer Motion.
 
+## Version 7.17 (content updates)
+
+**Prices and billing discounts are unchanged** (Free $0, Starter $18, Pro $80, Team $180; quarterly 15% off, yearly 30% off).
+
+- **Why C&M > Built by:** "Code & Motions, an AI agency with a team in Australia (Sydney), USA, and Pakistan (Sargodha)". The same sentence is updated in the other two places it appears on that page (the "An agency stands behind the AI" reason and the "Who is behind" quick answer). The AI Workspace home page (`Hero.tsx`, `Trust.tsx`) still says "Sydney and Sargodha".
+- **AI Workspace block above the footer (every page):** new description in `src/components/Footer.tsx` covering the whole offering.
+- **Bottom band on the AI Workspace pages:** `CtaBand` (in `src/components/ai-workspace/pages/blocks.tsx`) now has one heading and one text, used by every page (the per-page titles on Experts, FAQ and Pricing are removed).
+- **Features page:** fuller descriptions of Content Studio, SEO Audit & Fix Pack and Image & Ad Creative in the hero "At a glance" box and the "Every feature" table.
+- **Pricing:** the plan descriptions are back. Plan cards list each plan's description (`lead` and `bullets` in `src/data/pricing.ts`, the Free checklist in `src/data/earlyAccessPlan.ts`), with the usage footnote and the "All AI services on every plan" strip under the cards; the Pricing page has its "four plans side by side" table and "Which plan fits" section again. The plan cards are one component, so the AI Workspace home page shows the same cards. "Website & Shopify" reads "Shopify & Website Development" there. The "See everything in the Free plan" pop-up and the link to the removed usage-limits section are not brought back (the Free card lists it all).
+- **Checked by `tsc` only.** No test was run.
+
 ## Version 7.16 (C&M Experts page, Shopify & Website Development)
 
 **Prices are unchanged.** No plan text was touched.

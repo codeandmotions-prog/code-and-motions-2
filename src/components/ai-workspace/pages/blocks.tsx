@@ -377,7 +377,8 @@ export function ExploreMore({ current }: { current: AwPageKey }) {
 }
 
 /** The closing call to action: join the list, or talk to a person. */
-export function CtaBand({ title = "Try the AI Workspace free", text }: { title?: string; text?: string }) {
+/** The band at the bottom of every AI Workspace page. The same words on every page, so the pages end the same way. */
+export function CtaBand({ title = "Try the Code & Motions AI Workspace free", text }: { title?: string; text?: string }) {
   return (
     <section aria-labelledby="cta-heading" className="pb-16 lg:pb-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
@@ -396,7 +397,7 @@ export function CtaBand({ title = "Try the AI Workspace free", text }: { title?:
                 {title}
               </h2>
               <p className="mt-4 max-w-xl text-[17px] leading-[1.7] text-white/80">
-                {text ?? "Join the early-access list. Joining is free and needs no credit card. Have a question first? A real person answers on WhatsApp."}
+                {text ?? "Join the early-access list and work with every AI expert in one private workspace, with human professionals a tap away on WhatsApp. Joining is free and needs no credit card."}
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">

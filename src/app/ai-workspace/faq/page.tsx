@@ -242,7 +242,7 @@ export default function FaqPage() {
       </section>
 
       <ExploreMore current="faq" />
-      <CtaBand title="Still have a question?" text="Ask a real person on WhatsApp, or join the early-access list. Joining is free and needs no credit card." />
+      <CtaBand />
     </PageShell>
   );
 }

@@ -75,8 +75,9 @@ export default function Footer() {
                   Code&nbsp;&amp;&nbsp;Motions AI Workspace
                 </h2>
                 <p className="mt-2.5 text-[15.5px] leading-relaxed text-white/75">
-                  Content writing, SEO audits and ad images in one workspace, with a real person on WhatsApp when the AI isn&rsquo;t
-                  enough.
+                  Content writing, SEO audits, ad creative, video and animation, coding, Shopify and website development, and product
+                  research in one private workspace. AI experts handle the everyday jobs, and our human professionals take on the bigger
+                  work and join you on WhatsApp when the AI isn&rsquo;t enough.
                 </p>
               </div>
               <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">

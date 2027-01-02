@@ -5,8 +5,8 @@ import { Eyebrow, WhatsAppIcon } from "./ui";
 import PricingGrid from "./PricingGrid";
 
 /**
- * The Pricing section: a short line, the billing toggle, four plan cards side by side (each shows only the plan name, the price with its
- * billing line, and one button), then the sign-up button. No plan lists features, tasks, limits or deliverables.
+ * The Pricing section: a short line, the billing toggle, four plan cards side by side (each shows the plan name, the price with its
+ * billing line, one button and the plan's description), then the sign-up button.
  * Starter, Pro and Team use provisional prices from src/data/pricing.ts and say so under the cards.
  */
 export default function Plans() {
